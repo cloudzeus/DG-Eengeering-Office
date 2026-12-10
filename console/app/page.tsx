@@ -2,6 +2,7 @@ import { getLinkedProjects, getReusableComponents, getOfficeStatus, getBindings 
 import MemorySearch from '@/app/components/MemorySearch';
 import { getTickets, getDecisionInbox } from '@/lib/dgproject';
 import DecisionInbox from '@/app/components/DecisionInbox';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic'; // always read fresh office data
 
@@ -25,8 +26,8 @@ export default async function ConsolePage() {
         <div className="flex items-center gap-2 font-semibold">
           <span className="grid place-items-center w-[22px] h-[22px] rounded-sm bg-dg-red-500 text-white text-[11px] font-bold">DG</span>
           Office Console
-          <span className="text-caption px-2 py-0.5 rounded-full bg-neutral-10 text-neutral-60 font-semibold">Φάση 1</span>
         </div>
+        <Link href="/new" className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-2.5 py-1 hover:bg-sisyphus-600">＋ Νέο έργο</Link>
         <div className="ml-auto flex items-center gap-2 text-caption text-neutral-60">
           <span className="w-2 h-2 rounded-full bg-success-500 shadow-[0_0_0_3px_#DFF6DD]" />
           τοπικό · {status.reposMapped} repos χαρτογραφημένα · {status.linked} συνδεδεμένα έργα
