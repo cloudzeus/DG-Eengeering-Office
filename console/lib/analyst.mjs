@@ -86,6 +86,34 @@ export async function planTask({ task, description, analysis }) {
   return parseJsonLoose(await claude(sys, user, 14000));
 }
 
+// ---- New-project flow: simple design + customer proposal, and a ui/ux mockup ----
+/** A simple, non-technical proposal for the customer, from the analysis (+ optional corrections). */
+export async function customerProposal({ description, analysis, feedback = null }) {
+  const sys = `Είσαι senior solution designer του DG. Φτιάξε ΑΠΛΗ πρόταση για τον ΠΕΛΑΤΗ (όχι τεχνική ορολογία). Απάντησε ΑΥΣΤΗΡΑ με JSON (ελληνικά):
+{"design":[string],  // τι θα φτιαχτεί, απλά, 4-7 σημεία
+ "proposalText": string,  // ευγενικό κείμενο προς τον πελάτη, έτοιμο για email
+ "estimateDays": number, "readyPct": number, "dbChoice":"mysql"|"postgres", "phases":[string]}`;
+  let user = `ΑΙΤΗΜΑ:\n${description}\n\nΤΕΧΝΙΚΗ ΑΝΑΛΥΣΗ (για context, μην την αντιγράψεις):\n${JSON.stringify(analysis).slice(0, 4000)}`;
+  if (feedback) user += `\n\nΔΙΟΡΘΩΣΗ ΑΠΟ ΕΜΕΝΑ (εφάρμοσέ την):\n${feedback}`;
+  return parseJsonLoose(await claude(sys, user, 6000));
+}
+
+/** ui/ux agent: a self-contained HTML mockup of the key screen (ui-ux-pro-max + unslop + DG design). */
+export async function generateMockup({ description, analysis, feedback = null }) {
+  const persona = agentPersona('ui-ux-designer');
+  const sys = persona + `\n\n---\nΦΤΙΑΞΕ ΕΝΑ self-contained HTML mockup της ΚΥΡΙΑΣ οθόνης του έργου (μέρος πρότασης προς πελάτη).
+Αρχές (ui-ux-pro-max + unslop): καθαρό, κατανοητό, ΟΧΙ AI-looking — χωρίς purple gradients, glows, gradient text, emoji-labels, uppercase tracked badges. Χρώμα με νόημα.
+DG design system: DG Red #E31E2A (brand μόνο), Sisyphus Blue #0078D4 (CTA/links), warm neutrals (όχι ψυχρά γκρι), Segoe UI/Inter, κάρτες radius 8px, Fluent two-layer σκιές, fluid τυπογραφία. Ελληνικό UI. Dark-mode tokens με prefers-color-scheme.
+Επίστρεψε ΜΟΝΟ HTML (ξεκινά με <!doctype html>), χωρίς markdown/εξηγήσεις.`;
+  let user = `ΕΡΓΟ:\n${description}\n\nΠΕΡΙΛΑΜΒΑΝΕΙ: ${analysis.summary || ''}\nIntegrations: ${(analysis.integrations || []).join(', ')}`;
+  if (feedback) user += `\n\nΔΙΟΡΘΩΣΗ UI:\n${feedback}`;
+  let html = await claude(sys, user, 16000);
+  html = html.replace(/```html\s*/gi, '').replace(/```\s*$/g, '').trim();
+  const i = html.toLowerCase().indexOf('<!doctype');
+  if (i > 0) html = html.slice(i);
+  return html;
+}
+
 // ---- Folder analysis (in-console, server-side; mirrors the subagent repo analysis) ----
 function readMax(p, n) { try { return fs.readFileSync(p, 'utf8').slice(0, n); } catch { return ''; } }
 function treeDigest(root, maxEntries = 140) {

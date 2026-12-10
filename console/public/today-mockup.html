@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σήμερα — operating cockpit (mockup)</title>
+<style>
+  :root{
+    --red:#E31E2A;--blue:#0078D4;--blue2:#106EBE;
+    --n0:#fff;--n2:#faf9f8;--n4:#f3f2f1;--n6:#f5f4f3;--n8:#edebe9;--n16:#e1dfdd;--n20:#d1d1d1;--n30:#c8c6c4;--n60:#5c5c5c;--n70:#424242;--n90:#1f1f1f;
+    --ok:#107C10;--okbg:#dff6dd;--warn:#CA5D00;--warnbg:#fff4ce;--danger:#A4262C;--dangerbg:#fed9cc;--info:#eaf3fb;
+    --sh2:0 0 2px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.08);--sh8:0 0 2px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.09);
+    font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}body{margin:0;background:var(--n4);color:var(--n90);font-size:14px;line-height:1.5}
+  .top{position:sticky;top:0;z-index:5;background:rgba(250,249,248,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--n16);padding:12px 20px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+  .counts{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--n60)}
+  .counts b{color:var(--n90)}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 20px 60px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--n60);margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+  h2 .pill{font-size:12px;background:var(--n8);border-radius:20px;padding:1px 9px;color:var(--n70);text-transform:none;letter-spacing:0}
+  .card{background:var(--n0);border:1px solid var(--n16);border-radius:12px;box-shadow:var(--sh8);padding:15px 16px;margin-bottom:12px}
+  .card.need{border-left:4px solid var(--warn)}
+  .chead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .type{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px}
+  .type.ticket{background:var(--info);color:var(--blue)} .type.proj{background:#f3e9fb;color:#8661C5}
+  .type.mail{background:var(--warnbg);color:var(--warn)} .type.new{background:var(--okbg);color:var(--ok)}
+  .type.env{background:#eee;color:var(--n70)} .type.db{background:#e6f3ff;color:var(--blue2)} .type.mock{background:#fce9f3;color:#B4219B}
+  .cust{font-size:12.5px;color:var(--n60);margin-left:auto}
+  .title{font-size:15.5px;font-weight:600;margin:2px 0 8px;line-height:1.35}
+  .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--n70);margin-bottom:9px;flex-wrap:wrap}
+  .av{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:10px}
+  .dot{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600}
+  .dot.run{background:var(--info);color:var(--blue)} .dot.wait{background:var(--warnbg);color:var(--warn)} .dot.done{background:var(--okbg);color:var(--ok)}
+  .prog{display:flex;align-items:center;gap:9px;margin:4px 0 2px}
+  .bar{flex:1;height:7px;border-radius:5px;background:var(--n8);overflow:hidden} .bar i{display:block;height:7px;border-radius:5px;background:var(--blue)}
+  .eta{font-size:12px;color:var(--n60);white-space:nowrap}
+  .explain{font-size:13.5px;color:var(--n70);background:var(--n6);border-radius:9px;padding:9px 11px;margin:9px 0}
+  .ask{background:#fff8e6;border:1px solid #f3dca0;border-radius:10px;padding:10px 12px;margin:9px 0}
+  .ask .q{font-size:13.5px;font-weight:600;color:#8a5a00;margin-bottom:7px}
+  .ask .q b{color:var(--n90)}
+  .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  input.f{flex:1;min-width:180px;border:1px solid var(--n20);border-radius:7px;padding:8px 11px;font:inherit;font-size:13.5px;outline:none;background:var(--n0)}
+  input.secure{font-family:monospace;letter-spacing:2px}
+  .btn{border:1px solid transparent;border-radius:7px;padding:8px 15px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--blue);color:#fff} .btn.ok{background:var(--ok);color:#fff} .btn.s{background:var(--n0);border-color:var(--n20)}
+  .reuse{font-size:12px;color:var(--ok);margin-top:7px}
+  .lock{font-size:12px;color:var(--n60);margin-top:6px}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n0:#292827;--n2:#201f1e;--n4:#1b1a19;--n6:#262524;--n8:#323130;--n16:#3b3a39;--n20:#484644;--n60:#a19f9d;--n70:#c8c6c4;--n90:#f3f2f1;--info:#04243b;--okbg:#0b2e0b;--warnbg:#3d2f00}body{background:var(--n4)}.ask{background:#2a230f;border-color:#5a4a1e}.ask .q{color:#f0c674}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="mark">DG</span> Σήμερα</div>
+    <div class="counts"><span><b>3</b> χρειάζονται εσένα</span><span><b>3</b> τρέχουν</span><span><b>2</b> έτοιμα</span></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- NEEDS YOU -->
+    <h2>⚡ Χρειάζονται εσένα τώρα <span class="pill">ο agent περιμένει</span></h2>
+
+    <div class="card need">
+      <div class="chead"><span class="type ticket">TICKET</span><span class="cust">Euronics · panagiotis.kourbetis</span></div>
+      <div class="title">Ταξινόμηση προϊόντων με διαθεσιμότητα (μεγαλύτερο υπόλοιπο πρώτο)</div>
+      <div class="who"><span class="av" style="background:#107C10">S1</span> softone-engineer · <span class="dot wait">περιμένει διευκρίνιση</span> · ξεκίνησε 10:42</div>
+      <div class="explain">Έφτιαξε κεντρικό <code>productOrderBy()</code> (default = διαθεσιμότητα ↓), migration + index, tests. Έτοιμο — εκτός από ένα σημείο.</div>
+      <div class="ask"><div class="q">❓ <b>ο agent ρωτάει:</b> Στην <b>αναζήτηση</b> να υπερισχύει η διαθεσιμότητα ή το relevance score;</div>
+        <div class="row"><input class="f" placeholder="Γράψε την απάντησή σου…"><button class="btn p">Απάντησε →</button></div>
+      </div>
+      <div class="reuse">♻︎ dgespa-libs softone-sync · μηχανή διαθεσιμότητας (HMAC) · υπάρχον sort dropdown</div>
+    </div>
+
+    <div class="card need">
+      <div class="chead"><span class="type env">.ENV ΠΑΡΑΜΕΤΡΟΣ</span><span class="cust">έργο: mylens (wooMakis)</span></div>
+      <div class="title">Χρειάζεται κλειδί WooCommerce για να συνεχίσει το sync</div>
+      <div class="who"><span class="av" style="background:#CA5D00">IN</span> integration-engineer · <span class="dot wait">μπλοκαρισμένο</span></div>
+      <div class="explain">Ο connector χρειάζεται <code>WOO_CONSUMER_SECRET</code>. Μπαίνει κρυπτογραφημένο στο <code>.env.local</code> — δεν εμφανίζεται ποτέ, ούτε σε μένα.</div>
+      <div class="row"><input class="f secure" type="password" placeholder="••••••••••••"><button class="btn ok">Καταχώρησε ασφαλώς 🔒</button></div>
+      <div class="lock">🔒 Αποθηκεύεται τοπικά στο .env του έργου, δεν φεύγει ποτέ, δεν καταγράφεται.</div>
+    </div>
+
+    <div class="card need">
+      <div class="chead"><span class="type new">ΝΕΟ ΕΡΓΟ — ΠΡΟΤΑΣΗ</span><span class="cust">από email · "Β2Β portal παπουτσιών"</span></div>
+      <div class="title">Πρόταση: νέο B2B portal με SoftOne stock + Box Now</div>
+      <div class="who"><span class="av" style="background:#0078D4">AR</span> architect ανέλυσε · conf 74% · <span class="dot wait">θέλει απόφαση</span></div>
+      <div class="explain">Postgres + Next 16. Το 70% υπάρχει έτοιμο στη μνήμη. Εκτίμηση: ~6 ημέρες. Αν δεχτείς, αρχικοποιώ repo + τοπική βάση + PMS project αυτόματα.</div>
+      <div class="reuse">♻︎ softboilerplate · courier-clients · better-auth starter · fluid-typography</div>
+      <div class="row"><button class="btn ok">Αποδοχή & αρχικοποίηση</button><button class="btn s">Δες ανάλυση</button><button class="btn s">Απόρριψη</button></div>
+    </div>
+
+    <!-- RUNNING -->
+    <h2>🔄 Τρέχουν — οι agents δουλεύουν</h2>
+
+    <div class="card">
+      <div class="chead"><span class="type proj">ΕΡΓΟ</span><span class="cust">Gellato Central · web+mobile</span></div>
+      <div class="title">Box Now αποστολές + ετικέτα A6</div>
+      <div class="who"><span class="av" style="background:#CA5D00">IN</span> integration-engineer · <span class="dot run">γράφει κώδικα</span></div>
+      <div class="prog"><div class="bar"><i style="width:62%"></i></div><span class="eta">62% · ETA ~18 λεπτά</span></div>
+      <div class="reuse">♻︎ electornet-ai courier module (δεν ξαναγράφεται)</div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><span class="type db">ΒΑΣΗ</span><span class="cust">έργο: smartmove</span></div>
+      <div class="title">Τοπική Postgres + PostGIS έτοιμη · build & seed</div>
+      <div class="who"><span class="av" style="background:#424242">DO</span> devops-engineer · <span class="dot run">seeding</span></div>
+      <div class="prog"><div class="bar"><i style="width:40%"></i></div><span class="eta">40% · ETA ~8 λεπτά</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><span class="type mock">MOCKUP</span><span class="cust">έργο: kimoncrm</span></div>
+      <div class="title">Mockup οθόνης «Προσφορές» για έγκριση</div>
+      <div class="who"><span class="av" style="background:#8A8A8A">UX</span> ui-ux-designer · <span class="dot run">σχεδιάζει</span></div>
+      <div class="prog"><div class="bar"><i style="width:85%"></i></div><span class="eta">85% · ETA ~3 λεπτά</span></div>
+    </div>
+
+    <!-- READY -->
+    <h2>✅ Έτοιμα για σένα</h2>
+
+    <div class="card">
+      <div class="chead"><span class="type proj">ΕΡΓΟ</span><span class="cust">Gellato · τοπική → production</span></div>
+      <div class="title">Βάση έτοιμη — migration στον production server</div>
+      <div class="who"><span class="av" style="background:#424242">DO</span> devops-engineer · <span class="dot done">περιμένει έγκριση</span></div>
+      <div class="explain">Η τοπική βάση δουλεύει & πέρασε tests. Έτοιμο migration (12 πίνακες) στον production. Reversible με backup.</div>
+      <div class="row"><button class="btn ok">Έγκριση migration → production</button><button class="btn s">Δες diff</button></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><span class="type ticket">TICKET</span><span class="cust">ORITHON</span></div>
+      <div class="title">Λογαριασμός VIVA api — απάντηση έτοιμη</div>
+      <div class="who"><span class="av" style="background:#107C10">S1</span> softone-engineer · <span class="dot done">QA pass</span></div>
+      <div class="explain">Έτοιμη απάντηση στον πελάτη + η λύση εφαρμόστηκε σε staging.</div>
+      <div class="row"><button class="btn ok">Έγκριση & αποστολή</button><button class="btn s">Δες/άλλαξε</button></div>
+    </div>
+
+  </div>
+</body>
+</html>
