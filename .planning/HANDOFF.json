@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T05:22:45.049Z",
+  "timestamp": "2026-12-10T05:26:58.732Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -22,41 +22,49 @@
     },
     {
       "status": "??",
-      "path": ".claude/agents/backend-engineer.md"
+      "path": ".claude/agents/ai-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/database-engineer.md"
+      "path": ".claude/agents/application-support-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/frontend-engineer.md"
+      "path": ".claude/agents/computer-vision-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/integration-engineer.md"
+      "path": ".claude/agents/infrastructure-design-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/principal-software-architect.md"
+      "path": ".claude/agents/iot-robotics-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/softone-engineer.md"
+      "path": ".claude/agents/qa-testing-engineer.md"
     },
     {
       "status": "??",
-      "path": "reports/committed-env-scan.csv"
+      "path": ".claude/agents/softone-support-engineer.md"
     },
     {
       "status": "??",
-      "path": "scripts/validation/remove-committed-env.sh"
+      "path": ".claude/agents/solution-design-engineer.md"
     },
     {
       "status": "??",
-      "path": "scripts/validation/scan-committed-env.sh"
+      "path": ".claude/agents/technical-support-supervisor.md"
+    },
+    {
+      "status": "??",
+      "path": ".claude/agents/technology-research-engineer.md"
+    },
+    {
+      "status": "??",
+      "path": ".claude/agents/ui-ux-designer.md"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)\n9f72f5e Add GSD planning handoff state\n1e3fe41 first commit"
+  "context_notes": "Recent commits:\n796816f security: remove committed .env from 11 repos (non-destructive) + 6 more agents\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)\n9f72f5e Add GSD planning handoff state\n1e3fe41 first commit"
 }
