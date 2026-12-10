@@ -17,6 +17,9 @@ export default function NewProjectPage() {
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [approved, setApproved] = useState<string | null>(null);
+  const [tasks, setTasks] = useState<any[] | null>(null);
+  const [plans, setPlans] = useState<Record<number, any>>({});
+  const [busyIdx, setBusyIdx] = useState<number | null>(null);
 
   async function analyze(refine = false) {
     if (!desc.trim()) return;
@@ -46,6 +49,26 @@ export default function NewProjectPage() {
       else setApproved(d.slug);
     } catch { setMsg('Σφάλμα δικτύου'); }
     setLoading(false);
+  }
+
+  async function decompose() {
+    if (!analysis) return;
+    setLoading(true); setMsg(null);
+    try {
+      const r = await fetch('/api/project/decompose', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ description: desc, analysis }) });
+      const d = await r.json();
+      if (d.error) setMsg('Σφάλμα: ' + d.error); else { setTasks(d.tasks || []); setPlans({}); }
+    } catch { setMsg('Σφάλμα δικτύου'); }
+    setLoading(false);
+  }
+  async function planFor(idx: number, task: any) {
+    setBusyIdx(idx); setMsg(null);
+    try {
+      const r = await fetch('/api/project/plan-task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task, description: desc, analysis }) });
+      const d = await r.json();
+      if (d.error) setMsg('Σφάλμα: ' + d.error); else setPlans((p) => ({ ...p, [idx]: d.plan }));
+    } catch { setMsg('Σφάλμα δικτύου'); }
+    setBusyIdx(null);
   }
 
   const chip = 'text-caption px-2 py-0.5 rounded-full bg-neutral-8 text-neutral-70';
@@ -103,8 +126,47 @@ export default function NewProjectPage() {
             </div>
           </section>
         )}
+
+        {analysis && (
+          <section className="bg-neutral-0 border border-neutral-10 rounded-lg shadow-fluent-8 p-4 mb-4">
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-subtitle font-semibold">Σχέδιο υλοποίησης · per-agent</h2>
+              <button onClick={decompose} disabled={loading}
+                className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 hover:bg-sisyphus-600 disabled:opacity-50">
+                {loading ? '…' : tasks ? 'Ξανά' : 'Σπάσε σε tasks'}</button>
+            </div>
+            {tasks === null && <p className="text-caption text-neutral-60">Ο orchestrator αναθέτει tasks στους specialists· κάθε agent βγάζει σχέδιο με reuse από τη μνήμη (όχι auto-apply).</p>}
+            {tasks && tasks.length === 0 && <p className="text-body-sm text-neutral-60">Καμία εργασία.</p>}
+            <div className="flex flex-col gap-2">
+              {(tasks || []).map((t, idx) => (
+                <div key={idx} className="rounded-sm bg-neutral-6 p-3">
+                  <div className="flex items-start gap-3">
+                    <span className="text-caption font-semibold px-1.5 py-0.5 rounded bg-sisyphus-500/10 text-sisyphus-500 whitespace-nowrap">{t.agent}</span>
+                    <div className="min-w-0 flex-1"><div className="text-body-sm font-semibold">{t.title}</div><div className="text-caption text-neutral-60">{t.scope}</div></div>
+                    <button onClick={() => planFor(idx, t)} disabled={busyIdx === idx}
+                      className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-2.5 py-1 hover:bg-neutral-10 disabled:opacity-50 whitespace-nowrap">
+                      {busyIdx === idx ? '…' : plans[idx] ? 'Ξανά' : 'Δημιουργία πλάνου'}</button>
+                  </div>
+                  {plans[idx] && <TaskPlanView plan={plans[idx]} />}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
+  );
+}
+
+function TaskPlanView({ plan }: { plan: any }) {
+  return (
+    <div className="mt-2 border-t border-neutral-10 pt-2 text-body-sm">
+      {plan.steps?.length > 0 && <><div className="text-caption font-semibold text-neutral-70">Βήματα</div><ol className="list-decimal pl-5 mb-2 space-y-0.5">{plan.steps.map((s: string, i: number) => <li key={i}>{s}</li>)}</ol></>}
+      {plan.files?.length > 0 && <><div className="text-caption font-semibold text-neutral-70">Αρχεία</div><ul className="mb-2 space-y-0.5">{plan.files.map((f: any, i: number) => <li key={i}><span className={`text-caption px-1 rounded ${f.action === 'create' ? 'bg-success-50 text-success-500' : 'bg-warning-50 text-warning-500'}`}>{f.action}</span> <code className="text-caption">{f.path}</code> — {f.what}</li>)}</ul></>}
+      {plan.reused?.length > 0 && <div className="mb-2"><span className="text-caption font-semibold text-success-500">♻︎ reuse:</span> {plan.reused.join(', ')}</div>}
+      {plan.codeSketch && <><div className="text-caption font-semibold text-neutral-70">Code sketch</div><pre className="text-caption bg-neutral-8 rounded-sm p-2 overflow-x-auto mb-2 whitespace-pre-wrap">{plan.codeSketch}</pre></>}
+      {plan.risks?.length > 0 && <div className="text-caption text-danger-500">Ρίσκα: {plan.risks.join(' · ')}</div>}
+    </div>
   );
 }
 
