@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T05:36:17.762Z",
+  "timestamp": "2026-12-10T05:38:45.377Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -22,53 +22,45 @@
     },
     {
       "status": "??",
-      "path": ".claude/skills/code-reuse-discovery/"
+      "path": ".claude/hooks/session-start-context.sh"
     },
     {
       "status": "??",
-      "path": ".claude/skills/corporate-memory-retrieval/"
+      "path": "orchestration/README.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/corporate-memory-update/"
+      "path": "workflows/bug-resolution.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/dgproject-integration/"
+      "path": "workflows/feature-development.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/new-project-init/"
+      "path": "workflows/knowledge-learning.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/office-design/"
+      "path": "workflows/new-project.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/office-develop/"
+      "path": "workflows/project-audit.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/office-init/"
+      "path": "workflows/research.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/office-research/"
+      "path": "workflows/solution-design.md"
     },
     {
       "status": "??",
-      "path": ".claude/skills/office-status/"
-    },
-    {
-      "status": "??",
-      "path": ".claude/skills/office-sync/"
-    },
-    {
-      "status": "??",
-      "path": ".claude/skills/repository-analysis/"
+      "path": "workflows/technical-support.md"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components\n3b40ba2 Phase 3 complete: all 24 specialist agents\n796816f security: remove committed .env from 11 repos (non-destructive) + 6 more agents\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)"
+  "context_notes": "Recent commits:\n0c06766 Phase 10+12: office-native skills + 15 office-* commands\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components\n3b40ba2 Phase 3 complete: all 24 specialist agents\n796816f security: remove committed .env from 11 repos (non-destructive) + 6 more agents\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory"
 }
