@@ -49,6 +49,7 @@ export default async function ConsolePage({ searchParams }: { searchParams: Prom
           );
         })}
         <hr className="w-8 border-neutral-16 my-1" />
+        <a href="/folders" className="grid place-items-center w-10 h-10 rounded-[10px] bg-neutral-70 text-white shadow-fluent-2" title="Folders — ανάλυση / PMS / files">📁</a>
         <div className="relative grid place-items-center w-10 h-10 rounded-[10px] bg-warning-500 text-white cursor-pointer shadow-fluent-2" title="Tickets">🎫
           {openTickets.length > 0 && <span className="absolute -top-1 -right-1 min-w-[16px] h-4 rounded-full bg-dg-red-500 text-white text-[10px] grid place-items-center px-1 border-2 border-neutral-2">{openTickets.length}</span>}
         </div>
