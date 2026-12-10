@@ -3,6 +3,7 @@ import { getDossier } from '@/lib/project';
 import ProjectDocs from '@/app/components/ProjectDocs';
 import ProjectEnv from '@/app/components/ProjectEnv';
 import ProjectDb from '@/app/components/ProjectDb';
+import LiveStatus from '@/app/components/LiveStatus';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
   const a = d.analysis;
   const tasksByStatus: Record<string, number> = {};
   for (const t of d.pms.tasks) tasksByStatus[t.status || '—'] = (tasksByStatus[t.status || '—'] || 0) + 1;
+  const running = d.pms.tasks.filter((t: any) => ['in_progress', 'doing', 'started', 'planning'].includes(t.status))
+    .map((t: any) => ({ title: t.title, agent: t.agentKey || (t.description || '').match(/\[agent:\s*([^\]]+)\]/i)?.[1] || null }));
 
   return (
     <main className="min-h-screen bg-neutral-4">
@@ -29,7 +32,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
         <Link href="/folders" className="text-caption text-sisyphus-500 hover:underline">📁 Φάκελος</Link>
       </header>
 
-      <div className="max-w-6xl mx-auto px-5 py-5 grid gap-4" style={{ gridTemplateColumns: '1fr 360px' }}>
+      <div className="max-w-6xl mx-auto px-5 pt-5">
+        <LiveStatus repo={d.repo} running={running} initialLastAt={null} />
+      </div>
+      <div className="max-w-6xl mx-auto px-5 pt-4 pb-5 grid gap-4" style={{ gridTemplateColumns: '1fr 360px' }}>
         {/* ΑΡΙΣΤΕΡΑ: το τεκμηριωμένο έργο */}
         <div className="flex flex-col gap-4 min-w-0">
           <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">

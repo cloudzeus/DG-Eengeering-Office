@@ -104,6 +104,20 @@ function claudeHistory(folder: string): Dossier['claude'] {
   return { dir, sessions: files.length, totalLines, prompts: dedup.slice(0, 250) };
 }
 
+/** Is a Claude Code session for this folder active right now? (newest transcript mtime) */
+export function sessionActivity(folder: string): { active: boolean; lastAt: string | null; agoMin: number | null } {
+  const dir = path.join(os.homedir(), '.claude/projects', folder.replace(/\//g, '-'));
+  let newest = 0;
+  try { for (const f of fs.readdirSync(dir)) if (f.endsWith('.jsonl')) { const m = fs.statSync(path.join(dir, f)).mtimeMs; if (m > newest) newest = m; } } catch {}
+  if (!newest) return { active: false, lastAt: null, agoMin: null };
+  const agoMin = Math.round((Date.now() - newest) / 60000);
+  return { active: agoMin < 3, lastAt: new Date(newest).toISOString().slice(0, 16).replace('T', ' '), agoMin };
+}
+
+export function folderForRepo(repo: string): string | null {
+  return listLocalFolders().find((x) => x.repo === repo)?.folder || null;
+}
+
 export async function getDossier(repo: string): Promise<Dossier | null> {
   const f = listLocalFolders().find((x) => x.repo === repo);
   if (!f) return null;
