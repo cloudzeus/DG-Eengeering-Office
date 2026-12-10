@@ -6,25 +6,31 @@
   "env": { "claude_code": "2.1.341", "gh": "2.98.0", "node": "v24.10.0", "gh_account": "cloudzeus", "gh_scopes": ["repo", "read:org", "workflow", "gist"] },
   "phases": {
     "0": { "name": "environment+listing", "status": "done" },
-    "11": { "name": "scaffold", "status": "in_progress", "done": ["dirs", "CLAUDE.md", "rules/security", "rules/cost", "settings.json", "memory/README", "README"], "todo": ["INSTALL.md", "non-destructive installer script"] },
-    "1": { "name": "registry+analysis", "status": "in_progress", "metadata_done": true, "deep_analysis": { "status": "strategic_batch_done", "analyzed": 15, "of_selected": 15, "pending_portfolio": 142, "note": "remaining 142 deferred to office-sync; run build+fold scripts to extend" } },
-    "2": { "status": "todo" },
-    "3": { "name": "agents", "status": "done", "built": 24, "of": 24 },
-    "4": { "status": "todo" },
-    "5": { "name": "memory", "status": "in_progress", "done": ["structure", "record-format", "protocol"], "todo": ["index script", "lifecycle scripts"] },
-    "6": { "status": "todo" }, "7": { "status": "todo" }, "8": { "status": "todo" },
-    "9": { "status": "todo" }, "10": { "status": "todo" }, "12": { "status": "todo" },
-    "13": { "status": "in_progress", "done": ["rules/cost.md"] },
-    "14": { "status": "in_progress", "done": ["rules/security.md"] },
-    "15": { "status": "todo" }
+    "1": { "name": "registry+analysis", "status": "done", "metadata": 157, "deep_analyzed": 15, "pending_portfolio": 142, "extend_via": "/office-sync" },
+    "2": { "name": "engineering-profile", "status": "done", "file": "memory/corporate/engineering-profile.md" },
+    "3": { "name": "agents", "status": "done", "count": 24 },
+    "4": { "name": "workflows", "status": "done", "count": 8, "patterns": "orchestration/README.md" },
+    "5": { "name": "memory", "status": "done", "records": 8, "note": "structure+protocol+records; pluggable interface" },
+    "6": { "name": "hooks", "status": "done", "note": "safe idempotent SessionStart brief wired locally; opt-in wrap-up" },
+    "7": { "name": "dgproject", "status": "done", "note": "MCP map (24 tools) + 4 gaps documented; .mcp.json wiring pending user run-cmd" },
+    "8": { "name": "m365", "status": "done", "note": "spec only; needs user allowlist + Entra scopes" },
+    "9": { "name": "softone", "status": "done", "note": "knowledge domain; read-only default" },
+    "10": { "name": "skills", "status": "done", "native": 6, "commands": 15, "note": "rest mapped to existing global skills" },
+    "11": { "name": "scaffold+installer", "status": "done" },
+    "12": { "name": "office-commands", "status": "done", "count": 15 },
+    "13": { "name": "cost", "status": "done", "file": ".claude/rules/cost.md" },
+    "14": { "name": "security", "status": "done", "file": ".claude/rules/security.md", "remediation": "11 repos .env untracked" },
+    "15": { "name": "acceptance-tests", "status": "done", "result": "15/15 pass", "file": "tests/acceptance.sh" }
   },
-  "open_decisions": [
-    { "id": "D1", "about": "deep per-repo analysis scope + concurrency", "status": "resolved", "decision": "top ~15 strategic repos only; batches of 3-4; office-sync extends later" },
-    { "id": "D2", "about": "office repo visibility / push", "status": "resolved", "decision": "keep LOCAL only; do not push corporate content" }
+  "open_for_user": [
+    "Rotate keys from the 11 .env repos (external); optional history purge (destructive)",
+    "D4: SoftOne one-step vs two-step drift in dgwoocommSoftOne",
+    "Deep-analyze remaining 142 repos via /office-sync when useful",
+    "DGproject MCP run-command for .mcp.json wiring; approve 4 proposed MCP extensions",
+    "M365 allowlist + Entra scopes before ingestion",
+    "Security findings #2-#8 (reports/security-findings.md)",
+    "Decide repo visibility/push (currently local-only)"
   ],
-  "strategic_15": ["DGproject","dgwoocommSoftOne","dgsmartbi","DG-Complete","dgsmart","boilerplatecms","postgres-boilerplate","propertymanagement","b2beuronics","kollerisFrontEnd","dg-gdpr","iotSaas","peoplecounting","dgparking","electornet-ai"],
-  "analyzed_15": { "DGproject": "211b0ec", "dgwoocommSoftOne": "be23a93", "boilerplatecms": "8ec04fb", "propertymanagement": "088d59d", "postgres-boilerplate(=DGEspa)": "0b954e4", "dgsmart": "4be5f63", "dgsmartbi": "daf046f", "DG-Complete": "7e4d39b", "b2beuronics": "7d9e84f", "kollerisFrontEnd": "ef80191", "dg-gdpr": "8b05c98", "electornet-ai(=euronics-redesign)": "b3b27cd", "iotSaas": "432e711", "peoplecounting": "0b0abfb", "dgparking": "568d601" },
-  "core_agents_built": ["chief-engineering-orchestrator", "engineering-project-coordinator", "knowledge-engineer"],
-  "memory_records": ["standard-stack", "softone-auth-patterns", "postgres-exceptions", "fluid-typography", "milesight-webhook-pattern"],
-  "next_action": "Phase 2 engineering profile from the 15; then remaining 21 agents; Phase 10 skills; Phase 4 workflows; Phase 6 hooks; Phase 12 commands; Phase 15 tests. Security findings in reports/security-findings.md await user action."
+  "verification": "bash tests/acceptance.sh -> 15/15",
+  "next_action": "Office build complete. Use /office-status and the /office-* commands. Resume/extend via /office-sync."
 }
