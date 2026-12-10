@@ -9,7 +9,8 @@ export const dynamic = 'force-dynamic';
 const AV = ['#0078D4', '#107C10', '#CA5D00', '#8A8A8A', '#5c5c5c'];
 const initials = (s: string) => (s || '?').replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/).slice(0, 1).join('').slice(0, 2).toUpperCase();
 
-export default async function ConsolePage() {
+export default async function ConsolePage({ searchParams }: { searchParams: Promise<{ project?: string }> }) {
+  const sel = (await searchParams).project || null;
   const projects = getLinkedProjects();
   const components = getReusableComponents();
   const status = getOfficeStatus();
@@ -18,14 +19,15 @@ export default async function ConsolePage() {
     getDecisionInbox(projects.map((p) => ({ pms_project_id: p.pms_project_id, pms_project_name: p.pms_project_name }))),
   ]);
   const openTickets = tickets.filter((t) => ['new', 'analyzing', 'triaged', 'needs_info'].includes(t.status));
+  const shownItems = sel ? inbox.items.filter((i) => i.project === sel) : inbox.items;
 
   return (
     <div className="grid h-screen" style={{ gridTemplateColumns: '64px 1fr 320px', gridTemplateRows: '50px 1fr' }}>
       {/* TOP */}
       <header className="col-span-full flex items-center gap-3 px-4 border-b border-neutral-16 bg-neutral-2/90 backdrop-blur sticky top-0 z-10">
-        <div className="flex items-center gap-2 font-semibold text-[15px]">
+        <a href="/" className="flex items-center gap-2 font-semibold text-[15px]">
           <span className="grid place-items-center w-6 h-6 rounded-md bg-dg-red-500 text-white text-[12px] font-bold">DG</span> Office
-        </div>
+        </a>
         <div className="flex-1 max-w-[460px] ml-3">
           <input placeholder="🔎 Αναζήτηση σε έργα, tickets, μνήμη, components… (φυσική γλώσσα)"
             className="w-full border border-neutral-20 rounded-md px-3 py-1.5 text-body-sm outline-none focus:border-sisyphus-500 bg-neutral-0" />
@@ -37,11 +39,15 @@ export default async function ConsolePage() {
 
       {/* ICON RAIL */}
       <nav className="flex flex-col items-center gap-1.5 py-2.5 bg-neutral-2 border-r border-neutral-16 overflow-hidden">
-        {projects.map((p, i) => (
-          <div key={p.repo} className="flex flex-col items-center">
-            <div className="grid place-items-center w-10 h-10 rounded-[10px] text-white font-bold text-caption cursor-pointer shadow-fluent-2" style={{ background: AV[i % AV.length] }} title={p.pms_project_name || p.repo}>{initials(p.pms_project_name || p.repo)}</div>
-          </div>
-        ))}
+        {projects.map((p, i) => {
+          const name = p.pms_project_name || p.repo;
+          const active = sel === name;
+          return (
+            <a key={p.repo} href={active ? '/' : `/?project=${encodeURIComponent(name)}`} title={name}
+              className={`grid place-items-center w-10 h-10 rounded-[10px] text-white font-bold text-caption shadow-fluent-2 ${active ? 'ring-2 ring-offset-1 ring-sisyphus-500' : ''}`}
+              style={{ background: AV[i % AV.length] }}>{initials(name)}</a>
+          );
+        })}
         <hr className="w-8 border-neutral-16 my-1" />
         <div className="relative grid place-items-center w-10 h-10 rounded-[10px] bg-warning-500 text-white cursor-pointer shadow-fluent-2" title="Tickets">🎫
           {openTickets.length > 0 && <span className="absolute -top-1 -right-1 min-w-[16px] h-4 rounded-full bg-dg-red-500 text-white text-[10px] grid place-items-center px-1 border-2 border-neutral-2">{openTickets.length}</span>}
@@ -53,15 +59,18 @@ export default async function ConsolePage() {
 
       {/* MAIN */}
       <main className="overflow-y-auto px-6 py-5">
-        <h1 className="text-title-2 font-semibold">Office Console</h1>
-        <p className="text-caption text-neutral-60 mb-4">Γράψε τι θες, ρίξε αρχεία, αποφάσισε — όλα εδώ. {status.reposMapped} repos · {components.length} reusables · μνήμη τοπική.</p>
+        <h1 className="text-title-2 font-semibold">{sel || 'Office Console'}</h1>
+        <p className="text-caption text-neutral-60 mb-4">
+          {sel ? <>Φιλτράρισμα σε αυτό το έργο · <a href="/" className="text-sisyphus-500 hover:underline">× όλα τα έργα</a></>
+               : <>Γράψε τι θες, ρίξε αρχεία, αποφάσισε — όλα εδώ. {status.reposMapped} repos · {components.length} reusables · μνήμη τοπική.</>}
+        </p>
 
         <Composer />
 
         <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
           <h2 className="text-subtitle font-semibold mb-1">Αποφάσεις — ζωντανά</h2>
           <p className="text-caption text-neutral-60 mb-3">Resolutions προς έγκριση, αναπάντητες ερωτήσεις πελατών — κάθε κλικ = η έγκρισή σου.</p>
-          <DecisionInbox items={inbox.items} error={inbox.error} />
+          <DecisionInbox items={shownItems} error={inbox.error} />
         </section>
       </main>
 
