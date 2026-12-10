@@ -23,14 +23,29 @@ Prisma/MySQL (~61 models), Azure AD auth, Microsoft Graph + SoftOne integrations
 Maps cleanly onto the Project Coordinator agent's needs: list/read projects, register
 agents, assign/start tasks, report progress/blockers, submit resolutions, upload deliverables.
 
-## Gaps (proposed DGproject extensions — require human approval before building)
+## Gaps — the APP has these, the MCP does NOT expose them (correction 2026-12-10)
 
-1. **Ticket management** — no MCP tools for support tickets (list/get/classify/assign/
-   resolve). Needed by the Technical Support workflow.
-2. **Customer context** — no MCP tools to read authorized customer info/history.
-3. **Knowledge retrieval** — no tools to query prior incidents/decisions from DGproject.
-4. **AuthN/AuthZ on the MCP transport** — stdio + no auth. Must NOT be exposed beyond the
-   local machine without proper authentication/authorization (Phase 7/14 requirement).
+DGproject's schema already models a full ticketing + Q&A + knowledge layer; the 24 MCP
+tools just don't surface it yet. Confirmed models (`prisma/schema.prisma`):
+`Ticket, TicketMessage, TicketEvent, TicketAttachment, TicketRequirement, TicketSource`
+(AI-triage pipeline: new→analyzing→triaged→converted→resolved→closed; categories
+bug/feature/support/question/billing), `TaskQuestion`, `CustomerQuestion`,
+`KnowledgeEntry`, `AcceptanceRequest`, `ProposalAnalysis/Item`, `MeetingNote/Requirement`,
+`SoftoneItem`, `Vault*` (a secrets vault). Tickets/questions link to Tasks via `taskId`.
+
+### ✅ DELIVERED 2026-12-10 — 7 new MCP tools (24 → 31), on branch `office/mcp-tickets-and-ai-fix`
+(verified live: tools/list=31, list_tickets returns real tickets; unit test passes; NOT merged.)
+- **Tickets** (read): `list_tickets` (status/category/project filter), `get_ticket`
+  (+messages thread, events, requirements, attachments, AI triage, linked task).
+- **Questions** (read+answer): `list_task_questions`, `answer_task_question`,
+  `list_customer_questions`, `answer_customer_question` (answers resolve the operator + clear reminders).
+- **Knowledge** (read): `search_knowledge`.
+
+### Still proposed (approval-gated — `proposed-extensions.md`)
+- **Customer context** — `get_customer_context`, `list_customer_assets` (P2).
+- Ticket writes — `add_ticket_message`, `set_ticket_status`, `convert_ticket_to_task`.
+- **P0 robustness** — try/catch startup + lazy app-services bridge.
+- **AuthN/AuthZ on the transport** — stdio + no auth; must NOT be networked without it (P4).
 
 ## Integration status
 - [x] Capabilities discovered and documented (evidence-based).

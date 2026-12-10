@@ -17,6 +17,9 @@ DGproject is the **system of record** for projects, tasks, tickets, customers an
 - Resolution: `submit_resolution`, `request_changes`, `approve_resolution`,
   `send_task_resolution_email`
 - Files: `list_files`, `read_file`, `upload_file`, `upload_task_attachment`
+- Tickets (new): `list_tickets`, `get_ticket`
+- Questions (new): `list_task_questions`, `answer_task_question`, `list_customer_questions`, `answer_customer_question`
+- Knowledge (new): `search_knowledge`
 
 ## Launch / connection
 Wired in `.mcp.json` as server **`dgproject`** via `integrations/dgproject/launch-dgproject-mcp.sh`

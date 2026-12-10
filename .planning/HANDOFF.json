@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T06:18:53.446Z",
+  "timestamp": "2026-12-10T06:56:37.781Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -21,26 +21,10 @@
       "path": ".planning/HANDOFF.json"
     },
     {
-      "status": "??",
-      "path": "registry/projects/bindings.json"
-    },
-    {
-      "status": "??",
-      "path": "registry/projects/local-checkouts.tsv"
-    },
-    {
-      "status": "??",
-      "path": "registry/projects/pms-projects.json"
-    },
-    {
-      "status": "??",
-      "path": "scripts/synchronization/link-project.mjs"
-    },
-    {
-      "status": "??",
-      "path": "scripts/synchronization/scan-local-checkouts.sh"
+      "status": "M",
+      "path": "integrations/dgproject/mcp-capabilities.md"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n82ef84f DGproject MCP: operator email set + verified live (list_projects)\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json\nf9e882f Phase 15 + deliverables: acceptance tests (15/15), installer, operating/maintenance/completion docs, registries\nd6ae7a0 Phase 4+6: 8 orchestration workflows + continuous-learning hooks"
+  "context_notes": "Recent commits:\n2e997e2 link electornet-ai (euronics-redesign) <-> PMS 'MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE'\n0af2a2a Add PMS project <-> working folder <-> repo binding\n82ef84f DGproject MCP: operator email set + verified live (list_projects)\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json"
 }
