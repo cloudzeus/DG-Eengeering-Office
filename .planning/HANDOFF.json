@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T06:05:26.794Z",
+  "timestamp": "2026-12-10T06:07:28.129Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -18,45 +18,17 @@
   "uncommitted_files": [
     {
       "status": "M",
-      "path": ".claude/skills/dgproject-integration/SKILL.md"
-    },
-    {
-      "status": "M",
-      "path": ".gitignore"
-    },
-    {
-      "status": "M",
       "path": ".planning/HANDOFF.json"
     },
     {
       "status": "M",
-      "path": "integrations/dgproject/mcp-capabilities.md"
-    },
-    {
-      "status": "M",
-      "path": "state/execution-state.json"
+      "path": "state/audit.log.jsonl"
     },
     {
       "status": "??",
-      "path": ".mcp.json"
-    },
-    {
-      "status": "??",
-      "path": "integrations/dgproject/TROUBLESHOOTING.md"
-    },
-    {
-      "status": "??",
-      "path": "integrations/dgproject/launch-dgproject-mcp.sh"
-    },
-    {
-      "status": "??",
-      "path": "integrations/dgproject/operator.env.example"
-    },
-    {
-      "status": "??",
-      "path": "integrations/dgproject/proposed-extensions.md"
+      "path": "memory/experience/dgproject-mcp-cwd-fix.md"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\nf9e882f Phase 15 + deliverables: acceptance tests (15/15), installer, operating/maintenance/completion docs, registries\nd6ae7a0 Phase 4+6: 8 orchestration workflows + continuous-learning hooks\n0c06766 Phase 10+12: office-native skills + 15 office-* commands\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components\n3b40ba2 Phase 3 complete: all 24 specialist agents"
+  "context_notes": "Recent commits:\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json\nf9e882f Phase 15 + deliverables: acceptance tests (15/15), installer, operating/maintenance/completion docs, registries\nd6ae7a0 Phase 4+6: 8 orchestration workflows + continuous-learning hooks\n0c06766 Phase 10+12: office-native skills + 15 office-* commands\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components"
 }
