@@ -1,0 +1,27 @@
+repo,default_branch,committed_env_files
+filesStamos,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+epicGellato,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+multiGdpr,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+strapihotel,master,.env
+parkingApp,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+ML-kolleris,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+CRMTEMPLATE,main,.env
+callCenterApplication,main,.env
+sipbot,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+shopAdmin,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+hdcFront,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+magentoFront,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+milesight,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+espaboilerPlate,master,.env
+nextjs-zegocloud-uikits,main,.env.local
+nextjs-people-counter,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+multilingual-video-conference,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+VAT2INFO,master,.env
+AIC_SYNC_VTIGER,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+singleConnector,master,.env
+portfolio,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+newConnectorKolleris,master,.env
+gitlearn,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+shopium,master,.env.development
+ibk-backend,HEAD,{"message":"Git Repository is empty.","documentation_url":"https://docs.github.com/rest/git/trees#get-a-tree","status":"409"}
+backend.breezerentals.gr,master,.env

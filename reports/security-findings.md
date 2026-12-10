@@ -23,6 +23,24 @@ checked only if present / failures are logged not rejected. A single hardened,
 fail-closed Milesight-webhook verifier (shared util) would fix all three and any future
 Milesight integration. Recorded as experiential memory `milesight-webhook-pattern`.
 
+## ✅ Remediation applied 2026-12-10 (committed `.env` removal)
+
+Portfolio-wide scan (`scripts/validation/scan-committed-env.sh`, names only — no secret
+values read) found a committed env file in **11 repos**. All were untracked
+non-destructively (`git rm --cached` + `.gitignore`, `.env.example` kept, pushed to the
+default branch — **no history rewrite, no force-push**, so running deployments are
+unaffected). Repos: boilerplatecms, strapihotel, CRMTEMPLATE, callCenterApplication,
+espaboilerPlate, nextjs-zegocloud-uikits (`.env.local`), VAT2INFO, singleConnector,
+newConnectorKolleris, shopium (`.env.development`), backend.breezerentals.gr.
+All verified clean at HEAD. Script: `scripts/validation/remove-committed-env.sh`.
+
+> **STILL REQUIRED BY YOU — the keys remain compromised:**
+> 1. **Rotate** every secret that was in those files (removal from the tip does NOT
+>    un-leak a value already in history / already pushed). boilerplatecms was **public**.
+> 2. Optional **history purge** (`git filter-repo` + force-push) to scrub the values from
+>    old commits — this IS destructive (rewrites SHAs, needs force-push). Say the word and
+>    I'll do it per repo, but rotate first regardless.
+
 ## Recommended actions (for your decision — not auto-applied)
 
 1. **#1** — rotate the exposed keys, then purge `.env` from history (`git filter-repo`) and

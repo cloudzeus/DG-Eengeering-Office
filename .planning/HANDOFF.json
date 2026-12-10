@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T05:09:31.933Z",
+  "timestamp": "2026-12-10T05:22:45.049Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -18,77 +18,45 @@
   "uncommitted_files": [
     {
       "status": "M",
-      "path": ".gitignore"
-    },
-    {
-      "status": "M",
       "path": ".planning/HANDOFF.json"
     },
     {
-      "status": "M",
-      "path": "registry/repositories/INDEX.md"
-    },
-    {
-      "status": "M",
-      "path": "registry/repositories/index.json"
-    },
-    {
-      "status": "M",
-      "path": "state/execution-state.json"
-    },
-    {
-      "status": "M",
-      "path": "state/roadmap.md"
+      "status": "??",
+      "path": ".claude/agents/backend-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/chief-engineering-orchestrator.md"
+      "path": ".claude/agents/database-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/engineering-project-coordinator.md"
+      "path": ".claude/agents/frontend-engineer.md"
     },
     {
       "status": "??",
-      "path": ".claude/agents/knowledge-engineer.md"
+      "path": ".claude/agents/integration-engineer.md"
     },
     {
       "status": "??",
-      "path": "integrations/dgproject/mcp-capabilities.md"
+      "path": ".claude/agents/principal-software-architect.md"
     },
     {
       "status": "??",
-      "path": "memory/engineering/fluid-typography.md"
+      "path": ".claude/agents/softone-engineer.md"
     },
     {
       "status": "??",
-      "path": "memory/engineering/postgres-exceptions.md"
+      "path": "reports/committed-env-scan.csv"
     },
     {
       "status": "??",
-      "path": "memory/engineering/softone-auth-patterns.md"
+      "path": "scripts/validation/remove-committed-env.sh"
     },
     {
       "status": "??",
-      "path": "memory/engineering/standard-stack.md"
-    },
-    {
-      "status": "??",
-      "path": "memory/experience/milesight-webhook-pattern.md"
-    },
-    {
-      "status": "??",
-      "path": "reports/analysis/"
-    },
-    {
-      "status": "??",
-      "path": "reports/security-findings.md"
-    },
-    {
-      "status": "??",
-      "path": "scripts/discovery/fold-analysis.mjs"
+      "path": "scripts/validation/scan-committed-env.sh"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)\n9f72f5e Add GSD planning handoff state\n1e3fe41 first commit"
+  "context_notes": "Recent commits:\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)\n9f72f5e Add GSD planning handoff state\n1e3fe41 first commit"
 }
