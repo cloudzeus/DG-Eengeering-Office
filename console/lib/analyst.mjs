@@ -82,7 +82,9 @@ export async function planTask({ task, description, analysis }) {
   const reuse = hits.map((h) => `- ${h.title}: ${h.body.slice(0, 150)}`).join('\n') || '(κανένα)';
   const sys = persona + `\n\n---\nΒγάλε ΣΧΕΔΙΟ ΥΛΟΠΟΙΗΣΗΣ για το task σου (ΟΧΙ εκτέλεση). Χρησιμοποίησε τα διαθέσιμα reusables· μην ξαναγράφεις ό,τι υπάρχει. Απάντησε ΑΥΣΤΗΡΑ με JSON:
 {"steps":[string], "files":[{"path": string, "action": "create"|"modify", "what": string}], "reused":[string], "codeSketch": string, "risks":[string]}`;
-  const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ ΑΝΑΛΥΣΗΣ: ${analysis.summary}\nDB: ${analysis.dbChoice}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΔώσε το JSON σχέδιο.`;
+  const stack = [(analysis.frameworks || []).join(', '), (analysis.databases || []).join(', ')].filter(Boolean).join(' | ');
+  const dbLine = analysis.dbChoice ? `ΒΑΣΗ: ${analysis.dbChoice} (ΧΡΗΣΙΜΟΠΟΙΗΣΕ ΑΥΤΗΝ, όχι άλλη)` : 'ΒΑΣΗ: ανίχνευσε από το stack — ΜΗΝ υποθέσεις MySQL αν το stack λέει Postgres';
+  const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ: ${analysis.summary || ''}\n${stack ? `STACK: ${stack}\n` : ''}${analysis.architecture ? `ΑΡΧΙΤΕΚΤΟΝΙΚΗ: ${analysis.architecture}\n` : ''}${(analysis.integrations || []).length ? `INTEGRATIONS: ${analysis.integrations.join(', ')}\n` : ''}${dbLine}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΒάσισε το σχέδιο στο ΠΡΑΓΜΑΤΙΚΟ stack του έργου. Δώσε το JSON σχέδιο.`;
   return parseJsonLoose(await claude(sys, user, 14000));
 }
 

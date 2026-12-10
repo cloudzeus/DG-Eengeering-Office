@@ -41,7 +41,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
     if (!sel) return; setBusy('plan');
     if (feedback) setThread((x) => [...x, { who: 'me', text: feedback }]);
     try {
-      const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback }) });
+      const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback, repo }) });
       const d = await r.json();
       if (d.error) setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα: ' + d.error }]);
       else {
