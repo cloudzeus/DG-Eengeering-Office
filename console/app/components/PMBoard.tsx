@@ -44,7 +44,13 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
       const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback }) });
       const d = await r.json();
       if (d.error) setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα: ' + d.error }]);
-      else setThread((x) => [...x, { who: 'agent', text: d.plan.codeSketch || 'Σχέδιο έτοιμο.', plan: d.plan }]);
+      else {
+        const n = d.plan.steps?.length || 0;
+        const lead = d.plan.reused?.length
+          ? `♻︎ Βρήκα reuse: ${d.plan.reused.slice(0, 2).join(', ')}. Σχέδιο ${n} βημάτων — δεν ξαναγράφω ό,τι υπάρχει.`
+          : `Σχέδιο υλοποίησης — ${n} βήματα.`;
+        setThread((x) => [...x, { who: 'agent', text: lead, plan: d.plan }]);
+      }
     } catch { setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα δικτύου' }]); }
     setReply(''); setBusy(null);
   }
@@ -111,15 +117,17 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
             <button onClick={() => setSel(null)} className="ml-auto text-neutral-60 text-caption">✕</button>
           </div>
           <div className="flex-1 overflow-auto p-3 flex flex-col gap-2.5">
-            {sel.description && <div className="text-caption text-neutral-60">{sel.description.replace(/\[agent:[^\]]+\]/g, '').trim()}</div>}
+            {sel.description && <div className="text-caption text-neutral-60 bg-neutral-6 border border-neutral-16 rounded-lg p-2 max-h-28 overflow-auto whitespace-pre-wrap">{sel.description.replace(/\[agent:[^\]]+\]/g, '').trim()}</div>}
             {thread.length === 0 && <button onClick={() => plan()} disabled={busy === 'plan'} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-2 hover:bg-sisyphus-600 disabled:opacity-50 w-fit">{busy === 'plan' ? 'Ο agent σχεδιάζει…' : '🤖 Σχέδιο υλοποίησης από τον agent'}</button>}
             {thread.map((m, i) => (
               <div key={i} className={m.who === 'me' ? 'self-end max-w-[90%]' : 'max-w-[95%]'}>
                 <div className={`rounded-[10px] px-3 py-2 text-body-sm ${m.who === 'me' ? 'bg-sisyphus-500 text-white' : 'bg-neutral-0 border border-neutral-16'}`}>{m.text}</div>
                 {m.plan && <div className="bg-neutral-6 border border-neutral-16 rounded-lg p-2.5 mt-1.5 text-caption">
-                  {m.plan.steps?.length > 0 && <ol className="list-decimal pl-4 space-y-0.5 mb-1.5">{m.plan.steps.map((s: string, j: number) => <li key={j}>{s}</li>)}</ol>}
-                  {m.plan.files?.length > 0 && <div className="text-neutral-60">📁 {m.plan.files.map((f: any) => f.path).join(' · ')}</div>}
-                  {m.plan.reused?.length > 0 && <div className="text-success-500 mt-1">♻︎ {m.plan.reused.join(', ')}</div>}
+                  {m.plan.reused?.length > 0 && <div className="flex flex-wrap gap-1 mb-2">{m.plan.reused.map((r: string, j: number) => <span key={j} className="bg-success-50 text-success-500 rounded-full px-2 py-0.5">♻︎ {r}</span>)}</div>}
+                  {m.plan.steps?.length > 0 && <ol className="list-decimal pl-4 space-y-1 mb-2 max-h-56 overflow-auto">{m.plan.steps.map((s: string, j: number) => <li key={j} className="leading-snug">{s}</li>)}</ol>}
+                  {m.plan.files?.length > 0 && <div className="flex flex-wrap gap-1 mb-1">{m.plan.files.map((f: any, j: number) => <span key={j} className="bg-neutral-0 border border-neutral-16 rounded px-1.5 py-0.5 font-mono text-[10px]">📄 {typeof f === 'string' ? f : f.path}</span>)}</div>}
+                  {m.plan.risks?.length > 0 && <div className="text-danger-500 mt-1">⚠ {m.plan.risks.slice(0, 3).join(' · ')}</div>}
+                  {m.plan.codeSketch && <details className="mt-1.5"><summary className="cursor-pointer text-neutral-60">Code sketch</summary><pre className="whitespace-pre-wrap text-[10.5px] bg-neutral-0 border border-neutral-16 rounded p-2 mt-1 max-h-60 overflow-auto">{m.plan.codeSketch}</pre></details>}
                 </div>}
               </div>
             ))}
