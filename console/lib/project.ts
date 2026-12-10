@@ -5,6 +5,7 @@ import os from 'node:os';
 import { listLocalFolders } from './folders';
 import { search, listDocs } from './rag.mjs';
 import { callTool } from './dgproject-mcp.mjs';
+import { listEnvKeys } from './env-manager';
 
 const OFFICE = process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..');
 
@@ -21,6 +22,7 @@ export type Dossier = {
   documents: { name: string; chunks: number }[];
   tree: TreeNode[];
   agents: { roster: AgentRole[]; activity: AuditRow[] };
+  envKeys: string[];
 };
 
 const SKIP = new Set(['node_modules', '.next', '.git', 'dist', 'build', '.turbo', 'coverage', 'out', 'vendor', '.vercel']);
@@ -123,5 +125,6 @@ export async function getDossier(repo: string): Promise<Dossier | null> {
     repo: f.repo, folder: f.folder, pmsId: f.pmsId, pmsName: f.pmsName, pmsCode: null,
     analysis, pms, memory, claude: claudeHistory(f.folder),
     documents, tree: treeOf(f.folder), agents: { roster: roster(), activity: audit(repo, f.pmsId) },
+    envKeys: listEnvKeys(f.folder),
   };
 }

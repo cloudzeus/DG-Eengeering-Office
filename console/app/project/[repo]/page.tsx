@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getDossier } from '@/lib/project';
 import ProjectDocs from '@/app/components/ProjectDocs';
+import ProjectEnv from '@/app/components/ProjectEnv';
+import ProjectDb from '@/app/components/ProjectDb';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,6 +77,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
           <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
             <h2 className="text-subtitle font-semibold mb-2">Έγγραφα</h2>
             <ProjectDocs repo={d.repo} initial={d.documents} />
+          </section>
+
+          {/* Παράμετροι (.env) */}
+          <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
+            <h2 className="text-subtitle font-semibold mb-2">Παράμετροι (.env) — ασφαλές</h2>
+            <ProjectEnv repo={d.repo} initialKeys={d.envKeys} />
+          </section>
+
+          {/* Βάση δεδομένων */}
+          <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
+            <h2 className="text-subtitle font-semibold mb-2">Βάση δεδομένων</h2>
+            <ProjectDb repo={d.repo} hasProdUrl={d.envKeys.includes('PROD_DATABASE_URL')} hasDbUrl={d.envKeys.includes('DATABASE_URL')} />
           </section>
 
           {/* Διάταξη έργου */}
