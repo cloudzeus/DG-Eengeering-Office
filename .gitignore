@@ -38,3 +38,5 @@ node_modules/
 .cache/
 __pycache__/
 *.pyc
+reports/analysis/*.json
+!reports/analysis/.gitkeep

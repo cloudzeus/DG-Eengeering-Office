@@ -6,10 +6,10 @@ human-readable mirror. Legend: ✅ done · 🔄 in progress · ⬜ todo.
 | # | Phase | Status | Output |
 |---|-------|--------|--------|
 | 0 | Environment inspection + portfolio listing | ✅ | 157 repos, env verified |
-| 11 | Repo scaffold (structure, CLAUDE.md, rules, settings, README) | 🔄 | this repo |
-| 1 | Repository registry (metadata) + deep analysis in batches | 🔄 | `registry/repositories/` (metadata ✅, deep ⬜ gated on cost decision) |
-| 2 | Corporate Engineering Profile (evidence-based) | ⬜ | `memory/corporate/engineering-profile.md` |
-| 3 | 24 specialist agent definitions | ⬜ | `.claude/agents/*.md` |
+| 11 | Repo scaffold (structure, CLAUDE.md, rules, settings, README) | ✅ | this repo (INSTALL.md pending) |
+| 1 | Repository registry (metadata) + deep analysis in batches | ✅ | 157 metadata + 15 deep-analyzed; 142 deferred to office-sync; `reports/security-findings.md` |
+| 2 | Corporate Engineering Profile (evidence-based) | ⬜ | `memory/corporate/engineering-profile.md` (next) |
+| 3 | 24 specialist agent definitions | 🔄 | 3/24 built (`.claude/agents/`) |
 | 4 | Multi-agent orchestration workflows (8) | ⬜ | `workflows/*.md` + `orchestration/` |
 | 5 | Persistent corporate memory | 🔄 | `memory/` (structure + protocol ✅) |
 | 6 | Continuous-learning hooks | ⬜ | `.claude/hooks/` + `.claude/settings.json` |
@@ -24,9 +24,13 @@ human-readable mirror. Legend: ✅ done · 🔄 in progress · ⬜ todo.
 
 ## Decision log
 
-- **D1 (open):** Deep per-repo analysis scope/pace for 157 repos. Metadata registry is
-  done cheaply; deep analysis (clone + read) is the main Claude Max cost. Awaiting the
-  user's batch budget (how many repos, which tiers, concurrency) before fanning out.
+- **D1 (resolved):** deep analysis = top ~15 strategic repos only; batches of 3–4;
+  office-sync extends to the other 142 later. Done.
+- **D2 (resolved):** office repo stays **local only** — no push of corporate content.
+- **D3 (open, for user):** 8 security findings in `reports/security-findings.md` await
+  your decision (esp. #1 committed `.env`, #2 secret leak, Milesight webhook pattern).
+- **D4 (open, for user):** resolve SoftOne one-step-vs-two-step drift in `dgwoocommSoftOne`
+  (`memory/engineering/softone-auth-patterns.md`).
 
 ## Order of execution (after D1)
 

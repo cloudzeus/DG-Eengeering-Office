@@ -1,6 +1,6 @@
 # Repository Registry — cloudzeus
 
-Generated 2026-12-10 from GitHub metadata. 157 repos. Analyzed (deep): 0/157.
+Generated 2026-12-10 from GitHub metadata. 157 repos. Analyzed (deep): 15/157.
 
 Tier counts: A-active=57 · B-recent=36 · C-legacy=57 · F-fork=7
 
@@ -12,34 +12,34 @@ Tier counts: A-active=57 · B-recent=36 · C-legacy=57 · F-fork=7
 |------|-----|------|--------|-------------------|----------|
 | DG-Eengeering-Office | p | ? | 2026-12-10 | dg-platform | pending |
 | netsurvey | p | TypeScript | 2026-12-09 | iot-vision | pending |
-| DGproject | p | TypeScript | 2026-12-09 | dg-platform | pending |
-| electornet-ai | p | TypeScript | 2026-12-09 | unclassified | pending |
+| DGproject | p | TypeScript | 2026-12-09 | dg-platform | done |
+| electornet-ai | p | TypeScript | 2026-12-09 | unclassified | done |
 | hdc-front | p | TypeScript | 2026-12-09 | web-presence | pending |
-| kollerisFrontEnd | p | TypeScript | 2026-12-09 | ecommerce-retail | pending |
-| b2beuronics | p | TypeScript | 2026-12-09 | ecommerce-retail | pending |
+| kollerisFrontEnd | p | TypeScript | 2026-12-09 | ecommerce-retail | done |
+| b2beuronics | p | TypeScript | 2026-12-09 | ecommerce-retail | done |
 | hdckolleris | p | TypeScript | 2026-12-07 | ecommerce-retail | pending |
 | gellatocentral | p | TypeScript | 2026-12-04 | ecommerce-retail | pending |
 | filesStamos | p | ? | 2026-12-03 | crm-comms | pending |
-| boilerplatecms | p | TypeScript | 2026-11-25 | erp-integration | pending |
-| dgsmartbi | p | TypeScript | 2026-11-23 | dg-platform | pending |
+| boilerplatecms | p | TypeScript | 2026-11-25 | erp-integration | done |
+| dgsmartbi | p | TypeScript | 2026-11-23 | dg-platform | done |
 | jordan | p | TypeScript | 2026-11-19 | ecommerce-retail | pending |
 | hotelVideo | p | TypeScript | 2026-11-19 | hospitality | pending |
 | giorgosKorinthos | p | TypeScript | 2026-11-19 | unclassified | pending |
-| dgwoocommSoftOne | p | TypeScript | 2026-11-14 | erp-integration | pending |
+| dgwoocommSoftOne | p | TypeScript | 2026-11-14 | erp-integration | done |
 | kyriosAthens | p | TypeScript | 2026-11-09 | unclassified | pending |
-| postgres-boilerplate | p | TypeScript | 2026-10-28 | erp-integration | pending |
-| DG-Complete | p | TypeScript | 2026-10-27 | dg-platform | pending |
-| propertymanagement | p | TypeScript | 2026-10-23 | unclassified | pending |
+| postgres-boilerplate | p | TypeScript | 2026-10-28 | erp-integration | done |
+| DG-Complete | p | TypeScript | 2026-10-27 | dg-platform | done |
+| propertymanagement | p | TypeScript | 2026-10-23 | unclassified | done |
 | damask | p | TypeScript | 2026-10-21 | ecommerce-retail | pending |
 | dgsoftWwebSite | p | TypeScript | 2026-10-08 | erp-integration | pending |
 | epicGellato | p | ? | 2026-10-04 | ecommerce-retail | pending |
-| dgparking | p | TypeScript | 2026-09-25 | iot-vision | pending |
+| dgparking | p | TypeScript | 2026-09-25 | iot-vision | done |
 | demo-euronics | p | TypeScript | 2026-09-11 | ecommerce-retail | pending |
 | odyssey | p | TypeScript | 2026-08-31 | erp-integration | pending |
 | mymastra | p | TypeScript | 2026-08-31 | unclassified | pending |
 | ity-yachts | p | TypeScript | 2026-08-27 | unclassified | pending |
 | wooMakis | p | TypeScript | 2026-08-15 | ecommerce-retail | pending |
-| dg-gdpr | p | TypeScript | 2026-08-10 | compliance | pending |
+| dg-gdpr | p | TypeScript | 2026-08-10 | compliance | done |
 | dgbpm | p | TypeScript | 2026-07-13 | dg-platform | pending |
 | athensCreative | p | TypeScript | 2026-07-08 | unclassified | pending |
 | dgsoftcyprus | p | TypeScript | 2026-07-08 | erp-integration | pending |
@@ -53,7 +53,7 @@ Tier counts: A-active=57 · B-recent=36 · C-legacy=57 · F-fork=7
 | IONIAN-DREAM-VILLAS-NEW-FRONTEND | p | JavaScript | 2026-04-24 | hospitality | pending |
 | strapihotel | p | JavaScript | 2026-04-24 | hospitality | pending |
 | megaParkingFiles | p | TypeScript | 2026-04-16 | iot-vision | pending |
-| iotSaas | p | TypeScript | 2026-04-15 | iot-vision | pending |
+| iotSaas | p | TypeScript | 2026-04-15 | iot-vision | done |
 | softboilerplate | p | TypeScript | 2026-04-11 | erp-integration | pending |
 | newsletter | p | TypeScript | 2026-04-08 | unclassified | pending |
 | thefrogs | p | TypeScript | 2026-04-07 | unclassified | pending |
@@ -62,7 +62,7 @@ Tier counts: A-active=57 · B-recent=36 · C-legacy=57 · F-fork=7
 | dgFilesShareX | p | TypeScript | 2026-03-07 | files | pending |
 | minerva | p | TypeScript | 2026-02-16 | unclassified | pending |
 | dgconsultWebSite | p | TypeScript | 2026-01-31 | dg-platform | pending |
-| dgsmart | p | TypeScript | 2026-01-29 | dg-platform | pending |
+| dgsmart | p | TypeScript | 2026-01-29 | dg-platform | done |
 | megaparkingsite | p | TypeScript | 2026-01-22 | iot-vision | pending |
 | VcSite | p | TypeScript | 2026-01-12 | web-presence | pending |
 | vcFiles | p | TypeScript | 2026-01-12 | files | pending |
@@ -73,7 +73,7 @@ Tier counts: A-active=57 · B-recent=36 · C-legacy=57 · F-fork=7
 | repo | vis | lang | pushed | domain (inferred) | analysis |
 |------|-----|------|--------|-------------------|----------|
 | smartbutton | p | TypeScript | 2025-12-17 | unclassified | pending |
-| peoplecounting | p | TypeScript | 2025-12-13 | iot-vision | pending |
+| peoplecounting | p | TypeScript | 2025-12-13 | iot-vision | done |
 | parkingApp | p | ? | 2025-12-11 | iot-vision | pending |
 | vcvideo | p | TypeScript | 2025-12-05 | video | pending |
 | kimoncrm | p | TypeScript | 2025-11-18 | crm-comms | pending |

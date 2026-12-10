@@ -7,7 +7,7 @@
   "phases": {
     "0": { "name": "environment+listing", "status": "done" },
     "11": { "name": "scaffold", "status": "in_progress", "done": ["dirs", "CLAUDE.md", "rules/security", "rules/cost", "settings.json", "memory/README", "README"], "todo": ["INSTALL.md", "non-destructive installer script"] },
-    "1": { "name": "registry+analysis", "status": "in_progress", "metadata_done": true, "deep_analysis": { "status": "gated", "blocker": "D1 cost decision", "analyzed": 0, "pending": 157 } },
+    "1": { "name": "registry+analysis", "status": "in_progress", "metadata_done": true, "deep_analysis": { "status": "strategic_batch_done", "analyzed": 15, "of_selected": 15, "pending_portfolio": 142, "note": "remaining 142 deferred to office-sync; run build+fold scripts to extend" } },
     "2": { "status": "todo" }, "3": { "status": "todo" }, "4": { "status": "todo" },
     "5": { "name": "memory", "status": "in_progress", "done": ["structure", "record-format", "protocol"], "todo": ["index script", "lifecycle scripts"] },
     "6": { "status": "todo" }, "7": { "status": "todo" }, "8": { "status": "todo" },
@@ -17,7 +17,12 @@
     "15": { "status": "todo" }
   },
   "open_decisions": [
-    { "id": "D1", "about": "deep per-repo analysis scope + concurrency (main Max cost)", "status": "awaiting_user" }
+    { "id": "D1", "about": "deep per-repo analysis scope + concurrency", "status": "resolved", "decision": "top ~15 strategic repos only; batches of 3-4; office-sync extends later" },
+    { "id": "D2", "about": "office repo visibility / push", "status": "resolved", "decision": "keep LOCAL only; do not push corporate content" }
   ],
-  "next_action": "Resolve D1, then build 3 core agents (orchestrator, architect, knowledge-engineer) + begin DGproject/SoftOne recon."
+  "strategic_15": ["DGproject","dgwoocommSoftOne","dgsmartbi","DG-Complete","dgsmart","boilerplatecms","postgres-boilerplate","propertymanagement","b2beuronics","kollerisFrontEnd","dg-gdpr","iotSaas","peoplecounting","dgparking","electornet-ai"],
+  "analyzed_15": { "DGproject": "211b0ec", "dgwoocommSoftOne": "be23a93", "boilerplatecms": "8ec04fb", "propertymanagement": "088d59d", "postgres-boilerplate(=DGEspa)": "0b954e4", "dgsmart": "4be5f63", "dgsmartbi": "daf046f", "DG-Complete": "7e4d39b", "b2beuronics": "7d9e84f", "kollerisFrontEnd": "ef80191", "dg-gdpr": "8b05c98", "electornet-ai(=euronics-redesign)": "b3b27cd", "iotSaas": "432e711", "peoplecounting": "0b0abfb", "dgparking": "568d601" },
+  "core_agents_built": ["chief-engineering-orchestrator", "engineering-project-coordinator", "knowledge-engineer"],
+  "memory_records": ["standard-stack", "softone-auth-patterns", "postgres-exceptions", "fluid-typography", "milesight-webhook-pattern"],
+  "next_action": "Phase 2 engineering profile from the 15; then remaining 21 agents; Phase 10 skills; Phase 4 workflows; Phase 6 hooks; Phase 12 commands; Phase 15 tests. Security findings in reports/security-findings.md await user action."
 }
