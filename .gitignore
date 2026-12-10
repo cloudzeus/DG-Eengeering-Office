@@ -1,0 +1,40 @@
+# === DG Engineering Office — version-control hygiene ===
+# Rule: knowledge (registry, profiles, decisions, specs) is tracked.
+# Sensitive data (clones, customer memory, secrets, runtime state) is NOT.
+
+# --- Cloned/analyzed repositories (untrusted, large, not ours to redistribute) ---
+registry/repositories/_clones/
+_clones/
+**/_clones/
+
+# --- Customer-scoped memory (confidentiality boundary, Phase 14) ---
+memory/customers/**
+!memory/customers/.gitkeep
+!memory/customers/README.md
+
+# --- Secrets & credentials (never committed) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.s1session.json
+**/credentials*.json
+**/secrets*.json
+.mcp.local.json
+
+# --- Runtime / transient state (keep resumable checkpoints, drop scratch) ---
+state/runtime/
+state/*.lock
+state/*.tmp
+reports/_tmp/
+
+# --- Tooling noise ---
+node_modules/
+.DS_Store
+*.log
+.planning/
+.cache/
+__pycache__/
+*.pyc

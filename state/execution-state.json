@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-10",
+  "account": "cloudzeus",
+  "repo_total": 157,
+  "env": { "claude_code": "2.1.341", "gh": "2.98.0", "node": "v24.10.0", "gh_account": "cloudzeus", "gh_scopes": ["repo", "read:org", "workflow", "gist"] },
+  "phases": {
+    "0": { "name": "environment+listing", "status": "done" },
+    "11": { "name": "scaffold", "status": "in_progress", "done": ["dirs", "CLAUDE.md", "rules/security", "rules/cost", "settings.json", "memory/README", "README"], "todo": ["INSTALL.md", "non-destructive installer script"] },
+    "1": { "name": "registry+analysis", "status": "in_progress", "metadata_done": true, "deep_analysis": { "status": "gated", "blocker": "D1 cost decision", "analyzed": 0, "pending": 157 } },
+    "2": { "status": "todo" }, "3": { "status": "todo" }, "4": { "status": "todo" },
+    "5": { "name": "memory", "status": "in_progress", "done": ["structure", "record-format", "protocol"], "todo": ["index script", "lifecycle scripts"] },
+    "6": { "status": "todo" }, "7": { "status": "todo" }, "8": { "status": "todo" },
+    "9": { "status": "todo" }, "10": { "status": "todo" }, "12": { "status": "todo" },
+    "13": { "status": "in_progress", "done": ["rules/cost.md"] },
+    "14": { "status": "in_progress", "done": ["rules/security.md"] },
+    "15": { "status": "todo" }
+  },
+  "open_decisions": [
+    { "id": "D1", "about": "deep per-repo analysis scope + concurrency (main Max cost)", "status": "awaiting_user" }
+  ],
+  "next_action": "Resolve D1, then build 3 core agents (orchestrator, architect, knowledge-engineer) + begin DGproject/SoftOne recon."
+}

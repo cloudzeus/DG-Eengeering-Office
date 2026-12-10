@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T04:50:13.429Z",
+  "timestamp": "2026-12-10T04:57:10.452Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -15,7 +15,44 @@
   "blockers": [],
   "human_actions_pending": [],
   "decisions": [],
-  "uncommitted_files": [],
+  "uncommitted_files": [
+    {
+      "status": "M",
+      "path": ".planning/HANDOFF.json"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "??",
+      "path": ".claude/"
+    },
+    {
+      "status": "??",
+      "path": ".gitignore"
+    },
+    {
+      "status": "??",
+      "path": "CLAUDE.md"
+    },
+    {
+      "status": "??",
+      "path": "memory/"
+    },
+    {
+      "status": "??",
+      "path": "registry/"
+    },
+    {
+      "status": "??",
+      "path": "scripts/"
+    },
+    {
+      "status": "??",
+      "path": "state/"
+    }
+  ],
   "next_action": null,
-  "context_notes": "Recent commits:\n1e3fe41 first commit"
+  "context_notes": "Recent commits:\n9f72f5e Add GSD planning handoff state\n1e3fe41 first commit"
 }
