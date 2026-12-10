@@ -20,8 +20,8 @@ model MemoryChunk {
   title     String
   body      String   @db.Text
   scope     String? // project/customer scope
-  // embedding dim depends on the local model (bge-m3=1024, MiniLM=384). Default 1024.
-  embedding Unsupported("vector(1024)")?
+  // 384 dims = local model Xenova/multilingual-e5-small (fully local, multilingual incl. Greek).
+  embedding Unsupported("vector(384)")?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

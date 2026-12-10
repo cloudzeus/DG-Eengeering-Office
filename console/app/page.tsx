@@ -1,4 +1,5 @@
 import { getLinkedProjects, getReusableComponents, getOfficeStatus, getBindings } from '@/lib/office';
+import MemorySearch from '@/app/components/MemorySearch';
 
 export const dynamic = 'force-dynamic'; // always read fresh office files
 
@@ -89,16 +90,8 @@ export default function ConsolePage() {
       {/* RIGHT RAIL */}
       <aside className="overflow-hidden flex flex-col bg-neutral-4 border-l border-neutral-10">
         <div className="p-3.5 border-b border-neutral-10">
-          <h3 className="text-caption uppercase tracking-wide text-neutral-60 mb-2.5">Μνήμη / Επαναχρησιμοποίηση</h3>
-          <div className="flex flex-col gap-2">
-            {components.slice(0, 7).map((c) => (
-              <div key={c.name} className="text-body-sm">
-                <span className="text-success-500">♻︎</span> <b className="text-sisyphus-500">{c.name}</b>
-                <span className="text-neutral-60"> — {c.what.length > 70 ? c.what.slice(0, 70) + '…' : c.what}</span>
-              </div>
-            ))}
-            {components.length === 0 && <p className="text-body-sm text-neutral-60">Κανένα component ακόμη.</p>}
-          </div>
+          <h3 className="text-caption uppercase tracking-wide text-neutral-60 mb-2.5">Μνήμη / Επαναχρησιμοποίηση <span className="text-neutral-40 normal-case">· semantic (pgvector)</span></h3>
+          <MemorySearch initial={components.map((c) => ({ name: c.name, what: c.what }))} />
         </div>
         <div className="p-3.5 mt-auto border-t border-neutral-10">
           <h3 className="text-caption uppercase tracking-wide text-neutral-60 mb-2">Επόμενα βήματα</h3>
