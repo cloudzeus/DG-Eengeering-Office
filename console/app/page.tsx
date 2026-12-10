@@ -41,10 +41,9 @@ export default async function ConsolePage({ searchParams }: { searchParams: Prom
       <nav className="flex flex-col items-center gap-1.5 py-2.5 bg-neutral-2 border-r border-neutral-16 overflow-hidden">
         {projects.map((p, i) => {
           const name = p.pms_project_name || p.repo;
-          const active = sel === name;
           return (
-            <a key={p.repo} href={active ? '/' : `/?project=${encodeURIComponent(name)}`} title={name}
-              className={`grid place-items-center w-10 h-10 rounded-[10px] text-white font-bold text-caption shadow-fluent-2 ${active ? 'ring-2 ring-offset-1 ring-sisyphus-500' : ''}`}
+            <a key={p.repo} href={`/project/${encodeURIComponent(p.repo)}`} title={`${name} — πλήρης αποτύπωση`}
+              className="grid place-items-center w-10 h-10 rounded-[10px] text-white font-bold text-caption shadow-fluent-2 hover:ring-2 hover:ring-offset-1 hover:ring-sisyphus-500"
               style={{ background: AV[i % AV.length] }}>{initials(name)}</a>
           );
         })}

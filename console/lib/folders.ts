@@ -21,10 +21,11 @@ function analyzedSet(): Set<string> {
 function bindingsByRepo(): Record<string, { pms_project_id: string | null; pms_project_name: string | null }> {
   try {
     const b = JSON.parse(fs.readFileSync(path.join(OFFICE, 'registry/projects/bindings.json'), 'utf8'));
-    const list = Array.isArray(b) ? b : b.bindings || b.projects || [];
+    const coll = b.bindings || b.projects || b; // bindings is an object keyed by repo
+    const list = Array.isArray(coll) ? coll : Object.values(coll);
     const map: Record<string, any> = {};
-    for (const x of list) {
-      const repo = x.repo || x.repository;
+    for (const x of list as any[]) {
+      const repo = x?.repo || x?.repository;
       if (repo) map[repo] = { pms_project_id: x.pms_project_id ?? null, pms_project_name: x.pms_project_name ?? null };
     }
     return map;
