@@ -22,8 +22,14 @@ Start from house standards + reuse, not from scratch. Default stack per
    commit `.env`** — see `reports/security-findings.md`); Docker + Coolify; CI + a test baseline.
 5. **Wire integrations by reuse:** SoftOne (canonical two-step client), couriers, payments,
    Milesight (fail-closed webhook) — from `registry/components/`, not rewritten.
-6. **Register:** add to `registry/projects/`, create `memory/projects/<name>.md`, and (if it's
-   a tracked project) a DGproject entry.
+6. **Register + link:** add to `registry/projects/`, create `memory/projects/<name>.md`, and
+   (if tracked) a DGproject entry. **Auto-create the binding** (new projects link
+   automatically — unlike old ones which are linked manually):
+   ```bash
+   bash scripts/synchronization/scan-local-checkouts.sh
+   node scripts/synchronization/link-project.mjs link <repo> \
+     --pms-id <newProjectId> --pms-name "<name>" --primary <folder> --verified
+   ```
 
 ## Guardrails
 No committed secrets. No fixed-px type. No new dependency where a house component fits.

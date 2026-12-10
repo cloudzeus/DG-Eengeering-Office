@@ -6,6 +6,9 @@ description: Use when the user types /office-project or asks for a project's con
 # /office-project
 
 ## Steps
+0. **Resolve from where you are:** `node scripts/synchronization/link-project.mjs whereami`
+   maps the current folder → repo → PMS project (`office-link-project`). If unlinked (old
+   project), link it manually first.
 1. Resolve the project. Read authoritative data via `dgproject-integration`
    (`get_project_context`, `list_tasks`, `get_task_feed`).
 2. Merge with `memory/projects/<project>.md` (summaries + decisions + known problems) and the

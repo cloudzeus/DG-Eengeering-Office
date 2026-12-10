@@ -1,0 +1,133 @@
+{
+  "generated": "2026-12-10",
+  "source": "DGproject MCP list_projects",
+  "count": 21,
+  "projects": [
+    {
+      "id": "cmx5sepj0000914ll0lofn8d4",
+      "name": "E2E Friendly Reminder 1796195471774",
+      "workspaceId": "cmx5sepb1000714llqs27wkp6",
+      "status": "active"
+    },
+    {
+      "id": "cmovahjs2002b10m344s9tr6s",
+      "name": "Διασύνδεση με WooCommerce - ΑΦΟΙ ΚΛΑΔΗ",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "active"
+    },
+    {
+      "id": "cmuy2if2y006bfhsho0o1l0q8",
+      "name": "DGGROUP AI Cath up",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmrd4dno3000o8qfeote4y4g3",
+      "name": "Banners ΠΕΠ ΑΤΤΙΚΗΣ // ΙΣΤΟΣΕΛΙΔΑ DGSOFT",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmr1yoi4w00aqgexelm4puo6g",
+      "name": "ΣΦΑΚΙΑΝΑΚΗΣ GDPR Platform",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmr0b5xtd00a8gexemeedh4im",
+      "name": "ΔΩΔΩΝΗ PLATFORM B2B",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmqaosuan0068gexemk0hz1yt",
+      "name": "PwC security assesment & αρχιτεκτονική λύση για OCR",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmq6c9or8005pgexemxwgg4ew",
+      "name": "VANGUARD Services Platform",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmq6c81kh005jgexefi2z27cn",
+      "name": "VANGUARD Site",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmpgyjco5000511xkbte4ksv0",
+      "name": "WEB SITE ΚΥΠΡΟΥ",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "completed"
+    },
+    {
+      "id": "cmp14b0vc00025y52d3c09uwp",
+      "name": "ΚΟΛΛΕΡΗΣ PIM",
+      "workspaceId": "cmo2z5kbf0019gtbbvjgfi1mo",
+      "status": "on_hold"
+    },
+    {
+      "id": "cmo2xvu870008pfzelaedipt6",
+      "name": "Οργάνωση Εσωτερικών Διαδικασιών DGsmart",
+      "workspaceId": "cmo2capzi0006bm5sszva1mp9",
+      "status": "completed"
+    },
+    {
+      "id": "cmobfkw4z003p6so3i66mp77u",
+      "name": "ΕΤΟΙΜΕΣ ΛΥΣΕΙΣ DGSMART",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "on_hold"
+    },
+    {
+      "id": "cmobexi9z003f6so31l1m17b5",
+      "name": "KOSMOCAR ?",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmobevktr003b6so3wg4lj0xt",
+      "name": "KARAVAN",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmobetd4t00376so3rcfc577z",
+      "name": "MOTOSTUFF",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmobesavq00336so32jhrbpry",
+      "name": "Πλατφόρμα Διαχείρισης Κτηρίων (ORITHON)",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "active"
+    },
+    {
+      "id": "cmo8hsa83001fsyd43yioqz8q",
+      "name": "BANNERS ΕΣΠΑ",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "completed"
+    },
+    {
+      "id": "cmo8fdb7b000ksyd45780iwtr",
+      "name": "MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE",
+      "workspaceId": "cmo8fdb71000isyd4s8z187xk",
+      "status": "planning"
+    },
+    {
+      "id": "cmo2zswn8000cthhuz8hxlok9",
+      "name": "Δημοσίευση Νέου website DGSOFT",
+      "workspaceId": "cmo2z5kbf0019gtbbvjgfi1mo",
+      "status": "active"
+    },
+    {
+      "id": "cmo2z5kma001bgtbbhy1qfmyy",
+      "name": "Ολοκλήρωση ΕΣΠΑ Αττικής",
+      "workspaceId": "cmo2z5kbf0019gtbbvjgfi1mo",
+      "status": "completed"
+    }
+  ]
+}
