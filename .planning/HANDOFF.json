@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T05:33:13.478Z",
+  "timestamp": "2026-12-10T05:36:17.762Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -22,21 +22,53 @@
     },
     {
       "status": "??",
-      "path": "integrations/microsoft365/README.md"
+      "path": ".claude/skills/code-reuse-discovery/"
     },
     {
       "status": "??",
-      "path": "integrations/softone/README.md"
+      "path": ".claude/skills/corporate-memory-retrieval/"
     },
     {
       "status": "??",
-      "path": "memory/corporate/engineering-profile.md"
+      "path": ".claude/skills/corporate-memory-update/"
     },
     {
       "status": "??",
-      "path": "registry/components/reusable-components.json"
+      "path": ".claude/skills/dgproject-integration/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/new-project-init/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-design/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-develop/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-init/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-research/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-status/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-sync/"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/repository-analysis/"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n3b40ba2 Phase 3 complete: all 24 specialist agents\n796816f security: remove committed .env from 11 repos (non-destructive) + 6 more agents\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)\n9f72f5e Add GSD planning handoff state"
+  "context_notes": "Recent commits:\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components\n3b40ba2 Phase 3 complete: all 24 specialist agents\n796816f security: remove committed .env from 11 repos (non-destructive) + 6 more agents\n34cae4c Phase 1 deep analysis (15 strategic repos) + core agents + memory\n4c10042 Phase 11+1 foundation: office scaffold, rules, memory protocol, repo registry (157 repos)"
 }
