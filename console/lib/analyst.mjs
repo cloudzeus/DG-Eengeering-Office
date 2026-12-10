@@ -84,3 +84,13 @@ export async function planTask({ task, description, analysis }) {
   const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ ΑΝΑΛΥΣΗΣ: ${analysis.summary}\nDB: ${analysis.dbChoice}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΔώσε το JSON σχέδιο.`;
   return parseJsonLoose(await claude(sys, user, 14000));
 }
+
+/** Compare implementations of the same component/pattern across repos and pick the best. */
+export async function compareComponents({ component }) {
+  const hits = await search(component, 8);
+  const ctx = hits.map((h) => `[${h.kind}] ${h.title} (${Math.round(h.score * 100)}%): ${h.body.slice(0, 320)}`).join('\n\n') || '(καμία εγγραφή)';
+  const sys = `Είσαι ο Principal Architect του DG Engineering Office. Σου δίνονται αποσπάσματα από την εταιρική μνήμη για ένα component/pattern που μπορεί να υπάρχει σε πολλά projects. Σύγκρινε τις υλοποιήσεις, αξιολόγησε και διάλεξε την ΚΑΛΥΤΕΡΗ (canonical), με βάση τους house κανόνες (π.χ. SoftOne two-step > one-step, webhooks fail-closed, no committed secrets). Απάντησε ΑΥΣΤΗΡΑ με JSON:
+{"component": string, "implementations":[{"where": string, "pros":[string], "cons":[string], "score": number}], "best": string, "why": string, "recommendation": string}`;
+  const user = `COMPONENT/PATTERN: ${component}\n\nΑΠΟΣΠΑΣΜΑΤΑ ΜΝΗΜΗΣ:\n${ctx}\n\nΔώσε το JSON σύγκρισης.`;
+  return parseJsonLoose(await claude(sys, user, 9000));
+}

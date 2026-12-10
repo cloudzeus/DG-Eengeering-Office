@@ -42,4 +42,6 @@ export async function search(query, k = 6) {
 }
 
 export async function clearAll() { await prisma().$executeRawUnsafe(`TRUNCATE "MemoryChunk"`); }
+/** Clear only office-managed chunks (keeps user-uploaded `file` chunks). */
+export async function clearManaged() { await prisma().$executeRawUnsafe(`DELETE FROM "MemoryChunk" WHERE kind <> 'file'`); }
 export async function count() { const r = await prisma().$queryRawUnsafe(`SELECT count(*)::int AS n FROM "MemoryChunk"`); return r[0].n; }

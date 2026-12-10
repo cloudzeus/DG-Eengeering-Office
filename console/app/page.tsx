@@ -78,8 +78,9 @@ export default async function ConsolePage() {
             <div key={t.id} className="text-body-sm py-0.5"><span className="text-caption font-semibold text-warning-500">{t.status}</span> {t.aiTitle || t.subject}</div>
           ))}
         </div>
-        <div className="p-3.5 mt-auto text-caption text-neutral-60">
-          Νέα γνώση; ρίξε αρχεία στον composer ή <code>npm run ingest</code>.
+        <div className="p-3.5 mt-auto">
+          <a href="/compare" className="block text-body-sm font-semibold text-sisyphus-500 hover:underline mb-2">⚖︎ Σύγκριση υλοποιήσεων →</a>
+          <p className="text-caption text-neutral-60">Νέα γνώση; ρίξε αρχεία στον composer ή <code>npm run ingest</code>.</p>
         </div>
       </aside>
     </div>

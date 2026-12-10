@@ -3,7 +3,8 @@
 // Run from the console dir:  DATABASE_URL=... node scripts/ingest-memory.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { upsertChunk, clearAll, count, search } from '../lib/rag.mjs';
+import crypto from 'node:crypto';
+import { upsertChunk, clearManaged, count, search } from '../lib/rag.mjs';
 
 const OFFICE = process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..');
 const read = (rel) => { try { return fs.readFileSync(path.join(OFFICE, rel), 'utf8'); } catch { return null; } };
@@ -23,7 +24,7 @@ let n = 0;
 async function add(c) { await upsertChunk(c); n++; process.stdout.write('.'); }
 
 console.log('Ingesting office knowledge into pgvector (local embeddings)...');
-await clearAll();
+await clearManaged(); // keep user-uploaded files
 
 // 1) Reusable components
 const comps = JSON.parse(read('registry/components/reusable-components.json') || '{"components":[]}');
@@ -56,6 +57,39 @@ for (const r of reg.repositories || []) {
   ].filter(Boolean).join('. ').slice(0, 3000);
   await add({ kind: 'repo', sourceRef: `registry:${r.name}@${a.commit_sha || ''}`, title: `repo: ${r.name}`, body, scope: a.product_or_customer || null });
 }
+
+// 4) CLAUDE.md project-knowledge files across local project folders (deduped by content hash)
+const KN_ROOTS = (process.env.KNOWLEDGE_ROOTS || `/Volumes/EXTERNALSSD,/Volumes/EXTERNALSSD/PROJECTS,/Volumes/EXTERNALSSD/DGSMART,${process.env.HOME}/EURONICS`).split(',');
+function findClaudeMd(root) {
+  const out = [];
+  const rec = (d, depth) => {
+    if (depth > 4) return;
+    let ents; try { ents = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of ents) {
+      if (['node_modules', '.next', '.git', 'standalone'].includes(e.name)) continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) rec(p, depth + 1);
+      else if (e.name === 'CLAUDE.md') out.push(p);
+    }
+  };
+  try { rec(root, 0); } catch {}
+  return out;
+}
+const seenHash = new Set();
+let cm = 0;
+for (const root of KN_ROOTS) {
+  for (const f of findClaudeMd(root)) {
+    let txt; try { txt = fs.readFileSync(f, 'utf8').trim(); } catch { continue; }
+    if (txt.length < 80) continue;
+    const h = crypto.createHash('md5').update(txt).digest('hex');
+    if (seenHash.has(h)) continue; // skip worktree duplicates
+    seenHash.add(h);
+    const proj = path.basename(path.dirname(f));
+    await add({ kind: 'claude-md', sourceRef: f.replace(process.env.HOME, '~'), title: `CLAUDE.md: ${proj}`, body: txt.slice(0, 3500) });
+    cm++;
+  }
+}
+console.log(`\n+${cm} CLAUDE.md files (deduped)`);
 
 console.log(`\nStored ${n} chunks (db count=${await count()}).`);
 
