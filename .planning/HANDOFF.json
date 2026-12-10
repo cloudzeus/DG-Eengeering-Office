@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T06:07:28.129Z",
+  "timestamp": "2026-12-10T06:15:19.750Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -15,20 +15,7 @@
   "blockers": [],
   "human_actions_pending": [],
   "decisions": [],
-  "uncommitted_files": [
-    {
-      "status": "M",
-      "path": ".planning/HANDOFF.json"
-    },
-    {
-      "status": "M",
-      "path": "state/audit.log.jsonl"
-    },
-    {
-      "status": "??",
-      "path": "memory/experience/dgproject-mcp-cwd-fix.md"
-    }
-  ],
+  "uncommitted_files": [],
   "next_action": null,
-  "context_notes": "Recent commits:\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json\nf9e882f Phase 15 + deliverables: acceptance tests (15/15), installer, operating/maintenance/completion docs, registries\nd6ae7a0 Phase 4+6: 8 orchestration workflows + continuous-learning hooks\n0c06766 Phase 10+12: office-native skills + 15 office-* commands\nce28735 Phase 2/8/9 + registries: engineering profile, SoftOne & M365 specs, reusable components"
+  "context_notes": "Recent commits:\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json\nf9e882f Phase 15 + deliverables: acceptance tests (15/15), installer, operating/maintenance/completion docs, registries\nd6ae7a0 Phase 4+6: 8 orchestration workflows + continuous-learning hooks\n0c06766 Phase 10+12: office-native skills + 15 office-* commands"
 }
