@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getDossier } from '@/lib/project';
+import ProjectDocs from '@/app/components/ProjectDocs';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,6 +69,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
               {d.pms.questions.length > 0 && <div className="mt-2 text-caption text-warning-500">{d.pms.questions.length} ερωτήσεις πελάτη</div>}
             </>)}
           </section>
+
+          {/* Έγγραφα */}
+          <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
+            <h2 className="text-subtitle font-semibold mb-2">Έγγραφα</h2>
+            <ProjectDocs repo={d.repo} initial={d.documents} />
+          </section>
+
+          {/* Διάταξη έργου */}
+          <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
+            <h2 className="text-subtitle font-semibold mb-2">Διάταξη έργου</h2>
+            {d.tree.length === 0 ? <p className="text-body-sm text-neutral-60">—</p> : (
+              <div className="grid sm:grid-cols-2 gap-x-4 gap-y-1 text-caption font-mono">
+                {d.tree.map((n, i) => (
+                  <div key={i}>
+                    <span className={n.name.endsWith('/') ? 'text-sisyphus-500 font-semibold' : 'text-neutral-70'}>{n.name}</span>
+                    {n.children.length > 0 && <span className="text-neutral-60"> · {n.children.slice(0, 8).join(', ')}{n.children.length > 8 ? '…' : ''}</span>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
 
         {/* ΔΕΞΙΑ: μνήμη + πραγματικό ιστορικό ανάπτυξης */}
@@ -91,6 +113,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
                 ))}
               </div>
             </>)}
+          </section>
+
+          {/* Agents */}
+          <section className="bg-neutral-2 border border-neutral-16 rounded-[10px] p-4">
+            <h3 className="text-caption uppercase tracking-wide text-neutral-60 mb-1">Agents</h3>
+            {d.agents.activity.length > 0 && <>
+              <div className="text-caption text-neutral-60 mb-1">Πρόσφατη δραστηριότητα</div>
+              <div className="flex flex-col gap-1 mb-3">
+                {d.agents.activity.slice(0, 8).map((r, i) => (
+                  <div key={i} className="text-caption"><span className="text-neutral-60">{r.ts}</span> · <b className="text-sisyphus-500">{r.agent}</b> {r.action} {r.target && <span className="text-neutral-60">→ {r.target}</span>}</div>
+                ))}
+              </div>
+            </>}
+            <details>
+              <summary className="text-caption text-neutral-70 cursor-pointer">Διαθέσιμοι agents ({d.agents.roster.length}) — τι κάνει ο καθένας</summary>
+              <div className="flex flex-col gap-1.5 mt-2">
+                {d.agents.roster.map((ag, i) => (
+                  <div key={i} className="text-caption"><b>{ag.name}</b>{ag.desc ? <span className="text-neutral-60"> — {ag.desc}</span> : null}</div>
+                ))}
+              </div>
+            </details>
           </section>
         </div>
       </div>

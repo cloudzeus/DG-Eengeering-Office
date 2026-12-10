@@ -3,19 +3,62 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { listLocalFolders } from './folders';
-import { search } from './rag.mjs';
+import { search, listDocs } from './rag.mjs';
 import { callTool } from './dgproject-mcp.mjs';
 
 const OFFICE = process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..');
 
 export type Prompt = { ts: string; text: string };
+export type TreeNode = { name: string; children: string[] };
+export type AgentRole = { name: string; desc: string };
+export type AuditRow = { ts: string; agent: string; action: string; target: string };
 export type Dossier = {
   repo: string; folder: string; pmsId: string | null; pmsName: string | null; pmsCode: string | null;
   analysis: any | null;
   pms: { tasks: any[]; questions: any[]; error: string | null };
   memory: { title: string; score: number; kind: string }[];
   claude: { dir: string | null; sessions: number; totalLines: number; prompts: Prompt[] };
+  documents: { name: string; chunks: number }[];
+  tree: TreeNode[];
+  agents: { roster: AgentRole[]; activity: AuditRow[] };
 };
+
+const SKIP = new Set(['node_modules', '.next', '.git', 'dist', 'build', '.turbo', 'coverage', 'out', 'vendor', '.vercel']);
+
+function treeOf(folder: string): TreeNode[] {
+  let top: fs.Dirent[]; try { top = fs.readdirSync(folder, { withFileTypes: true }); } catch { return []; }
+  const out: TreeNode[] = [];
+  for (const e of top.sort((a, b) => (b.isDirectory() ? 1 : 0) - (a.isDirectory() ? 1 : 0) || a.name.localeCompare(b.name))) {
+    if (e.name.startsWith('.') || SKIP.has(e.name)) continue;
+    if (e.isDirectory()) {
+      let kids: string[] = [];
+      try { kids = fs.readdirSync(path.join(folder, e.name)).filter((n) => !n.startsWith('.') && !SKIP.has(n)); } catch {}
+      out.push({ name: e.name + '/', children: kids.slice(0, 14) });
+    } else out.push({ name: e.name, children: [] });
+    if (out.length > 44) break;
+  }
+  return out;
+}
+
+function roster(): AgentRole[] {
+  const dir = path.join(OFFICE, '.claude/agents');
+  let files: string[] = []; try { files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')); } catch { return []; }
+  return files.map((f) => {
+    let desc = '';
+    try { const m = fs.readFileSync(path.join(dir, f), 'utf8').match(/description:\s*(.+)/i); desc = m ? m[1].trim().replace(/^["']|["']$/g, '') : ''; } catch {}
+    return { name: f.replace(/\.md$/, ''), desc: desc.slice(0, 130) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function audit(repo: string, pmsId: string | null): AuditRow[] {
+  let lines: string[] = [];
+  try { lines = fs.readFileSync(path.join(OFFICE, 'state/audit.log.jsonl'), 'utf8').trim().split('\n'); } catch { return []; }
+  const rows: any[] = [];
+  for (const l of lines.slice(-500)) { try { rows.push(JSON.parse(l)); } catch {} }
+  const rel = rows.filter((o) => o.target === repo || (pmsId && o.scope === pmsId) || JSON.stringify(o.refs || '').includes(repo));
+  return (rel.length ? rel : rows).slice(-18).reverse()
+    .map((o) => ({ ts: (o.ts || o.timestamp || '').slice(0, 16).replace('T', ' '), agent: o.agent || '', action: o.action || '', target: o.target || o.scope || '' }));
+}
 
 function readAnalysis(repo: string): any | null {
   try { return JSON.parse(fs.readFileSync(path.join(OFFICE, `reports/analysis/${repo}.json`), 'utf8')); }
@@ -73,8 +116,12 @@ export async function getDossier(repo: string): Promise<Dossier | null> {
   let memory: Dossier['memory'] = [];
   try { memory = (await search(`${repo} ${f.pmsName || ''} ${analysis?.business_domain || ''}`.slice(0, 300), 8)).map((h: any) => ({ title: h.title, score: h.score, kind: h.kind })); } catch {}
 
+  let documents: Dossier['documents'] = [];
+  try { documents = await listDocs(repo); } catch {}
+
   return {
     repo: f.repo, folder: f.folder, pmsId: f.pmsId, pmsName: f.pmsName, pmsCode: null,
     analysis, pms, memory, claude: claudeHistory(f.folder),
+    documents, tree: treeOf(f.folder), agents: { roster: roster(), activity: audit(repo, f.pmsId) },
   };
 }

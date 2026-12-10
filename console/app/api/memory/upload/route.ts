@@ -10,8 +10,10 @@ export const maxDuration = 180;
 export async function POST(req: NextRequest) {
   const form = await req.formData().catch(() => null);
   const file = form?.get('file') as File | null;
+  const project = (form?.get('project') as string | null)?.trim() || null;
   if (!file) return Response.json({ error: 'file required' }, { status: 400 });
   const name = file.name;
+  const refBase = project ? `doc:${project}:${name}` : `upload:${name}`;
   const buf = Buffer.from(await file.arrayBuffer());
 
   let text = '';
@@ -34,7 +36,7 @@ export async function POST(req: NextRequest) {
   const slice = chunks.slice(0, 60);
   let n = 0;
   for (const [i, c] of slice.entries()) {
-    await upsertChunk({ kind: 'file', sourceRef: `upload:${name}#${i}`, title: `${name}${chunks.length > 1 ? ` (μέρος ${i + 1}/${chunks.length})` : ''}`, body: c });
+    await upsertChunk({ kind: 'file', sourceRef: `${refBase}#${i}`, title: `${name}${chunks.length > 1 ? ` (μέρος ${i + 1}/${chunks.length})` : ''}`, body: c });
     n++;
   }
   appendAudit({ agent: 'console-operator', action: 'upload-to-rag', target: name, chunks: n });

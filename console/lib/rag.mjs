@@ -41,6 +41,18 @@ export async function search(query, k = 6) {
   return rows.map((r) => ({ ...r, score: Number(r.score) }));
 }
 
+/** List uploaded documents attached to a project (sourceRef prefix doc:<repo>:). */
+export async function listDocs(repo) {
+  const rows = await prisma().$queryRawUnsafe(
+    `SELECT "sourceRef" FROM "MemoryChunk" WHERE kind='file' AND "sourceRef" LIKE $1`,
+    `doc:${repo}:%`,
+  );
+  const m = new Map();
+  const pre = `doc:${repo}:`;
+  for (const r of rows) { const name = r.sourceRef.slice(pre.length).replace(/#\d+$/, ''); m.set(name, (m.get(name) || 0) + 1); }
+  return [...m.entries()].map(([name, chunks]) => ({ name, chunks }));
+}
+
 export async function clearAll() { await prisma().$executeRawUnsafe(`TRUNCATE "MemoryChunk"`); }
 /** Clear only office-managed chunks (keeps user-uploaded `file` chunks). */
 export async function clearManaged() { await prisma().$executeRawUnsafe(`DELETE FROM "MemoryChunk" WHERE kind <> 'file'`); }
