@@ -43,6 +43,7 @@ export default async function TodayPage() {
         ))}
         <hr className="w-7 border-neutral-16 my-1" />
         <a href="/folders" className="grid place-items-center w-9 h-9 rounded-[9px] bg-neutral-70 text-white" title="Folders">📁</a>
+        <a href="/capabilities" className="grid place-items-center w-9 h-9 rounded-[9px] bg-neutral-60 text-white" title="Δυνατότητες / skills">🧩</a>
         <a href="/compare" className="grid place-items-center w-9 h-9 rounded-[9px] bg-neutral-60 text-white" title="Σύγκριση">⚖︎</a>
       </nav>
 

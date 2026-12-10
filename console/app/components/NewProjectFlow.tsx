@@ -10,7 +10,10 @@ export default function NewProjectFlow() {
   const [msg, setMsg] = useState<string | null>(null);
   const [fb, setFb] = useState('');
   const [name, setName] = useState('');
+  const [extras, setExtras] = useState<string[]>([]);
   const [initRes, setInitRes] = useState<any>(null);
+  const EXTRAS = [{ k: 'dataviz', label: '📊 Γραφήματα/dashboard', skill: 'dataviz' }, { k: 'video', label: '🎬 Promo video', skill: 'motion-video' }, { k: 'deck', label: '📄 Πλήρης πρόταση (deck)', skill: 'dg-proposal-builder' }];
+  const toggle = (k: string) => setExtras((x) => x.includes(k) ? x.filter((y) => y !== k) : [...x, k]);
 
   const step = initRes ? 4 : data ? 1 : 0;
 
@@ -29,7 +32,7 @@ export default function NewProjectFlow() {
   async function init(start: boolean) {
     setBusy('init'); setMsg(null);
     try {
-      const r = await fetch('/api/newproject/init', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, description: desc, analysis: data?.analysis, dbChoice: data?.proposal?.dbChoice }) });
+      const r = await fetch('/api/newproject/init', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, description: desc, analysis: data?.analysis, dbChoice: data?.proposal?.dbChoice, extras: extras.map((k) => EXTRAS.find((e) => e.k === k)).filter(Boolean) }) });
       const d = await r.json();
       if (d.error) setMsg('Σφάλμα: ' + d.error); else setInitRes(d);
     } catch { setMsg('Σφάλμα δικτύου'); }
@@ -93,10 +96,13 @@ export default function NewProjectFlow() {
             <section className="bg-neutral-0 border border-neutral-16 rounded-[12px] shadow-fluent-8 p-4">
               <div className="text-caption uppercase tracking-wide text-neutral-60 mb-2">Αποδοχή → αρχικοποίηση</div>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Όνομα PMS project" className="w-full border border-neutral-20 rounded-sm px-3 py-2 text-body-sm outline-none mb-2" />
-              <ul className="text-caption text-neutral-60 mb-3 space-y-0.5">
+              <ul className="text-caption text-neutral-60 mb-2 space-y-0.5">
                 <li>• Δημιουργία PMS project + tasks ανά agent</li>
                 <li>• Τοπική βάση {p.dbChoice} (επόμενο βήμα) · init repo · .env (ασφαλώς)</li>
               </ul>
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {EXTRAS.map((e) => <button key={e.k} onClick={() => toggle(e.k)} className={`text-caption rounded-full px-2.5 py-1 border ${extras.includes(e.k) ? 'bg-success-50 border-success-500 text-success-500' : 'border-neutral-20 bg-neutral-0 text-neutral-70'}`}>{extras.includes(e.k) ? '✓ ' : '+ '}{e.label}</button>)}
+              </div>
               <button onClick={() => init(true)} disabled={busy === 'init' || !name.trim()} className="text-body-sm font-semibold rounded-sm bg-success-500 text-white px-4 py-2 hover:opacity-90 disabled:opacity-50">{busy === 'init' ? 'Αρχικοποίηση…' : 'Εγκρίθηκε από πελάτη → Αρχικοποίηση & Ξεκίνα'}</button>
               {msg && <span className="text-caption text-danger-500 ml-2">{msg}</span>}
             </section>

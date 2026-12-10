@@ -24,6 +24,14 @@ export async function POST(req: NextRequest) {
         created.push({ id: r?.id, title: t.title, agent: t.agent });
       } catch (e) { created.push({ error: e instanceof Error ? e.message : String(e), title: t.title }); }
     }
+    // Extra capability tasks chosen in the proposal (charts/video/deck) — connected to their skill.
+    const EXTRA_AGENT: Record<string, string> = { dataviz: 'frontend-engineer', video: 'ai-engineer', deck: 'ui-ux-designer' };
+    for (const ex of (b.extras || [])) {
+      try {
+        const r = await callTool('create_task', { project_id: pmsId, title: `${ex.label}`.slice(0, 480), description: `Παραδοτέο με το skill «${ex.skill}».\n\n[agent: ${EXTRA_AGENT[ex.k] || 'ui-ux-designer'}] [skill: ${ex.skill}]`, priority: 'medium' });
+        created.push({ id: r?.id, title: ex.label, agent: EXTRA_AGENT[ex.k] });
+      } catch {}
+    }
     appendAudit({ agent: 'console-operator', action: 'new-project-init', target: b.name, scope: pmsId });
     return Response.json({ ok: true, pmsId, pmsName: project.name, code: project.projectCode, created, dbChoice: b.dbChoice || null });
   } catch (e) { return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 }); }

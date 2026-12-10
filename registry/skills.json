@@ -1,0 +1,2220 @@
+{
+ "generated": "2026-12-10T11:31:30.662Z",
+ "count": 369,
+ "skills": [
+  {
+   "name": "adobe",
+   "desc": "Show an onboarding tour of the Adobe for creativity connector: what capabilities are available, an example workflow for each, and which Adobe product powers it. Trigger when the user invokes /adobe by name, or asks what they can do with Adobe, what Adobe skill",
+   "category": "content",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe/SKILL.md"
+  },
+  {
+   "name": "kb-article",
+   "desc": "Draft a knowledge base article from a resolved issue or common question. Use when a ticket resolution is worth documenting for self-service, the same question keeps coming up, a workaround needs to be published, or a known issue should be communicated to custo",
+   "category": "content",
+   "source": "~/.claude/skills/customer-support__kb-article/SKILL.md"
+  },
+  {
+   "name": "pdf",
+   "desc": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PD",
+   "category": "content",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/pdf/SKILL.md"
+  },
+  {
+   "name": "rag-sentence-transformers",
+   "desc": "Framework for state-of-the-art sentence, text, and image embeddings. Provides 5000+ pre-trained models for semantic similarity, clustering, and retrieval. Supports multilingual, domain-specific, and multimodal models. Use for generating embeddings for RAG, sem",
+   "category": "content",
+   "source": "~/.claude/skills/rag-sentence-transformers/SKILL.md"
+  },
+  {
+   "name": "signature-request",
+   "desc": "Prepare and route a document for e-signature — run a pre-signature checklist, configure signing order, and send for execution. Use when a contract is finalized and ready to sign, when verifying entity names, exhibits, and signature blocks before sending, or wh",
+   "category": "content",
+   "source": "~/.claude/skills/legal__signature-request/SKILL.md"
+  },
+  {
+   "name": "write-spec",
+   "desc": "Write a feature spec or PRD from a problem statement or feature idea. Use when turning a vague idea or user request into a structured document, scoping a feature with goals and non-goals, defining success metrics and acceptance criteria, or breaking a big ask ",
+   "category": "content",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/write-spec/SKILL.md"
+  },
+  {
+   "name": "create-viz",
+   "desc": "Create publication-quality visualizations with Python. Use when turning query results or a DataFrame into a chart, selecting the right chart type for a trend or comparison, generating a plot for a report or presentation, or needing an interactive chart with ho",
+   "category": "dataviz",
+   "source": "~/.claude/skills/data__create-viz/SKILL.md"
+  },
+  {
+   "name": "obsidian-vault",
+   "desc": "Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows. Use ONLY when the user explicitly refers to Obsidian — by naming \"Obsidian\", an Obsidian \"vault\", or an Obsidian-specific feature such",
+   "category": "dataviz",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/obsidian-vault/SKILL.md"
+  },
+  {
+   "name": "offensive-api-abuse",
+   "desc": "Advanced API exploitation methodology focused on business logic abuse and sophisticated attack patterns that bypass traditional security controls. Covers business logic bypass through API call chaining and workflow manipulation. Addresses GraphQL-specific atta",
+   "category": "dataviz",
+   "source": "~/.claude/skills/api/offensive-api-abuse/SKILL.md"
+  },
+  {
+   "name": "offensive-crypto-attacks",
+   "desc": "Systematic methodology for identifying and exploiting cryptographic implementation weaknesses in real-world applications. Covers padding oracle attacks against CBC-mode ciphers with PKCS7 padding (Vaudenay's original attack through modern padbuster automation)",
+   "category": "dataviz",
+   "source": "~/.claude/skills/crypto/offensive-crypto-attacks/SKILL.md"
+  },
+  {
+   "name": "offensive-graphql",
+   "desc": "Offensive methodology for attacking GraphQL APIs during penetration tests and bug bounty engagements. Covers the full attack lifecycle: endpoint discovery, introspection abuse and blind schema reconstruction when introspection is disabled, authentication and a",
+   "category": "dataviz",
+   "source": "~/.claude/skills/web/offensive-graphql/SKILL.md"
+  },
+  {
+   "name": "start",
+   "desc": "Initialize the productivity system and open the dashboard. Use when setting up the plugin for the first time, bootstrapping working memory from your existing task list, or decoding the shorthand (nicknames, acronyms, project codenames) you use in your todos.",
+   "category": "dataviz",
+   "source": "~/.claude/skills/productivity__start/SKILL.md"
+  },
+  {
+   "name": "xlsx",
+   "desc": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting",
+   "category": "dataviz",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/xlsx/SKILL.md"
+  },
+  {
+   "name": "ab-testing",
+   "desc": "When the user wants to plan, design, or implement an A/B test or experiment, or build a growth experimentation program. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this change,\" \"variant copy,\" \"multivariate test,\" \"hypothesis",
+   "category": "design",
+   "source": "~/.claude/skills/ab-testing/SKILL.md"
+  },
+  {
+   "name": "accessibility-review",
+   "desc": "Run a WCAG 2.1 AA accessibility audit on a design or page. Trigger with \"audit accessibility\", \"check a11y\", \"is this accessible?\", or when reviewing a design for color contrast, keyboard navigation, touch target size, or screen reader behavior before handoff.",
+   "category": "design",
+   "source": "~/.claude/skills/design__accessibility-review/SKILL.md"
+  },
+  {
+   "name": "adobe-anydocx",
+   "desc": "MANDATORY when a Word/DOCX task's source content is an uploaded PDF — including when the PDF's text is already extracted and visible in the conversation. Covers: 'convert this pdf to word/docx', 'turn this pdf into a word document'. Requires viewing THIS file ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-anydocx/SKILL.md"
+  },
+  {
+   "name": "adobe-anypdf",
+   "desc": "MANDATORY: any PDF task (.pdf file, 'PDF', compress/shrink/reduce size, merge, split, extract/rotate/reorder/delete pages, OCR, redact, highlight, annotate, sign, fill forms, convert to/from PDF, page count/metadata/password) requires viewing THIS file, not ju",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-anypdf/SKILL.md"
+  },
+  {
+   "name": "adobe-create-pdfs-from-data",
+   "desc": "Perform a full InDesign data merge from a CSV/TSV and an .indd template (or a PDF that gets converted to .indd automatically). Use this skill whenever the user wants to merge a data file with a layout template — including visiting cards, certificates, badges, ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-create-pdfs-from-data/SKILL.md"
+  },
+  {
+   "name": "adobe-design-from-template",
+   "desc": "Create any visual design using Adobe Express templates — flyers, posters, social media posts (Instagram, Facebook, LinkedIn), business cards, invitations, greeting cards, resumes, cover letters, brochures, newsletters, certificates, presentations, YouTube thum",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-design-from-template/SKILL.md"
+  },
+  {
+   "name": "adobe-design-to-pdf",
+   "desc": "Find an Adobe Express template, customize its text or background color, and turn it into a print-ready PDF, packet, or shareable link. Use whenever the user asks to make a flyer, poster, banner, brochure, sign, or other print piece and mentions PDF, printing, ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-design-to-pdf/SKILL.md"
+  },
+  {
+   "name": "adobe-edit-quick-cut",
+   "desc": "Create a punchy highlight cut from a video with Adobe Quick Cut — for requests like \\\"make a sizzle reel\\\", \\\"make a highlight reel\\\", \\\"quick cut this\\\", \\\"cut the best parts\\\", \\\"shorten this video\\\", \\\"make a highlight clip\\\", or \\\"summarize this video visu",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-edit-quick-cut/SKILL.md"
+  },
+  {
+   "name": "adobe-fonts",
+   "desc": "Finds, searches, and previews real, licensable Adobe Fonts typefaces: contextual recommendations, direct lookup by name or facets (foundry, designer, style), metadata (language support, weight, foundry), style variants in a family, and a visual specimen. Use f",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-fonts/SKILL.md"
+  },
+  {
+   "name": "adobe-retouch-portraits",
+   "desc": "Bulk-retouch a folder of portrait photos using Adobe tools — designed for wedding photographers and event photographers who need fast, walk-away batch processing. Use this skill when the user says \\\"retouch my photos\\\", \\\"batch process these portraits\\\", \\\"pro",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-retouch-portraits/SKILL.md"
+  },
+  {
+   "name": "aeo-brand-scan",
+   "desc": "Free AEO / GEO / AI search visibility check. Scores how ChatGPT, Claude, and Perplexity describe your brand vs competitors. Use when an agency, marketer, or business owner asks about brand visibility in AI search, answer engine optimization, generative engine ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/f6ba7fe2-e875-4593-a12d-8790a8293394/skills/scan/SKILL.md"
+  },
+  {
+   "name": "agent-architecture-decide",
+   "desc": "Make an agent vs workflow decision for this process, including single-call and code-only options. Use when you ask for an agent vs workflow decision, AI agent design patterns, “do we need an agent?”, or an architecture choice based on pasted process steps, tra",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/f4af7fc2-7d11-4825-bcdc-d27e3037c125/skills/agent-architecture-decide/SKILL.md"
+  },
+  {
+   "name": "agent-build-spec",
+   "desc": "Write an agent specification for this AI agent or workflow. Use when you ask for an agent specification, AI agent design brief, or “turn this process into an implementation plan” from pasted notes, traces, logs, configs, transcripts or files. Return inputs and",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/f4af7fc2-7d11-4825-bcdc-d27e3037c125/skills/agent-build-spec/SKILL.md"
+  },
+  {
+   "name": "agent-process-scope",
+   "desc": "Map a business process for AI agent design before choosing what to automate. Use when you ask for AI agent design from process notes, staff transcripts, traces, logs, configs or files, say “what can we automate?”, or need the inputs, human judgments and action",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/f4af7fc2-7d11-4825-bcdc-d27e3037c125/skills/agent-process-scope/SKILL.md"
+  },
+  {
+   "name": "agents-sdk",
+   "desc": "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/agents-sdk/SKILL.md"
+  },
+  {
+   "name": "ai-prompt-builder",
+   "desc": "Generate high-quality AI prompts for image generation, single-shot video, and multi-shot video sequences. Use this skill whenever the user wants to write a prompt for any AI image or video tool — Midjourney, Flux, Stable Diffusion, Firefly, Veo, Kling, Runway,",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/ai-prompt-builder/skills/ai-prompt-builder/SKILL.md"
+  },
+  {
+   "name": "ai-visibility",
+   "desc": "Analyze and improve how a brand appears in AI-generated responses (ChatGPT, Claude, Gemini, Perplexity). Use when the user asks about \"AI visibility\", \"AI tracking\", \"how does my brand appear in AI\", \"AI mentions\", \"LLM visibility\", \"AI search optimization\", \"",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/ai-visibility/SKILL.md"
+  },
+  {
+   "name": "analyze",
+   "desc": "Answer data questions -- from quick lookups to full analyses. Use when looking up a single metric, investigating what's driving a trend or drop, comparing segments over time, or preparing a formal data report for stakeholders.",
+   "category": "design",
+   "source": "~/.claude/skills/data__analyze/SKILL.md"
+  },
+  {
+   "name": "architecture",
+   "desc": "Create or evaluate an architecture decision record (ADR). Use when choosing between technologies (e.g., Kafka vs SQS), documenting a design decision with trade-offs and consequences, reviewing a system design proposal, or designing a new component from require",
+   "category": "design",
+   "source": "~/.claude/skills/engineering__architecture/SKILL.md"
+  },
+  {
+   "name": "artifacts",
+   "desc": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/artifacts/SKILL.md"
+  },
+  {
+   "name": "autonomous-agents",
+   "desc": "Autonomous agents are AI systems that can independently decompose goals, plan actions, execute tools, and self-correct without constant human guidance. The challenge isn't making them capable - it's making them reliable. Every extra decision multiplies failure",
+   "category": "design",
+   "source": "~/.claude/skills/autonomous-agents/SKILL.md"
+  },
+  {
+   "name": "award-design",
+   "desc": "Art direction for award-level landing pages, portfolios, product and marketing sites. Use for award-winning, premium, signature, new visual identity or redesign briefs. Establish DESIGN.md and a build ladder; frontend-dev implements it and award-design reviews",
+   "category": "design",
+   "source": "~/.claude/skills/award-design/SKILL.md"
+  },
+  {
+   "name": "banner-design",
+   "desc": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with AI-generated visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, ",
+   "category": "design",
+   "source": "~/.claude/skills/banner-design/SKILL.md"
+  },
+  {
+   "name": "basin",
+   "desc": "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pi",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/basin/SKILL.md"
+  },
+  {
+   "name": "brainstorming",
+   "desc": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/brainstorming/SKILL.md"
+  },
+  {
+   "name": "brand",
+   "desc": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+   "category": "design",
+   "source": "~/.claude/skills/brand/SKILL.md"
+  },
+  {
+   "name": "brand-guidelines",
+   "desc": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/brand-guidelines/SKILL.md"
+  },
+  {
+   "name": "brand-review",
+   "desc": "Review content against your brand voice, style guide, and messaging pillars, flagging deviations by severity with specific before/after fixes. Use when checking a draft before it ships, when auditing copy for voice consistency and terminology, or when screenin",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/brand-review/SKILL.md"
+  },
+  {
+   "name": "brand-voice-enforcement",
+   "desc": "This skill applies brand guidelines to content creation. It should be used when the user asks to \\\"write an email\\\", \\\"draft a proposal\\\", \\\"create a pitch deck\\\", \\\"write a LinkedIn post\\\", \\\"draft a presentation\\\", \\\"write a Slack message\\\", \\\"draft sales co",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+  },
+  {
+   "name": "build-dashboard",
+   "desc": "Build an interactive HTML dashboard with charts, filters, and tables. Use when creating an executive overview with KPI cards, turning query results into a shareable self-contained report, building a team monitoring snapshot, or needing multiple charts with fil",
+   "category": "design",
+   "source": "~/.claude/skills/data__build-dashboard/SKILL.md"
+  },
+  {
+   "name": "build-user-profile",
+   "desc": "Build or update the user profile memory by observing workspace context, git history,\\nand conversation patterns. Run on first interaction or when profile feels outdated.\\nTrigger words: \\\"build profile\\\", \\\"update profile\\\", \\\"who am I\\\", \\\"user profile\\\".\\n",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/1821cd61-6521-4bfa-b023-1e048ae289b5/skills/build-user-profile/SKILL.md"
+  },
+  {
+   "name": "built-in-browser",
+   "desc": "Read this skill before the first step that uses the built-in browser, the browser pane inside the Claude desktop app (also called the in-app browser, the browser pane, Claude's browser, or \\\"your own browser\\\"), whose tools are named mcp__Claude_Browser__* whe",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/built-in-browser/SKILL.md"
+  },
+  {
+   "name": "cf-cli",
+   "desc": "Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cf-cli/SKILL.md"
+  },
+  {
+   "name": "churn-prevention",
+   "desc": "When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies. Also use when the user mentions 'churn,' 'cancel flow,' 'offboarding,' 'save offer,' 'dunning,' 'failed payment recov",
+   "category": "design",
+   "source": "~/.claude/skills/churn-prevention/SKILL.md"
+  },
+  {
+   "name": "claude-d3js-skill",
+   "desc": "Creating interactive data visualisations using d3.js. This skill should be used when creating custom charts, graphs, network diagrams, geographic visualisations, or any complex SVG-based data visualisation that requires fine-grained control over visual element",
+   "category": "design",
+   "source": "~/.claude/skills/claude-d3js-skill/SKILL.md"
+  },
+  {
+   "name": "cloudflare-one",
+   "desc": "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cloudflare-one/SKILL.md"
+  },
+  {
+   "name": "community-marketing",
+   "desc": "Build and leverage online communities to drive product growth and brand loyalty. Use when the user wants to create a community strategy, grow a Discord or Slack community, manage a forum or subreddit, build brand advocates, increase word-of-mouth, drive commun",
+   "category": "design",
+   "source": "~/.claude/skills/community-marketing/SKILL.md"
+  },
+  {
+   "name": "competitive-brief",
+   "desc": "Research competitors and generate a positioning and messaging comparison with content gaps, opportunities, and threats. Use when building sales battlecards, when finding positioning gaps and messaging angles competitors haven't claimed, or when a competitor ma",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/competitive-brief/SKILL.md"
+  },
+  {
+   "name": "compliance-check",
+   "desc": "Run a compliance check on a proposed action, product feature, or business initiative, surfacing applicable regulations, required approvals, and risk areas. Use when launching a feature that touches personal data, when marketing or product proposes something wi",
+   "category": "design",
+   "source": "~/.claude/skills/legal__compliance-check/SKILL.md"
+  },
+  {
+   "name": "create-cowork-plugin",
+   "desc": "Guide users through creating a new plugin from scratch in a cowork session. Use when users want to create a plugin, build a plugin, make a new plugin, develop a plugin, scaffold a plugin, start a plugin from scratch, or design a plugin. This skill requires Cow",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/cowork-plugin-management~g2/skills/create-cowork-plugin/SKILL.md"
+  },
+  {
+   "name": "data-visualization",
+   "desc": "Create effective data visualizations with Python (matplotlib, seaborn, plotly). Use when building charts, choosing the right chart type for a dataset, creating publication-quality figures, or applying design principles like accessibility and color theory.",
+   "category": "design",
+   "source": "~/.claude/skills/data__data-visualization/SKILL.md"
+  },
+  {
+   "name": "deep-research",
+   "desc": "Use this skill when the user's prompt requires (1) researching a topic across multiple sources, comparing options or alternatives, analyzing trends or history, understanding markets or industries, or reviewing literature or studies and (2) synthesizing that re",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/deep-research/SKILL.md"
+  },
+  {
+   "name": "deepseek-api",
+   "desc": "Use DeepSeek's API (deepseek-flash, deepseek-v4-pro) from any project: quick calls or wiring DEEPSEEK_API_KEY into a Next.js app.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/deepseek-api/skills/deepseek-api/SKILL.md"
+  },
+  {
+   "name": "design",
+   "desc": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon desig",
+   "category": "design",
+   "source": "~/.claude/skills/design/SKILL.md"
+  },
+  {
+   "name": "design-critique",
+   "desc": "Get structured design feedback on usability, hierarchy, and consistency. Trigger with \"review this design\", \"critique this mockup\", \"what do you think of this screen?\", or when sharing a Figma link or screenshot for feedback at any stage from exploration to fi",
+   "category": "design",
+   "source": "~/.claude/skills/design__design-critique/SKILL.md"
+  },
+  {
+   "name": "design-handoff",
+   "desc": "Generate developer handoff specs from a design. Use when a design is ready for engineering and needs a spec sheet covering layout, design tokens, component props, interaction states, responsive breakpoints, edge cases, and animation details.",
+   "category": "design",
+   "source": "~/.claude/skills/design__design-handoff/SKILL.md"
+  },
+  {
+   "name": "design-system",
+   "desc": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-complian",
+   "category": "design",
+   "source": "~/.claude/skills/design-system/SKILL.md"
+  },
+  {
+   "name": "DG Design System",
+   "desc": "Load this skill before designing anything for the DG portfolio — DGsoft (marketing), DGsmart (BI), DG‑GDPR (compliance OS), or A‑Sisyphus / DGproject (project management). Pins the DG crimson brand, Sisyphus Blue product interior, warm‑neutral surfaces, Fluent",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/dg-design-system/skills/dg-design-system/SKILL.md"
+  },
+  {
+   "name": "dg-design-system",
+   "desc": "Apply the DGsoft Design System (Fluent 2 + DG brand) when building or styling UI in any DGsoft / DGsmart / DG-GDPR / A-Sisyphus / dgwoocommerce Next.js app. Trigger when the user asks to \"use DG design system\", \"apply DG brand\", \"/dg-design-system\", \"install d",
+   "category": "design",
+   "source": "~/.claude/skills/dg-design-system/SKILL.md"
+  },
+  {
+   "name": "dg-proposal-builder",
+   "desc": "Παράγει επαγγελματικές DG-branded προτάσεις λογισμικού σε Word (.docx) με σταθερό τεχνολογικό stack (Next.js 16.2+, Prisma ORM, MySQL, Tailwind CSS 4.1). Use when the user provides a description (text, .md, or .docx) of a software project and asks to \"δημιουργ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/dg-proposal-builder/skills/dg-proposal-builder/SKILL.md"
+  },
+  {
+   "name": "diagnosing-superpowers",
+   "desc": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug repo",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/diagnosing-superpowers/SKILL.md"
+  },
+  {
+   "name": "discover-brand",
+   "desc": "This skill orchestrates autonomous discovery of brand materials across enterprise platforms (Notion, Confluence, Google Drive, Box, SharePoint, Figma, Gong, Granola, Slack). It should be used when the user asks to \\\"discover brand materials\\\", \\\"find brand doc",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/brand-voice/skills/discover-brand/SKILL.md"
+  },
+  {
+   "name": "doc-coauthoring",
+   "desc": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine conte",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/doc-coauthoring/SKILL.md"
+  },
+  {
+   "name": "docker-agent-config",
+   "desc": "Use this skill when creating or editing an agent.yaml (or .yml/.hcl) configuration file for Docker Agent (cagent), including defining agents, models/providers, built-in or MCP toolsets, multi-agent teams with sub_agents. Even if the user just says they want to",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-agent-config/SKILL.md"
+  },
+  {
+   "name": "docker-build-strategies",
+   "desc": "Use this skill when writing, reviewing, or optimizing Dockerfiles, even if the user just says their image is too large, their build is slow, or they need to harden a container for production. Covers multi-stage builds, layer caching, .dockerignore, non-root us",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-build-strategies/SKILL.md"
+  },
+  {
+   "name": "docker-expert",
+   "desc": "Docker containerization expert with deep knowledge of multi-stage builds, image optimization, container security, Docker Compose orchestration, and production deployment patterns. Use PROACTIVELY for Dockerfile optimization, container issues, image size proble",
+   "category": "design",
+   "source": "~/.claude/skills/docker-expert/SKILL.md"
+  },
+  {
+   "name": "docker-sandboxes-kits",
+   "desc": "Use this skill when authoring, validating, packaging, signing, or composing a Docker Sandboxes kit `spec.yaml` (`sbx kit add/inspect/pack/pull/push/sign/validate/verify`), even if the user just says they want to \"add a tool to a sandbox agent\", \"build a reusab",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-sandboxes-kits/SKILL.md"
+  },
+  {
+   "name": "docs",
+   "desc": "docs (editable docs people share and comment on; the default for any document, named as a doc or not: a document, report, proposal, resume, cover letter, letter, contract, policy, form, template, worksheet, essay, handbook, guide, how-to, cheat sheet, SOP or o",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/docs/SKILL.md"
+  },
+  {
+   "name": "documentation",
+   "desc": "Write and maintain technical documentation. Trigger with \"write docs for\", \"document this\", \"create a README\", \"write a runbook\", \"onboarding guide\", or when the user needs help with any form of technical writing — API docs, architecture docs, or operational r",
+   "category": "design",
+   "source": "~/.claude/skills/engineering__documentation/SKILL.md"
+  },
+  {
+   "name": "durable-objects",
+   "desc": "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/durable-objects/SKILL.md"
+  },
+  {
+   "name": "effects",
+   "desc": "Add any of 45 video effects to a talking-head video (orbit, spotlight, glass widgets, timeline, checklist, headline wall, comment box, phone fan, liquid glass graph, match-cut, iPhone toggles, LED sign, over-the-shoulder zoom, iMessage pop-ups, place-in-grid a",
+   "category": "design",
+   "source": "~/.claude/skills/effects/SKILL.md"
+  },
+  {
+   "name": "email-sequence",
+   "desc": "Design and draft multi-email sequences with full copy, timing, branching logic, exit conditions, and performance benchmarks. Use when building onboarding, lead nurture, re-engagement, win-back, or product launch flows, when you need a complete drip campaign wi",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/email-sequence/SKILL.md"
+  },
+  {
+   "name": "extract-taste",
+   "desc": "Turn any visual reference (a website, image, video or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment and key elements, for an agent to build from. Use when asked to extract, capture or study a style, to build \"in the",
+   "category": "design",
+   "source": "~/.claude/skills/extract-taste/SKILL.md"
+  },
+  {
+   "name": "flagship",
+   "desc": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and f",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/flagship/SKILL.md"
+  },
+  {
+   "name": "frameworks-on-cloudflare",
+   "desc": "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Work",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/frameworks-on-cloudflare/SKILL.md"
+  },
+  {
+   "name": "free-tools",
+   "desc": "When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or brand awareness. Also use when the user mentions \"engineering as marketing,\" \"free tool,\" \"marketing tool,\" \"calculator,\" \"generator,\" \"interact",
+   "category": "design",
+   "source": "~/.claude/skills/free-tools/SKILL.md"
+  },
+  {
+   "name": "frontend-design",
+   "desc": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HT",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/frontend-design/skills/frontend-design/SKILL.md"
+  },
+  {
+   "name": "gateway-workers",
+   "desc": "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/gateway-workers/SKILL.md"
+  },
+  {
+   "name": "guideline-generation",
+   "desc": "This skill generates, creates, or builds brand voice guidelines from source materials. It should be used when the user asks to \\\"generate brand guidelines\\\", \\\"create a style guide\\\", \\\"extract brand voice\\\", \\\"create guidelines from calls\\\", \\\"consolidate bra",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/brand-voice/skills/guideline-generation/SKILL.md"
+  },
+  {
+   "name": "image",
+   "desc": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'cre",
+   "category": "design",
+   "source": "~/.claude/skills/image/SKILL.md"
+  },
+  {
+   "name": "internal-linking",
+   "desc": "Analyze and improve internal linking strategy for a website. Use when the user asks about \"internal links\", \"link structure\", \"site architecture\", \"link strategy\", \"orphan pages\", \"link equity\", \"page authority distribution\", or wants to improve how pages conn",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/internal-linking/SKILL.md"
+  },
+  {
+   "name": "interview-me",
+   "desc": "Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified (\"build me X\" without \"for whom\" or \"",
+   "category": "design",
+   "source": "~/.claude/skills/interview-me/SKILL.md"
+  },
+  {
+   "name": "k2",
+   "desc": "Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/k2/SKILL.md"
+  },
+  {
+   "name": "knowledge-base",
+   "desc": "Create and maintain a Markdown knowledge base that any AI agent can read, search, and update. Use when the user wants to start a knowledge base, add or update notes, organize docs/notes for an agent or LLM to consume, build an index of notes, or run a cleanup/",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/knowledge-base/SKILL.md"
+  },
+  {
+   "name": "legal-response",
+   "desc": "Generate a response to a common legal inquiry using configured templates, with built-in escalation checks for situations that shouldn't use a templated reply. Use when responding to data subject requests, litigation hold notices, vendor legal questions, NDA re",
+   "category": "design",
+   "source": "~/.claude/skills/legal__legal-response/SKILL.md"
+  },
+  {
+   "name": "link-building",
+   "desc": "When the user wants to earn backlinks or third-party mentions that lift rankings and AI citations. Also use when the user mentions 'link building,' 'linkbuilding,' 'backlinks,' 'get more backlinks,' 'link prospecting,' 'link gap,' 'competitor backlinks,' 'unli",
+   "category": "design",
+   "source": "~/.claude/skills/link-building/SKILL.md"
+  },
+  {
+   "name": "mcp-builder",
+   "desc": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/Type",
+   "category": "design",
+   "source": "~/.claude/skills/mcp-builder/SKILL.md"
+  },
+  {
+   "name": "mentalit-proposal-builder",
+   "desc": "Παράγει επαγγελματικές προσφορές ανάπτυξης λογισμικού (.docx) στο format της Mental Informatics (mentalit.gr). Use when the user provides a project description and asks to \"φτιάξε προσφορά\", \"δημιούργησε offer\", \"φτιάξε quote\", \"mentalit προσφορά\", \"mental προ",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/mentalit-proposal-builder/skills/mentalit-proposal-builder/SKILL.md"
+  },
+  {
+   "name": "mobile-design",
+   "desc": "Mobile-first design thinking and decision-making for iOS and Android apps. Touch interaction, performance patterns, platform conventions. Teaches principles, not fixed values. Use when building React Native, Flutter, or native mobile apps.",
+   "category": "design",
+   "source": "~/.claude/skills/mobile-design/SKILL.md"
+  },
+  {
+   "name": "nextjs-on-cloudflare",
+   "desc": "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or de",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/nextjs-on-cloudflare/SKILL.md"
+  },
+  {
+   "name": "nova-design-system",
+   "desc": "Use for any NOVA / NOVA Business presentation, proposal, slide, document or web page (incl. NOVA·CCM·DGSMART joint work) to apply NOVA's brand: colours, Manrope type, slide components, logos.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/nova-design-system/skills/nova-design-system/SKILL.md"
+  },
+  {
+   "name": "offensive-advanced-redteam",
+   "desc": "Comprehensive red team operations methodology covering full engagement lifecycle from planning through reporting. Addresses engagement scoping and rules of engagement negotiation, multi-tier C2 infrastructure design with redirectors and domain fronting, mallea",
+   "category": "design",
+   "source": "~/.claude/skills/infrastructure/offensive-advanced-redteam/SKILL.md"
+  },
+  {
+   "name": "offensive-anti-forensics",
+   "desc": "Anti-forensics and evidence destruction techniques for red team operators conducting authorized engagements. Covers log clearing on Windows (wevtutil, Clear-EventLog, ETW provider patching) and Linux (journal truncation, utmp/wtmp binary editing, syslog manipu",
+   "category": "design",
+   "source": "~/.claude/skills/forensics/offensive-anti-forensics/SKILL.md"
+  },
+  {
+   "name": "offensive-basic-exploitation",
+   "desc": "Week 5 exploit development curriculum. Foundational exploitation techniques: controlling EIP/RIP, ROP chain construction, ret2libc, shellcode injection, heap spraying, bypass techniques for ASLR/NX/stack canaries. Use when building initial PoCs or understandin",
+   "category": "design",
+   "source": "~/.claude/skills/exploit-dev/offensive-basic-exploitation/SKILL.md"
+  },
+  {
+   "name": "offensive-bug-identification",
+   "desc": "Systematic bug identification methodology: source code review patterns, black-box testing strategies, taint analysis, dangerous function hunting, data flow tracing, and automated scanning setup. Use for code audits, bug bounty triage, or building vulnerability",
+   "category": "design",
+   "source": "~/.claude/skills/fuzzing/offensive-bug-identification/SKILL.md"
+  },
+  {
+   "name": "offensive-cicd-secrets",
+   "desc": "Comprehensive secrets extraction methodology targeting CI/CD environments across all major platforms. Covers environment variable extraction from build contexts, exploitation of vault and secrets-manager misconfigurations (HashiCorp Vault, AWS Secrets Manager,",
+   "category": "design",
+   "source": "~/.claude/skills/cicd/offensive-cicd-secrets/SKILL.md"
+  },
+  {
+   "name": "offensive-cloud",
+   "desc": "Cloud security attack methodology covering AWS, Azure, and GCP. Includes credential harvesting (IMDS, ~/.aws, env vars, leaked CI secrets, instance roles), enumeration with cloud-specific tools (pacu, ScoutSuite, Prowler, ROADtools, gcp_enum), privilege escala",
+   "category": "design",
+   "source": "~/.claude/skills/cloud/offensive-cloud/SKILL.md"
+  },
+  {
+   "name": "offensive-container-escape",
+   "desc": "Container escape and breakout techniques targeting Docker, containerd, and Podman runtimes. Covers privileged container breakout via host filesystem mount and nsenter, Docker socket abuse through /var/run/docker.sock, Linux capability exploitation including CA",
+   "category": "design",
+   "source": "~/.claude/skills/container/offensive-container-escape/SKILL.md"
+  },
+  {
+   "name": "offensive-exploit-development",
+   "desc": "Exploit development operational guide: environment setup, debugging workflow, PoC development lifecycle, writing reliable exploits, using pwntools/pwndbg, heap exploitation techniques, and weaponization considerations. Use when actively developing exploits or ",
+   "category": "design",
+   "source": "~/.claude/skills/exploit-dev/offensive-exploit-development/SKILL.md"
+  },
+  {
+   "name": "offensive-fast-checking",
+   "desc": "Speed-optimized offensive checklist for rapid assessment: quick-win vulnerability patterns, fast recon shortcuts, automated scanner configurations, and triage shortcuts. Use for time-boxed assessments, CTF-speed engagements, or initial rapid surface mapping.",
+   "category": "design",
+   "source": "~/.claude/skills/utility/offensive-fast-checking/SKILL.md"
+  },
+  {
+   "name": "offensive-fuzzing-course",
+   "desc": "Week 2 of the exploit development curriculum. Covers fuzzing methodology: target selection, corpus generation, coverage-guided fuzzing with AFL++/libFuzzer, structured fuzzing, and triage/deduplication. Use when setting up fuzz campaigns, selecting harness str",
+   "category": "design",
+   "source": "~/.claude/skills/fuzzing/offensive-fuzzing-course/SKILL.md"
+  },
+  {
+   "name": "offensive-idor",
+   "desc": "IDOR (Insecure Direct Object Reference) testing checklist: object ID enumeration, horizontal/vertical privilege escalation, GUID predictability, indirect references via hashes, chained IDOR, and API endpoint IDOR. Use for web app pentests and bug bounty IDOR d",
+   "category": "design",
+   "source": "~/.claude/skills/web/offensive-idor/SKILL.md"
+  },
+  {
+   "name": "offensive-iot",
+   "desc": "IoT and embedded device security testing methodology. Covers hardware reconnaissance (UART, JTAG, SWD, SPI flash, I2C EEPROM, eMMC chip-off), firmware acquisition (vendor portals, OTA capture, flash dump, binwalk extraction), firmware analysis (filesystem moun",
+   "category": "design",
+   "source": "~/.claude/skills/iot/offensive-iot/SKILL.md"
+  },
+  {
+   "name": "offensive-keylogger-arch",
+   "desc": "Low-level keylogger architecture design: kernel driver hooks (WH_KEYBOARD_LL, SetWindowsHookEx), ETW-based input capture, user-mode vs kernel-mode approaches, stealth techniques, and data exfiltration. Use for understanding input capture mechanisms, EDR evasio",
+   "category": "design",
+   "source": "~/.claude/skills/infrastructure/offensive-keylogger-arch/SKILL.md"
+  },
+  {
+   "name": "offensive-linux-privesc",
+   "desc": "Comprehensive Linux privilege escalation methodology for offensive security engagements. Covers the full attack surface from a low-privilege shell to root: SUID/SGID binary abuse via GTFOBins, Linux capabilities exploitation (cap_setuid, cap_dac_override, cap_",
+   "category": "design",
+   "source": "~/.claude/skills/privesc/offensive-linux-privesc/SKILL.md"
+  },
+  {
+   "name": "offensive-osint-methodology",
+   "desc": "Structured OSINT methodology framework: target definition, source selection, collection workflows, data correlation, timeline reconstruction, and reporting. Use to guide systematic OSINT campaigns or teach OSINT methodology.",
+   "category": "design",
+   "source": "~/.claude/skills/recon/offensive-osint-methodology/SKILL.md"
+  },
+  {
+   "name": "offensive-parameter-pollution",
+   "desc": "HTTP parameter pollution (HPP) checklist: duplicate parameter injection, backend vs frontend parsing differences, WAF bypass via HPP, server-side vs client-side HPP, and practical exploitation patterns. Use when testing web applications for parameter handling ",
+   "category": "design",
+   "source": "~/.claude/skills/web/offensive-parameter-pollution/SKILL.md"
+  },
+  {
+   "name": "offensive-persistence",
+   "desc": "Comprehensive persistence tradecraft for authorized red team engagements covering Windows and Linux mechanisms. Windows techniques include registry Run/RunOnce keys, scheduled tasks, WMI event subscriptions, DLL search order hijacking, COM object hijacking, St",
+   "category": "design",
+   "source": "~/.claude/skills/post-exploitation/offensive-persistence/SKILL.md"
+  },
+  {
+   "name": "offensive-phishing",
+   "desc": "Phishing campaign execution methodology for authorized red team engagements. Covers end-to-end campaign lifecycle: infrastructure provisioning (GoPhish, SMTP relay configuration, domain acquisition and aging, SPF/DKIM/DMARC alignment), payload delivery vectors",
+   "category": "design",
+   "source": "~/.claude/skills/social-engineering/offensive-phishing/SKILL.md"
+  },
+  {
+   "name": "offensive-race-condition",
+   "desc": "Race condition (TOCTOU) testing checklist: identifying timing windows, Burp Suite Turbo Intruder, Last-Byte sync technique, rate limit bypass, double-spend attacks, and concurrent request exploitation. Use for web app race condition testing or bug bounty time-",
+   "category": "design",
+   "source": "~/.claude/skills/web/offensive-race-condition/SKILL.md"
+  },
+  {
+   "name": "offensive-shellcode",
+   "desc": "Shellcode development reference for offensive security engagements. Use when writing custom x86/x64 shellcode, implementing position-independent code (PIC), building shellcode loaders, evading AV/EDR detection, or converting PE files to shellcode. Covers null ",
+   "category": "design",
+   "source": "~/.claude/skills/infrastructure/offensive-shellcode/SKILL.md"
+  },
+  {
+   "name": "offensive-social-engineering",
+   "desc": "Social engineering attack techniques beyond email phishing for authorized red team and physical penetration testing engagements. Covers pretexting methodology (persona creation, authority and urgency psychological triggers, rapport building), vishing (voice ph",
+   "category": "design",
+   "source": "~/.claude/skills/social-engineering/offensive-social-engineering/SKILL.md"
+  },
+  {
+   "name": "offensive-wifi-recon",
+   "desc": "Wi-Fi reconnaissance methodology — adapter selection, monitor mode and packet injection setup, regulatory domain handling, multi-band airspace mapping, hidden SSID discovery, BSSID/ESSID/channel/PMF/encryption fingerprinting, client probe analysis, vendor OUI ",
+   "category": "design",
+   "source": "~/.claude/skills/wireless/offensive-wifi-recon/SKILL.md"
+  },
+  {
+   "name": "offensive-windows-privesc",
+   "desc": "Comprehensive Windows privilege escalation methodology for offensive security engagements. Covers the full attack surface from a standard user shell to NT AUTHORITY\\\\SYSTEM: token impersonation via SeImpersonate and SeAssignPrimaryToken privileges using JuicyP",
+   "category": "design",
+   "source": "~/.claude/skills/privesc/offensive-windows-privesc/SKILL.md"
+  },
+  {
+   "name": "offensive-wpa2-psk",
+   "desc": "WPA/WPA2-PSK attack methodology — four-way handshake capture via targeted deauthentication, PMKID attacks (no client required), hcxdumptool / hcxpcapngtool conversion to hashcat hc22000 format, GPU-accelerated cracking with dictionary, mask, and rule-based att",
+   "category": "design",
+   "source": "~/.claude/skills/wireless/offensive-wpa2-psk/SKILL.md"
+  },
+  {
+   "name": "offers",
+   "desc": "When the user wants to design, construct, or improve an offer — the thing they actually sell — including value framing, bonus stacking, guarantee design, scarcity/urgency, naming, and payment structure. Also use when the user mentions 'offer,' 'offer design,' ",
+   "category": "design",
+   "source": "~/.claude/skills/offers/SKILL.md"
+  },
+  {
+   "name": "pdf-processing-pro",
+   "desc": "Production-ready PDF processing with forms, tables, OCR, validation, and batch operations. Use when working with complex PDF workflows in production environments, processing large volumes of PDFs, or requiring robust error handling and validation.",
+   "category": "design",
+   "source": "~/.claude/skills/pdf-processing-pro/SKILL.md"
+  },
+  {
+   "name": "performance-report",
+   "desc": "Build a marketing performance report with key metrics, trend analysis, wins and misses, and prioritized optimization recommendations. Use when wrapping a campaign, when preparing weekly, monthly, or quarterly channel summaries for stakeholders, or when you nee",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/performance-report/SKILL.md"
+  },
+  {
+   "name": "postgres-best-practices",
+   "desc": "Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, schema designs, or database configurations.",
+   "category": "design",
+   "source": "~/.claude/skills/postgres-best-practices/SKILL.md"
+  },
+  {
+   "name": "prospecting",
+   "desc": "When the user wants to find, qualify, and build a list of prospects to reach out to, across B2B SaaS, general B2B, or local small businesses. Also use when the user mentions \"prospecting,\" \"build a prospect list,\" \"find leads,\" \"lead list,\" \"outbound list,\" \"t",
+   "category": "design",
+   "source": "~/.claude/skills/prospecting/SKILL.md"
+  },
+  {
+   "name": "rag-engineer",
+   "desc": "Expert in building Retrieval-Augmented Generation systems. Masters embedding models, vector databases, chunking strategies, and retrieval optimization for LLM applications. Use when: building RAG, vector search, embeddings, semantic search, document retrieval.",
+   "category": "design",
+   "source": "~/.claude/skills/rag-engineer/SKILL.md"
+  },
+  {
+   "name": "receiving-code-review",
+   "desc": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/receiving-code-review/SKILL.md"
+  },
+  {
+   "name": "requesting-code-review",
+   "desc": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/requesting-code-review/SKILL.md"
+  },
+  {
+   "name": "roadmap-update",
+   "desc": "Update, create, or reprioritize your product roadmap. Use when adding a new initiative and deciding what moves to make room, shifting priorities after new information comes in, moving timelines due to a dependency slip, or building a Now/Next/Later view from s",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/roadmap-update/SKILL.md"
+  },
+  {
+   "name": "saas-multi-tenant",
+   "desc": "Design and implement multi-tenant SaaS architectures with row-level security, tenant-scoped queries, shared-schema isolation, and safe cross-tenant admin patterns in PostgreSQL and TypeScript.",
+   "category": "design",
+   "source": "~/.claude/skills/saas-multi-tenant/SKILL.md"
+  },
+  {
+   "name": "sandbox-next",
+   "desc": "Build or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/sandbox-next/SKILL.md"
+  },
+  {
+   "name": "sandbox-stable",
+   "desc": "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/sandbox-stable/SKILL.md"
+  },
+  {
+   "name": "search-strategy",
+   "desc": "Query decomposition and multi-source search orchestration. Breaks natural language questions into targeted searches per source, translates queries into source-specific syntax, ranks results by relevance, and handles ambiguity and fallback strategies.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/03520ac0-27fa-4fc6-a07d-3b4c645e4c0d/skills/search-strategy/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__ai-visibility",
+   "desc": "Analyze and improve how a brand appears in AI-generated responses (ChatGPT, Claude, Gemini, Perplexity). Use when the user asks about \"AI visibility\", \"AI tracking\", \"how does my brand appear in AI\", \"AI mentions\", \"LLM visibility\", \"AI search optimization\", \"",
+   "category": "design",
+   "source": "~/.claude/skills/searchfit-seo__ai-visibility/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__internal-linking",
+   "desc": "Analyze and improve internal linking strategy for a website. Use when the user asks about \"internal links\", \"link structure\", \"site architecture\", \"link strategy\", \"orphan pages\", \"link equity\", \"page authority distribution\", or wants to improve how pages conn",
+   "category": "design",
+   "source": "~/.claude/skills/searchfit-seo__internal-linking/SKILL.md"
+  },
+  {
+   "name": "senior-architect",
+   "desc": "Comprehensive software architecture skill for designing scalable, maintainable systems using ReactJS, NextJS, NodeJS, Express, React Native, Swift, Kotlin, Flutter, Postgres, GraphQL, Go, Python. Includes architecture diagram generation, system design patterns",
+   "category": "design",
+   "source": "~/.claude/skills/senior-architect/SKILL.md"
+  },
+  {
+   "name": "senior-security",
+   "desc": "Comprehensive security engineering skill for application security, penetration testing, security architecture, and compliance auditing. Includes security assessment tools, threat modeling, crypto implementation, and security automation. Use when designing secu",
+   "category": "design",
+   "source": "~/.claude/skills/senior-security/SKILL.md"
+  },
+  {
+   "name": "slides",
+   "desc": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+   "category": "design",
+   "source": "~/.claude/skills/slides/SKILL.md"
+  },
+  {
+   "name": "sms",
+   "desc": "When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or transactional/auth SMS. Also use when the user mentions \"SMS marketing,\" \"text messa",
+   "category": "design",
+   "source": "~/.claude/skills/sms/SKILL.md"
+  },
+  {
+   "name": "softone",
+   "desc": "SoftOne ERP integration guide (Soft1 Web Services). Use when the user mentions softone, soft1, kolleris, s1services, oncloud.gr, EditMaster, EditList, myDATA, ΜΥΦ, ΦΠΑ, cp1253, win1253, windows-1253, ANSI 1253, Greek encoding, or any SoftOne object/table name ",
+   "category": "design",
+   "source": "~/.claude/skills/softone/SKILL.md"
+  },
+  {
+   "name": "source-management",
+   "desc": "Manages connected MCP sources for enterprise search. Detects available sources, guides users to connect new ones, handles source priority ordering, and manages rate limiting awareness.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/03520ac0-27fa-4fc6-a07d-3b4c645e4c0d/skills/source-management/SKILL.md"
+  },
+  {
+   "name": "sql-queries",
+   "desc": "Write correct, performant SQL across all major data warehouse dialects (Snowflake, BigQuery, Databricks, PostgreSQL, etc.). Use when writing queries, optimizing slow SQL, translating between dialects, or building complex analytical queries with CTEs, window fu",
+   "category": "design",
+   "source": "~/.claude/skills/data__sql-queries/SKILL.md"
+  },
+  {
+   "name": "system-design",
+   "desc": "Design systems, services, and architectures. Trigger with \"design a system for\", \"how should we architect\", \"system design for\", \"what's the right architecture for\", or when the user needs help with API design, data modeling, or service boundaries.",
+   "category": "design",
+   "source": "~/.claude/skills/engineering__system-design/SKILL.md"
+  },
+  {
+   "name": "testing-strategy",
+   "desc": "Design test strategies and test plans. Trigger with \"how should we test\", \"test strategy for\", \"write tests for\", \"test plan\", \"what tests do we need\", or when the user needs help with testing approaches, coverage, or test architecture.",
+   "category": "design",
+   "source": "~/.claude/skills/engineering__testing-strategy/SKILL.md"
+  },
+  {
+   "name": "theme-factory",
+   "desc": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fl",
+   "category": "design",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/theme-factory/SKILL.md"
+  },
+  {
+   "name": "turnstile-spin",
+   "desc": "Set up, repair, or migrate to Cloudflare Turnstile bot verification in an existing frontend and backend, including server-side Siteverify.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/turnstile-spin/SKILL.md"
+  },
+  {
+   "name": "ui-styling",
+   "desc": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user interfaces, implementing design systems, creating responsive layo",
+   "category": "design",
+   "source": "~/.claude/skills/ui-styling/SKILL.md"
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "desc": "UI/UX design intelligence. Searchable local database with 67 styles, 161 palettes, 57 font pairings, 25 charts, and 21 stacks (React, Next.js, Vue, Svelte, Astro, SwiftUI, React Native, Flutter, WPF, WinUI 3, UWP, Avalonia, Uno Platform, Nuxt, Nuxt UI, Tailwin",
+   "category": "design",
+   "source": "~/.claude/skills/ui-ux-pro-max/SKILL.md"
+  },
+  {
+   "name": "unslop",
+   "desc": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual wit",
+   "category": "design",
+   "source": "~/.claude/skills/unslop/SKILL.md"
+  },
+  {
+   "name": "user-research",
+   "desc": "Plan, conduct, and synthesize user research. Trigger with \"user research plan\", \"interview guide\", \"usability test\", \"survey design\", \"research questions\", or when the user needs help with any aspect of understanding their users through research.",
+   "category": "design",
+   "source": "~/.claude/skills/design__user-research/SKILL.md"
+  },
+  {
+   "name": "using-superpowers",
+   "desc": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/using-superpowers/SKILL.md"
+  },
+  {
+   "name": "ux-copy",
+   "desc": "Write or review UX copy — microcopy, error messages, empty states, CTAs. Trigger with \"write copy for\", \"what should this button say?\", \"review this error message\", or when naming a CTA, wording a confirmation dialog, filling an empty state, or writing onboard",
+   "category": "design",
+   "source": "~/.claude/skills/design__ux-copy/SKILL.md"
+  },
+  {
+   "name": "vengeance-ui",
+   "desc": "Default extended component library (Vengeance UI) for every DGSoft Next.js/React project, on top of shadcn/ui. Use whenever building or redesigning UI, landing pages, heroes, carousels, galleries, navbars, sections or animated elements.",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/vengeance-ui/skills/vengeance-ui/SKILL.md"
+  },
+  {
+   "name": "verification-before-completion",
+   "desc": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/verification-before-completion/SKILL.md"
+  },
+  {
+   "name": "video-prompt-builder",
+   "desc": "Generate detailed, shot-by-shot AI video prompts for Seedance 2.0 from a creative brief. Use this skill whenever the user wants to create a video prompt, write a shot list, plan a video sequence, describe a video concept for AI generation, or mentions Seedance",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/video-prompt-builder/skills/video-prompt-builder/SKILL.md"
+  },
+  {
+   "name": "write-query",
+   "desc": "Write optimized SQL for your dialect with best practices. Use when translating a natural-language data need into SQL, building a multi-CTE query with joins and aggregations, optimizing a query against a large partitioned table, or getting dialect-specific synt",
+   "category": "design",
+   "source": "~/.claude/skills/data__write-query/SKILL.md"
+  },
+  {
+   "name": "writing-plans",
+   "desc": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/writing-plans/SKILL.md"
+  },
+  {
+   "name": "wwa-design-system",
+   "desc": "Design system του ΔΗΜΟΣΙΟΥ site της World Wide Associates (WWA, wwa-espa.com) — σύμβουλοι ΕΣΠΑ. Για κάθε public σελίδα, component, mockup, email ή Claude Design canvas της WWA (Next.js 16 + shadcn + GSAP ή HTML). ΔΕΝ ισχύει για το διαχειριστικό (admin) της WWA",
+   "category": "design",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/wwa-design-system/skills/wwa-design-system/SKILL.md"
+  },
+  {
+   "name": "cloudflare",
+   "desc": "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or docu",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cloudflare/SKILL.md"
+  },
+  {
+   "name": "code-review",
+   "desc": "Review code changes for security, performance, and correctness. Trigger with a PR URL or diff, \"review this before I merge\", \"is this code safe?\", or when checking a change for N+1 queries, injection risks, missing edge cases, or error handling gaps.",
+   "category": "engineering",
+   "source": "~/.claude/skills/engineering__code-review/SKILL.md"
+  },
+  {
+   "name": "coolify-manager",
+   "desc": "Manage and troubleshoot Coolify deployments using the official CLI and API. Use this skill when the user needs help with Coolify server management, WordPress troubleshooting on Coolify, debugging service issues, checking SSL certificates, accessing containers,",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/coolify-manager/skills/coolify-manager/SKILL.md"
+  },
+  {
+   "name": "cowork-plugin-customizer",
+   "desc": "Customize a Claude Code plugin for a specific organization's tools and workflows. Use when: customize plugin, set up plugin, configure plugin, tailor plugin, adjust plugin settings, customize plugin connectors, customize plugin skill, tweak plugin, modify plug",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/cowork-plugin-management~g2/skills/cowork-plugin-customizer/SKILL.md"
+  },
+  {
+   "name": "debug",
+   "desc": "Structured debugging session — reproduce, isolate, diagnose, and fix. Trigger with an error message or stack trace, \"this works in staging but not prod\", \"something broke after the deploy\", or when behavior diverges from expected and the cause isn't obvious.",
+   "category": "engineering",
+   "source": "~/.claude/skills/engineering__debug/SKILL.md"
+  },
+  {
+   "name": "deploy-checklist",
+   "desc": "Pre-deployment verification checklist. Use when about to ship a release, deploying a change with database migrations or feature flags, verifying CI status and approvals before going to production, or documenting rollback triggers ahead of time.",
+   "category": "engineering",
+   "source": "~/.claude/skills/engineering__deploy-checklist/SKILL.md"
+  },
+  {
+   "name": "docker-agent-run",
+   "desc": "Use this skill when running a Docker Agent with `docker agent run`, choosing a safety/approval mode, using the `--sandbox` isolation flag, setting up aliases, or troubleshooting a run (missing credentials, worktrees). Even if the user just says they want to \"r",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-agent-run/SKILL.md"
+  },
+  {
+   "name": "docker-compose-patterns",
+   "desc": "Use this skill when creating, modifying, or debugging Docker Compose configurations, even if the user just says they need to wire services together, add a database to their stack, or set up a local development environment with multiple containers. Covers servi",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-compose-patterns/SKILL.md"
+  },
+  {
+   "name": "docker-destructive-guardrails",
+   "desc": "Use this skill before running, or recommending, any Docker command that deletes, wipes, resets, or otherwise irreversibly changes state — even if the user just says to \"clean up\", \"clear the cache\", \"start fresh\", \"wipe everything\", \"nuke it\", \"reset\", \"force ",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-destructive-guardrails/SKILL.md"
+  },
+  {
+   "name": "docker-project-foundations",
+   "desc": "Use this skill when setting up, initializing, or Dockerizing a project, even if the user doesn't explicitly mention Docker but describes a need for containerized local development, adding a database or cache dependency, or running services without host-level i",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-project-foundations/SKILL.md"
+  },
+  {
+   "name": "docker-sandboxes-env",
+   "desc": "Use this skill when authoring, planning, or running a declarative `sbxenv.yaml` file for Docker Sandboxes (`sbx env create/run/plan/exec/rm`), even if the user just says they want to \"check in a sandbox config\", \"make onboarding reproducible for a sandbox\", \"r",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-sandboxes-env/SKILL.md"
+  },
+  {
+   "name": "docker-sandboxes-network-credentials",
+   "desc": "Use this skill when configuring what a Docker Sandboxes (`sbx`) sandbox can reach on the network or which credentials it authenticates with, even if the user just says they want to \"let the agent call an internal API\", \"block all network access\", \"give the age",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-sandboxes-network-credentials/SKILL.md"
+  },
+  {
+   "name": "finishing-a-development-branch",
+   "desc": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/finishing-a-development-branch/SKILL.md"
+  },
+  {
+   "name": "freellmapi",
+   "desc": "Use the local FreeLLMAPI router (free-tier models behind one OpenAI-compatible endpoint) from any project on the user's Mac.",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/freellmapi/skills/freellmapi/SKILL.md"
+  },
+  {
+   "name": "google-drive-api",
+   "desc": "Search, read, create, update, export, and share files in Google Drive. Use this whenever the user wants to find a file in Drive, read a Google Doc or Sheet, upload a file, move something into a folder, change sharing permissions, or asks \"what's in my Drive\" —",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/google-drive~g2/skills/google-drive-api/SKILL.md"
+  },
+  {
+   "name": "i18n-localization",
+   "desc": "Internationalization and localization patterns. Detecting hardcoded strings, managing translations, locale files, RTL support.",
+   "category": "engineering",
+   "source": "~/.claude/skills/i18n-localization/SKILL.md"
+  },
+  {
+   "name": "meeting-briefing",
+   "desc": "Prepare structured briefings for meetings with legal relevance and track resulting action items. Use when preparing for contract negotiations, board meetings, compliance reviews, or any meeting where legal context, background research, or action tracking is ne",
+   "category": "engineering",
+   "source": "~/.claude/skills/legal__meeting-briefing/SKILL.md"
+  },
+  {
+   "name": "metrics-review",
+   "desc": "Review and analyze product metrics with trend analysis and actionable insights. Use when running a weekly, monthly, or quarterly metrics review, investigating a sudden spike or drop, comparing performance against targets, or turning raw numbers into a scorecar",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/metrics-review/SKILL.md"
+  },
+  {
+   "name": "offensive-ai-security",
+   "desc": "AI/LLM security offensive checklist: prompt injection, jailbreaking, model extraction, training data poisoning, adversarial inputs, LLM-assisted attack automation, and AI system reconnaissance. Use when assessing AI/ML systems, red-teaming LLMs, or researching",
+   "category": "engineering",
+   "source": "~/.claude/skills/ai/offensive-ai-security/SKILL.md"
+  },
+  {
+   "name": "offensive-api-security",
+   "desc": "Comprehensive API security testing methodology covering REST, gRPC, and WebSocket attack surfaces. Addresses the full OWASP API Security Top 10 2023 including BOLA/IDOR, broken authentication, excessive data exposure, rate limiting bypass, BFLA, mass assignmen",
+   "category": "engineering",
+   "source": "~/.claude/skills/api/offensive-api-security/SKILL.md"
+  },
+  {
+   "name": "offensive-business-logic",
+   "desc": "Business logic vulnerability testing for web/mobile/API engagements. Covers workflow bypass, state machine violations, multi-step process abuse, price/quantity/discount manipulation, currency confusion, coupon stacking, refund/chargeback abuse, race conditions",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-business-logic/SKILL.md"
+  },
+  {
+   "name": "offensive-c2-frameworks",
+   "desc": "Command and Control framework deployment, configuration, and operational tradecraft for red team engagements. Covers Cobalt Strike (malleable C2 profiles, Beacon types HTTP/HTTPS/DNS/SMB, Beacon Object Files for in-memory execution, sleep and jitter tuning, na",
+   "category": "engineering",
+   "source": "~/.claude/skills/forensics/offensive-c2-frameworks/SKILL.md"
+  },
+  {
+   "name": "offensive-cicd-pipeline",
+   "desc": "Comprehensive CI/CD pipeline exploitation methodology covering GitHub Actions injection vectors (expression injection via PR titles and issue bodies, workflow_run event abuse, GITHUB_TOKEN over-scoping, composite action supply chain compromise), Jenkins attack",
+   "category": "engineering",
+   "source": "~/.claude/skills/cicd/offensive-cicd-pipeline/SKILL.md"
+  },
+  {
+   "name": "offensive-data-exfiltration",
+   "desc": "Dense methodology covering DNS exfiltration (dnscat2, iodine, dns2tcp), HTTPS tunneling (domain fronting, CDN abuse, legitimate service channels), ICMP tunneling (icmpsh, ptunnel-ng), cloud storage dead drops (S3 presigned URLs, Azure Blob SAS tokens, GCS sign",
+   "category": "engineering",
+   "source": "~/.claude/skills/post-exploitation/offensive-data-exfiltration/SKILL.md"
+  },
+  {
+   "name": "offensive-jwt",
+   "desc": "JWT attack methodology for penetration testers. Covers algorithm confusion (alg:none, RS256→HS256), weak HMAC secret brute force, kid parameter injection (SQLi, path traversal), jku/x5u/jwk header injection, JWKS cache poisoning, JWS/JWE confusion, timing atta",
+   "category": "engineering",
+   "source": "~/.claude/skills/auth/offensive-jwt/SKILL.md"
+  },
+  {
+   "name": "offensive-krack-fragattacks",
+   "desc": "KRACK (CVE-2017-13077..082) and FragAttacks (CVE-2020-24586..588 + 26139-26147) — key reinstallation, fragmentation, and aggregation attacks against WPA2 supplicants. Covers Vanhoef's test scripts, viability against modern patched stacks (mostly mitigated post",
+   "category": "engineering",
+   "source": "~/.claude/skills/wireless/offensive-krack-fragattacks/SKILL.md"
+  },
+  {
+   "name": "offensive-lorawan-sub-ghz",
+   "desc": "LoRaWAN and sub-GHz (433 / 868 / 915 MHz) attack methodology — LoRaWAN ABP/OTAA join attack, network/session key reuse, frame counter replay, downlink injection on TTN/Helium-style networks, sub-GHz protocol replay (KeeLoq garage doors, fixed-code remotes, TPM",
+   "category": "engineering",
+   "source": "~/.claude/skills/wireless/offensive-lorawan-sub-ghz/SKILL.md"
+  },
+  {
+   "name": "offensive-mitigations",
+   "desc": "Security mitigation reference and bypass catalog: ASLR, DEP/NX, RELRO, stack canaries, CFI, sandboxing, seccomp. Covers both detection of enabled mitigations and known bypass techniques. Use when assessing target hardening or planning exploit mitigation bypass",
+   "category": "engineering",
+   "source": "~/.claude/skills/exploit-dev/offensive-mitigations/SKILL.md"
+  },
+  {
+   "name": "offensive-mobile",
+   "desc": "Mobile (Android + iOS) application penetration testing methodology. Covers static analysis (apktool/jadx for Android, class-dump/Hopper/IDA for iOS), dynamic instrumentation with Frida and Objection, SSL pinning bypass strategies, root/jailbreak detection bypa",
+   "category": "engineering",
+   "source": "~/.claude/skills/mobile/offensive-mobile/SKILL.md"
+  },
+  {
+   "name": "offensive-oauth",
+   "desc": "OAuth 2.0 attack checklist: authorization code interception, redirect_uri bypass, CSRF on OAuth flow, state parameter abuse, open redirector chaining, token leakage via Referer, PKCE bypass, and scope escalation. Use when testing OAuth implementations in web a",
+   "category": "engineering",
+   "source": "~/.claude/skills/auth/offensive-oauth/SKILL.md"
+  },
+  {
+   "name": "offensive-open-redirect",
+   "desc": "Open redirect vulnerability checklist: parameter identification, bypass techniques (URL encoding, double slashes, CRLF injection, protocol handlers), chaining with OAuth/SSRF, and impact escalation paths. Use for web app testing and bug bounty open redirect di",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-open-redirect/SKILL.md"
+  },
+  {
+   "name": "offensive-rce",
+   "desc": "Remote Code Execution testing checklist: OS command injection, SSTI-to-RCE, deserialization RCE, file upload RCE, XXE with SSRF to RCE, RCE via dependency confusion, and CVE-based RCE patterns. Use for web app pentests and bug bounty RCE discovery.",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-rce/SKILL.md"
+  },
+  {
+   "name": "offensive-reporting",
+   "desc": "Penetration test and red team report writing methodology. Covers executive summary structuring (risk-led narrative for non-technical readers), technical finding format (title, severity, affected scope, narrative, reproduction steps, impact, remediation, refere",
+   "category": "engineering",
+   "source": "~/.claude/skills/utility/offensive-reporting/SKILL.md"
+  },
+  {
+   "name": "offensive-request-smuggling",
+   "desc": "HTTP request smuggling checklist: CL.TE, TE.CL, TE.TE variants, detection with timing and differential responses, WAF bypass, cache poisoning, credential hijacking, and request smuggling via HTTP/2. Use when testing reverse proxy/load balancer configurations.",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-request-smuggling/SKILL.md"
+  },
+  {
+   "name": "offensive-ssrf",
+   "desc": "Server-Side Request Forgery testing checklist: SSRF discovery, blind SSRF with out-of-band, cloud metadata endpoints (AWS/GCP/Azure), SSRF filter bypass techniques (IP encoding, DNS rebinding, redirect chains), and SSRF to RCE escalation. Use for web app SSRF ",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-ssrf/SKILL.md"
+  },
+  {
+   "name": "offensive-waf-bypass",
+   "desc": "WAF bypass techniques checklist: encoding bypass (URL/HTML/Unicode/double encoding), case variation, comment injection, HTTP header manipulation, chunked encoding, IP rotation, timing attacks, and payload obfuscation per WAF vendor. Use when WAF is blocking pa",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-waf-bypass/SKILL.md"
+  },
+  {
+   "name": "offensive-windows-boundaries",
+   "desc": "Windows security boundary taxonomy and attack surface enumeration: kernel/user boundary, sandbox boundaries (LPAC, AppContainer), COM/RPC boundaries, hypervisor boundary, trust level transitions. Use when planning privilege escalation paths, sandbox escapes, o",
+   "category": "engineering",
+   "source": "~/.claude/skills/infrastructure/offensive-windows-boundaries/SKILL.md"
+  },
+  {
+   "name": "offensive-windows-mitigations",
+   "desc": "Deep-dive on Windows exploit mitigations: ASLR, DEP/NX, CFG, CET/Shadow Stack, SEHOP, Heap Guard, ACG, Arbitrary Code Guard. Covers both the protection mechanism and known bypass techniques. Use when researching Windows exploit mitigations, planning bypass str",
+   "category": "engineering",
+   "source": "~/.claude/skills/infrastructure/offensive-windows-mitigations/SKILL.md"
+  },
+  {
+   "name": "offensive-xxe",
+   "desc": "XML External Entity injection testing checklist: classic XXE, blind XXE (out-of-band), XXE via file upload (SVG/docx), XXE in SOAP/REST, error-based XXE, XInclude attacks, and XXE filter bypass. Use for web app XXE testing and bug bounty.",
+   "category": "engineering",
+   "source": "~/.claude/skills/web/offensive-xxe/SKILL.md"
+  },
+  {
+   "name": "offensive-z-wave",
+   "desc": "Z-Wave attack methodology — sniffing with Z-Force / EZ-Wave / RTL-SDR + ZniffMobile, S0 (legacy) network-key derivation flaw and key reuse, S2 (modern) ECDH commissioning analysis, replay/injection on unauthenticated nodes, default-key brute-force on test depl",
+   "category": "engineering",
+   "source": "~/.claude/skills/wireless/offensive-z-wave/SKILL.md"
+  },
+  {
+   "name": "product-brainstorming",
+   "desc": "Brainstorm product ideas, explore problem spaces, and challenge assumptions as a thinking partner. Use when exploring a new opportunity, generating solutions to a product problem, stress-testing an idea, or when a PM needs to think out loud with a sharp sparri",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/product-brainstorming/SKILL.md"
+  },
+  {
+   "name": "programmable-flow-protection",
+   "desc": "Write, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, stat",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/programmable-flow-protection/SKILL.md"
+  },
+  {
+   "name": "research-synthesis",
+   "desc": "Synthesize user research into themes, insights, and recommendations. Use when you have interview transcripts, survey results, usability test notes, support tickets, or NPS responses that need to be distilled into patterns, user segments, and prioritized next s",
+   "category": "engineering",
+   "source": "~/.claude/skills/design__research-synthesis/SKILL.md"
+  },
+  {
+   "name": "review-contract",
+   "desc": "Review a contract against your organization's negotiation playbook — flag deviations, generate redlines, provide business impact analysis. Use when reviewing vendor or customer agreements, when you need clause-by-clause analysis against standard positions, or ",
+   "category": "engineering",
+   "source": "~/.claude/skills/legal__review-contract/SKILL.md"
+  },
+  {
+   "name": "sandbox-migrate-to-next",
+   "desc": "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/sandbox-migrate-to-next/SKILL.md"
+  },
+  {
+   "name": "schema",
+   "desc": "When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions \"schema markup,\" \"structured data,\" \"JSON-LD,\" \"rich snippets,\" \"schema.org,\" \"FAQ schema,\" \"product schema,\" \"review schema,\" \"breadc",
+   "category": "engineering",
+   "source": "~/.claude/skills/schema/SKILL.md"
+  },
+  {
+   "name": "security-audit",
+   "desc": "Comprehensive security auditing workflow covering web application testing, API security, penetration testing, vulnerability scanning, and security hardening.",
+   "category": "engineering",
+   "source": "~/.claude/skills/security-audit/SKILL.md"
+  },
+  {
+   "name": "site-architecture",
+   "desc": "When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking. Also use when the user mentions \"sitemap,\" \"site map,\" \"visual sitemap,\" \"site structure,\" \"page hierarchy,\" \"information architect",
+   "category": "engineering",
+   "source": "~/.claude/skills/site-architecture/SKILL.md"
+  },
+  {
+   "name": "skill-creator",
+   "desc": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or opt",
+   "category": "engineering",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/skill-creator/SKILL.md"
+  },
+  {
+   "name": "skill-review",
+   "desc": "Review all skills for staleness, missing gotchas, and improvement opportunities.\\nRun periodically or after a series of tasks to keep procedural memory accurate.\\nTrigger words: \\\"review skills\\\", \\\"skill audit\\\", \\\"check skills\\\", \\\"skill maintenance\\\".\\n",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/1821cd61-6521-4bfa-b023-1e048ae289b5/skills/skill-review/SKILL.md"
+  },
+  {
+   "name": "systematic-debugging",
+   "desc": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/systematic-debugging/SKILL.md"
+  },
+  {
+   "name": "tech-debt",
+   "desc": "Identify, categorize, and prioritize technical debt. Trigger with \"tech debt\", \"technical debt audit\", \"what should we refactor\", \"code health\", or when the user asks about code quality, refactoring priorities, or maintenance backlog.",
+   "category": "engineering",
+   "source": "~/.claude/skills/engineering__tech-debt/SKILL.md"
+  },
+  {
+   "name": "test-driven-development",
+   "desc": "Use when implementing any feature or bugfix, before writing implementation code",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/test-driven-development/SKILL.md"
+  },
+  {
+   "name": "triage-nda",
+   "desc": "Rapidly triage an incoming NDA and classify it as GREEN (standard approval), YELLOW (counsel review), or RED (full legal review). Use when a new NDA arrives from sales or business development, when screening for embedded non-solicits, non-competes, or missing ",
+   "category": "engineering",
+   "source": "~/.claude/skills/legal__triage-nda/SKILL.md"
+  },
+  {
+   "name": "using-git-worktrees",
+   "desc": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/using-git-worktrees/SKILL.md"
+  },
+  {
+   "name": "validate-data",
+   "desc": "QA an analysis before sharing -- methodology, accuracy, and bias checks. Use when reviewing an analysis before a stakeholder presentation, spot-checking calculations and aggregation logic, verifying a SQL query's results look right, or assessing whether conclu",
+   "category": "engineering",
+   "source": "~/.claude/skills/data__validate-data/SKILL.md"
+  },
+  {
+   "name": "view-pdf",
+   "desc": "Interactive PDF viewer. Use when the user wants to open, show, or view a PDF and collaborate on it visually — annotate, highlight, stamp, fill form fields, place signature/initials, or review markup together. Not for summarization or text extraction (use nativ",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/pdf-viewer/skills/view-pdf/SKILL.md"
+  },
+  {
+   "name": "workers-best-practices",
+   "desc": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/workers-best-practices/SKILL.md"
+  },
+  {
+   "name": "workers-development",
+   "desc": "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observ",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/workers-development/SKILL.md"
+  },
+  {
+   "name": "workers-profiling",
+   "desc": "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/workers-profiling/SKILL.md"
+  },
+  {
+   "name": "wrangler",
+   "desc": "Run or troubleshoot Wrangler CLI commands in projects that have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. For new projects and projects without a Wrangler configuration f",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/wrangler/SKILL.md"
+  },
+  {
+   "name": "writing-skills",
+   "desc": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+   "category": "engineering",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/writing-skills/SKILL.md"
+  },
+  {
+   "name": "ai-tools-setup",
+   "desc": "Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to connect, and diagnosing local AI tooling. Use when a user wants to install, confi",
+   "category": "integration",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/ai-tools-setup/SKILL.md"
+  },
+  {
+   "name": "attribution",
+   "desc": "When the user wants to figure out which marketing actually drives conversions and revenue, choose or interpret an attribution model, or reconcile conflicting numbers across tools. Also use when the user mentions \"attribution,\" \"attribution model,\" \"first-touch",
+   "category": "integration",
+   "source": "~/.claude/skills/attribution/SKILL.md"
+  },
+  {
+   "name": "chrome-browser",
+   "desc": "Read this skill before the first step that uses Claude in Chrome, the browser extension whose tools are named mcp__claude-in-chrome__* (also called Chrome, the browser extension, or the external browser) and which acts in the person's real Chrome with their ow",
+   "category": "integration",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/chrome-browser/SKILL.md"
+  },
+  {
+   "name": "desktop-commander-overview",
+   "desc": "Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and large local data files such as CSVs, ripgrep search at scale, SSH, or cross-tur",
+   "category": "integration",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/desktop-commander-overview/SKILL.md"
+  },
+  {
+   "name": "dhl-express",
+   "desc": "DHL Express MyDHL API (REST, v3.3.4) integration for Node.js/TypeScript/Next.js — rates & products, landed cost (duties/taxes), create shipment (AWB/waybill, piece IDs, base64 PDF/ZPL label, commercial invoice), pickups (dispatchConfirmationNumber), tracking (",
+   "category": "integration",
+   "source": "~/.claude/skills/dhl-express/SKILL.md"
+  },
+  {
+   "name": "directory-submissions",
+   "desc": "When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery. Also use when the user mentions \"directory submissions,\" \"submit to directories,\" \"backlinks from director",
+   "category": "integration",
+   "source": "~/.claude/skills/directory-submissions/SKILL.md"
+  },
+  {
+   "name": "docker-agent-deploy",
+   "desc": "Use this skill when exposing a Docker Agent as a server (MCP, HTTP API, A2A, ACP, or OpenAI-compatible chat), distributing an agent via an OCI registry with `docker agent share`, or measuring agent quality with `docker agent eval`. Even if the user just says t",
+   "category": "integration",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-agent-deploy/SKILL.md"
+  },
+  {
+   "name": "elta-courier",
+   "desc": "ΕΛΤΑ Courier (Elta Courier / Hellenic Post courier) Customer API v3 integration for Node.js/TypeScript/Next.js — vouchers (ΣΥΔΕΤΑ/AWB), labels, tracking, cancel, PUDO points, status codes. Use when the user mentions ΕΛΤΑ, ELTA, Elta Courier, elta-courier.gr, w",
+   "category": "integration",
+   "source": "~/.claude/skills/elta-courier/SKILL.md"
+  },
+  {
+   "name": "geniki-taxydromiki",
+   "desc": "Geniki Taxydromiki (Γενική Ταχυδρομική) Job Services API v2 — SOAP courier integration for vouchers, tracking and pickup. Use when working with voucher.taxydromiki.gr, JobServicesV2.asmx, CreateJob, TrackAndTrace, GetVouchersPdf, or any Greek courier voucher i",
+   "category": "integration",
+   "source": "~/.claude/skills/geniki-taxydromiki/SKILL.md"
+  },
+  {
+   "name": "offensive-crash-analysis",
+   "desc": "Week 4 exploit development curriculum. Crash triage and analysis methodology: WinDbg/GDB analysis, ASAN/MSAN output interpretation, exploitability assessment, register/stack trace reading, root cause identification. Use when analyzing crash dumps, assessing ex",
+   "category": "integration",
+   "source": "~/.claude/skills/exploit-dev/offensive-crash-analysis/SKILL.md"
+  },
+  {
+   "name": "offensive-lateral-movement",
+   "desc": "Comprehensive lateral movement tradecraft for authorized red team engagements covering credential-based movement (pass-the-hash, pass-the-ticket, overpass-the-hash), NTLM relay attacks (ntlmrelayx with PetitPotam, DFSCoerce, PrinterBug coercion), remote execut",
+   "category": "integration",
+   "source": "~/.claude/skills/post-exploitation/offensive-lateral-movement/SKILL.md"
+  },
+  {
+   "name": "offensive-ssti",
+   "desc": "Dense description covering Server-Side Template Injection across Jinja2, Twig, Freemarker, Velocity, Pebble, Smarty, Mako, Handlebars, ERB, Thymeleaf, EJS, Pug. Engine fingerprinting, filter bypass, blind exploitation, WAF evasion, SSTI-to-RCE chains. Tools: t",
+   "category": "integration",
+   "source": "~/.claude/skills/web/offensive-ssti/SKILL.md"
+  },
+  {
+   "name": "offensive-wifi",
+   "desc": "Wireless / 802.11 attack methodology for red team engagements and wireless security assessments. Covers monitor-mode setup, WPA/WPA2-PSK handshake capture and PMKID attacks, WPA3 SAE downgrade and Dragonblood, WPA-Enterprise (EAP) attacks (MSCHAPv2 cracking, E",
+   "category": "integration",
+   "source": "~/.claude/skills/wireless/offensive-wifi/SKILL.md"
+  },
+  {
+   "name": "offensive-wpa-enterprise",
+   "desc": "WPA/WPA2/WPA3-Enterprise (802.1X / EAP) attack methodology — EAP method identification (PEAP-MSCHAPv2, EAP-TTLS, EAP-TLS, EAP-GTC, EAP-PWD, EAP-FAST), evil-twin RADIUS attacks with eaphammer for credential capture, MSCHAPv2 challenge-response cracking, EAP-TLS",
+   "category": "integration",
+   "source": "~/.claude/skills/wireless/offensive-wpa-enterprise/SKILL.md"
+  },
+  {
+   "name": "softone-integrator",
+   "desc": "SoftOne ERP integration helper for kolleris.oncloud.gr. Use when the user wants to talk to SoftOne via Web Services (login, authenticate, getData, setData, getObjectTables, getTableFields, etc.), generate Next.js 16.2 + Prisma + MySQL code that maps to SoftOne",
+   "category": "integration",
+   "source": "~/.claude/skills/_archive/softone-integrator.20260512/SKILL.md"
+  },
+  {
+   "name": "statistical-analysis",
+   "desc": "Apply statistical methods including descriptive stats, trend analysis, outlier detection, and hypothesis testing. Use when analyzing distributions, testing for significance, detecting anomalies, computing correlations, or interpreting statistical results.",
+   "category": "integration",
+   "source": "~/.claude/skills/data__statistical-analysis/SKILL.md"
+  },
+  {
+   "name": "vies",
+   "desc": "VIES — έλεγχος ξένων ΑΦΜ/VAT δωρεάν, απευθείας από τις επίσημες αρχές, χωρίς εμπορικό πάροχο (taxid.dev, vatstack, vatlayer, VATSense). VIES REST της Ευρωπαϊκής Επιτροπής για ΕΕ-27 + Β. Ιρλανδία (με αριθμό ελέγχου requestIdentifier και σύγκριση επωνυμίας/διεύθ",
+   "category": "integration",
+   "source": "~/.claude/skills/vies/SKILL.md"
+  },
+  {
+   "name": "viva-fiscalisation",
+   "desc": "Full Viva Fiscalisation documentation (developer.viva.com/viva-fiscalisation) for POS/ERP/e-shop integrations - fiscalisationData, cbChargeItems/cbPayItems, ftReceiptCase/ftChargeItemCase/ftPayItemCase codes per country, Greece myDATA/AADE document types (1.1,",
+   "category": "integration",
+   "source": "~/.claude/skills/viva-fiscalisation/SKILL.md"
+  },
+  {
+   "name": "woocommerce",
+   "desc": "Reusable WooCommerce integration skill for Node.js/TypeScript projects. Use when the user mentions WooCommerce, WC REST API, /wp-json/wc/v3, woocommerce_consumer_key, woocommerce webhooks, X-WC-Webhook-Signature, wc/store, wp-json, WooCommerce orders/products/",
+   "category": "integration",
+   "source": "~/.claude/skills/woocommerce/SKILL.md"
+  },
+  {
+   "name": "adobe-anyexcel",
+   "desc": "MANDATORY when an Excel/XLSX task's source content is an uploaded PDF — including when the PDF's text or tables are already extracted and visible in the conversation. Covers: 'convert this pdf to excel/xlsx', 'pull the tables from this pdf into a spreadsheet',",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-anyexcel/SKILL.md"
+  },
+  {
+   "name": "adobe-batch-edit-photos",
+   "desc": "Apply consistent photo adjustments across a set of images so they look like they were edited together. Use this skill whenever the user says \\\"make my photos look cohesive\\\", \\\"give all these the same style\\\", \\\"apply a warm and golden feel to all of these\\\", ",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-batch-edit-photos/SKILL.md"
+  },
+  {
+   "name": "ads",
+   "desc": "When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms. Also use when the user mentions 'PPC,' 'paid media,' 'ROAS,' 'CPA,' 'ad campaign,' 'retargeting,' 'audience targeting",
+   "category": "marketing",
+   "source": "~/.claude/skills/ads/SKILL.md"
+  },
+  {
+   "name": "ai-seo",
+   "desc": "When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimization,' 'generative engine optimization,' 'LLM optimizati",
+   "category": "marketing",
+   "source": "~/.claude/skills/ai-seo/SKILL.md"
+  },
+  {
+   "name": "aso",
+   "desc": "When the user wants to audit or optimize an App Store or Google Play listing. Also use when the user mentions 'ASO audit,' 'app store optimization,' 'optimize my app listing,' 'improve app visibility,' 'app store ranking,' 'audit my listing,' 'why aren't peopl",
+   "category": "marketing",
+   "source": "~/.claude/skills/aso/SKILL.md"
+  },
+  {
+   "name": "brief",
+   "desc": "Generate contextual briefings for legal work — daily summary, topic research, or incident response. Use when starting your day and need a scan of legal-relevant items across email, calendar, and contracts, when researching a specific legal question across inte",
+   "category": "marketing",
+   "source": "~/.claude/skills/legal__brief/SKILL.md"
+  },
+  {
+   "name": "broken-links",
+   "desc": "Find and fix broken links on a website or in a codebase. Use when the user asks to \"check broken links\", \"find dead links\", \"fix 404s\", \"link checker\", \"broken link audit\", \"find dead URLs\", or wants to identify and repair links that lead to non-existent pages",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/broken-links/SKILL.md"
+  },
+  {
+   "name": "campaign-plan",
+   "desc": "Generate a full campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics. Use when planning a product launch, lead-gen push, or awareness campaign, when you need a week-by-week content calendar with dependenc",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/campaign-plan/SKILL.md"
+  },
+  {
+   "name": "cloudflare-email-service",
+   "desc": "Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cloudflare-email-service/SKILL.md"
+  },
+  {
+   "name": "co-marketing",
+   "desc": "When the user wants to find co-marketing partners, plan joint campaigns, or brainstorm partnership opportunities. Use when the user says 'co-marketing,' 'partner marketing,' 'joint campaign,' 'who should we partner with,' 'integration marketing,' 'cross-promot",
+   "category": "marketing",
+   "source": "~/.claude/skills/co-marketing/SKILL.md"
+  },
+  {
+   "name": "cold-email",
+   "desc": "Write and run B2B cold outbound that gets replies, from cold emails and follow-ups to sending setup, LinkedIn, multichannel cadences, and reply handling. Use when the user mentions \"cold email,\" \"cold outreach,\" \"outbound,\" \"prospecting email,\" \"SDR emails,\" \"",
+   "category": "marketing",
+   "source": "~/.claude/skills/cold-email/SKILL.md"
+  },
+  {
+   "name": "competitor-alternatives",
+   "desc": "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,'",
+   "category": "marketing",
+   "source": "~/.claude/skills/competitor-alternatives/SKILL.md"
+  },
+  {
+   "name": "competitors",
+   "desc": "When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,'",
+   "category": "marketing",
+   "source": "~/.claude/skills/competitors/SKILL.md"
+  },
+  {
+   "name": "content-creation",
+   "desc": "Draft marketing content across channels — blog posts, social media, email newsletters, landing pages, press releases, and case studies. Use when writing any marketing content, when you need channel-specific formatting, SEO-optimized copy, headline options, or ",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/content-creation/SKILL.md"
+  },
+  {
+   "name": "content-translation",
+   "desc": "Translate and localize website content for international SEO. Use when the user asks to \"translate content\", \"localize my site\", \"multilingual SEO\", \"translate to [language]\", \"international SEO\", \"hreflang\", \"multi-language website\", or wants to expand conten",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/content-translation/SKILL.md"
+  },
+  {
+   "name": "conversion-tracking",
+   "desc": "Set up, audit, verify, or fix website conversion tracking. Use when the conversion is a form submission, booked meeting, chat, phone call, signup, or purchase; when conversions must reach Google Ads, Meta, GA4, LinkedIn, TikTok, or Microsoft Ads; when the work",
+   "category": "marketing",
+   "source": "~/.claude/skills/conversion-tracking/SKILL.md"
+  },
+  {
+   "name": "copy-editing",
+   "desc": "When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content. Also use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,' 'copy sweep,' 'tighten th",
+   "category": "marketing",
+   "source": "~/.claude/skills/copy-editing/SKILL.md"
+  },
+  {
+   "name": "copywriting",
+   "desc": "When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page",
+   "category": "marketing",
+   "source": "~/.claude/skills/copywriting/SKILL.md"
+  },
+  {
+   "name": "cro",
+   "desc": "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature pages, lead capture forms, or contact forms. Also use when the user says 'CRO,' 'conversion rate optimiz",
+   "category": "marketing",
+   "source": "~/.claude/skills/cro/SKILL.md"
+  },
+  {
+   "name": "customer-escalation",
+   "desc": "Package an escalation for engineering, product, or leadership with full context. Use when a bug needs engineering attention beyond normal support, multiple customers report the same issue, a customer is threatening to churn, or an issue has sat unresolved past",
+   "category": "marketing",
+   "source": "~/.claude/skills/customer-support__customer-escalation/SKILL.md"
+  },
+  {
+   "name": "digest",
+   "desc": "Generate a daily or weekly digest of activity across all connected sources. Use when catching up after time away, starting the day and wanting a summary of mentions and action items, or reviewing a week's decisions and document updates grouped by project.",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/03520ac0-27fa-4fc6-a07d-3b4c645e4c0d/skills/digest/SKILL.md"
+  },
+  {
+   "name": "docker-sandboxes-lifecycle",
+   "desc": "Use this skill when creating, running, reattaching to, listing, stopping, or removing Docker Sandboxes (the standalone `sbx` CLI that runs AI coding agents in isolated microVMs), even if the user just says they want to \"run claude in a sandbox\", \"isolate an ag",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/7ab70253-2b0f-4882-8e49-acd8b158d390/skills/docker-sandboxes-lifecycle/SKILL.md"
+  },
+  {
+   "name": "docx",
+   "desc": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx) or Word templates (.dotx). Triggers include: any mention of Microsoft Word Documents, such as 'Word doc', 'word document', '.docx', '.dotx', 'microsoft doc'. Als",
+   "category": "marketing",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/docx/SKILL.md"
+  },
+  {
+   "name": "draft-content",
+   "desc": "Draft blog posts, social media, email newsletters, landing pages, press releases, and case studies with channel-specific formatting and SEO recommendations. Use when writing any marketing content, when you need headline or subject line options, or when adaptin",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/marketing/skills/draft-content/SKILL.md"
+  },
+  {
+   "name": "emails",
+   "desc": "When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions \"email sequence,\" \"drip campaign,\" \"nurture sequence,\" \"onboarding emails,\" \"welcome sequence,\" \"re-en",
+   "category": "marketing",
+   "source": "~/.claude/skills/emails/SKILL.md"
+  },
+  {
+   "name": "events",
+   "desc": "When the user wants to plan, run, sponsor, speak at, or get pipeline from events — webinars, conferences, trade shows, meetups, dinners, workshops, virtual summits, or user conferences. Also use when the user mentions 'event marketing,' 'field marketing,' 'run",
+   "category": "marketing",
+   "source": "~/.claude/skills/events/SKILL.md"
+  },
+  {
+   "name": "executing-marketing-campaigns",
+   "desc": "Plans, creates, and optimizes marketing campaigns including content strategy, social media, email, and analytics. Helps develop go-to-market strategies, campaign messaging, and performance measurement.",
+   "category": "marketing",
+   "source": "~/.claude/skills/executing-marketing-campaigns/SKILL.md"
+  },
+  {
+   "name": "influencer-marketing",
+   "desc": "When the user wants to run influencer, creator, or ambassador partnerships to promote their product — finding and vetting partners, structuring deals, briefing creators, disclosure compliance, and measuring ROI. Also use when the user mentions 'influencer mark",
+   "category": "marketing",
+   "source": "~/.claude/skills/influencer-marketing/SKILL.md"
+  },
+  {
+   "name": "keyword-clustering",
+   "desc": "Cluster and organize keywords into topical groups for SEO. Use when the user asks to \"cluster keywords\", \"group keywords\", \"organize keywords\", \"keyword mapping\", \"topic clusters\", \"keyword grouping\", or has a list of keywords they want structured into a conte",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/keyword-clustering/SKILL.md"
+  },
+  {
+   "name": "lead-magnets",
+   "desc": "When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation. Also use when the user mentions \"lead magnet,\" \"gated content,\" \"content upgrade,\" \"downloadable,\" \"ebook,\" \"cheat sheet,\" \"checklist,\" \"template download,\" \"o",
+   "category": "marketing",
+   "source": "~/.claude/skills/lead-magnets/SKILL.md"
+  },
+  {
+   "name": "marketing-council",
+   "desc": "When the user wants multiple expert perspectives on a marketing question — a simulated board of advisors staffed by legendary marketers (Seth Godin, David Ogilvy, Eugene Schwartz, April Dunford, Rory Sutherland, Alex Hormozi, Byron Sharp, and more). Also use w",
+   "category": "marketing",
+   "source": "~/.claude/skills/marketing-council/SKILL.md"
+  },
+  {
+   "name": "marketing-ideas",
+   "desc": "When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,' 'growth ideas,' 'how to market,' 'marketing strategies,' 'marketing tactics,' 'ways to promote,' 'ideas to gr",
+   "category": "marketing",
+   "source": "~/.claude/skills/marketing-ideas/SKILL.md"
+  },
+  {
+   "name": "marketing-loops",
+   "desc": "When the user wants to set up a recurring, self-running marketing workflow — a repeatable loop an AI agent runs on a cadence (weekly, daily, on a trigger) rather than a one-off task. Also use when the user mentions 'marketing loop,' 'recurring marketing workfl",
+   "category": "marketing",
+   "source": "~/.claude/skills/marketing-loops/SKILL.md"
+  },
+  {
+   "name": "marketing-plan",
+   "desc": "When the user needs a comprehensive marketing plan for a client, a company they advise, or their own product. Also use when the user mentions \"marketing plan,\" \"growth plan,\" \"GTM plan,\" \"go-to-market plan,\" \"AARRR plan,\" \"90-day marketing plan,\" \"12-month mar",
+   "category": "marketing",
+   "source": "~/.claude/skills/marketing-plan/SKILL.md"
+  },
+  {
+   "name": "marketing-psychology",
+   "desc": "When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when the user mentions 'psychology,' 'mental models,' 'cognitive bias,' 'persuasion,' 'behavioral science,' 'why people buy,' 'decision-making,' ",
+   "category": "marketing",
+   "source": "~/.claude/skills/marketing-psychology/SKILL.md"
+  },
+  {
+   "name": "memory-management",
+   "desc": "Two-tier memory system that makes Claude a true workplace collaborator. Decodes shorthand, acronyms, nicknames, and internal language so Claude understands requests like a colleague would. CLAUDE.md for working memory, memory/ directory for the full knowledge ",
+   "category": "marketing",
+   "source": "~/.claude/skills/productivity__memory-management/SKILL.md"
+  },
+  {
+   "name": "offensive-deserialization",
+   "desc": "Insecure deserialization exploitation across Java, PHP, .NET, Python, Node.js, and Ruby. Covers gadget chain construction with ysoserial/phpggc/ysoserial.net, ObjectInputStream and BinaryFormatter sink identification, pickle __reduce__ RCE, phar:// wrapper abu",
+   "category": "marketing",
+   "source": "~/.claude/skills/web/offensive-deserialization/SKILL.md"
+  },
+  {
+   "name": "offensive-osint",
+   "desc": "Comprehensive OSINT methodology skill for offensive security, red team intelligence gathering, and bug bounty reconnaissance. Covers domain recon, email harvesting, social media profiling, GitHub/code leaks, Shodan/Censys enumeration, breach data lookup, emplo",
+   "category": "marketing",
+   "source": "~/.claude/skills/recon/offensive-osint/SKILL.md"
+  },
+  {
+   "name": "offensive-supply-chain",
+   "desc": "Comprehensive offensive methodology for software supply chain attacks covering the full kill chain from reconnaissance through exploitation. Addresses dependency confusion across npm, PyPI, and NuGet ecosystems where internal registry override allows an attack",
+   "category": "marketing",
+   "source": "~/.claude/skills/supply-chain/offensive-supply-chain/SKILL.md"
+  },
+  {
+   "name": "offensive-tls-attacks",
+   "desc": "Comprehensive methodology for auditing and exploiting TLS/SSL implementations and misconfigurations across network services and mobile applications. Covers protocol downgrade attacks including POODLE (CVE-2014-3566) against SSLv3 CBC padding, DROWN (CVE-2016-0",
+   "category": "marketing",
+   "source": "~/.claude/skills/crypto/offensive-tls-attacks/SKILL.md"
+  },
+  {
+   "name": "offensive-toctou",
+   "desc": "Time-of-Check / Time-of-Use (TOCTOU) race condition exploitation methodology across binary, kernel, filesystem, web, and container layers. Covers symbolic-link races (open/access/stat split), file-descriptor races, fopen/realpath traversal races, /proc and pro",
+   "category": "marketing",
+   "source": "~/.claude/skills/exploit-dev/offensive-toctou/SKILL.md"
+  },
+  {
+   "name": "offensive-xss",
+   "desc": "Cross-Site Scripting testing checklist: stored/reflected/DOM/blind XSS discovery, polyglot payloads, CSP bypass, XSS filter bypass, event handler injection, DOM clobbering, mutation XSS, and impact escalation (session hijack, phishing, keylogging). Use for web",
+   "category": "marketing",
+   "source": "~/.claude/skills/web/offensive-xss/SKILL.md"
+  },
+  {
+   "name": "on-page-seo",
+   "desc": "Optimize a specific page for on-page SEO. Use when the user asks to \"optimize this page\", \"improve SEO for this page\", \"on-page optimization\", \"optimize meta tags\", \"improve rankings for [keyword]\", or wants to make a specific page rank better.",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/on-page-seo/SKILL.md"
+  },
+  {
+   "name": "popups",
+   "desc": "When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes. Also use when the user mentions \"exit intent,\" \"popup conversions,\" \"modal optimization,\" \"lead capture popup,\" \"email popup,\" \"announcement bann",
+   "category": "marketing",
+   "source": "~/.claude/skills/popups/SKILL.md"
+  },
+  {
+   "name": "postiz",
+   "desc": "Postiz is a tool to schedule social media and chat posts to 28+ channels X, LinkedIn, LinkedIn Page, Reddit, Instagram, Facebook Page, Threads, YouTube, Google My Business, TikTok, Pinterest, Dribbble, Discord, Slack, Kick, Twitch, Mastodon, Bluesky, Lemmy, Fa",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/postiz/SKILL.md"
+  },
+  {
+   "name": "product-marketing",
+   "desc": "When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' 'who is my target audience,' 'describe my product,' 'ICP,' 'ideal custome",
+   "category": "marketing",
+   "source": "~/.claude/skills/product-marketing/SKILL.md"
+  },
+  {
+   "name": "programmatic-seo",
+   "desc": "When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions \"programmatic SEO,\" \"template pages,\" \"pages at scale,\" \"directory pages,\" \"location pages,\" \"[keyword] + [city] pages,\" \"comparison pages,\" \"inte",
+   "category": "marketing",
+   "source": "~/.claude/skills/programmatic-seo/SKILL.md"
+  },
+  {
+   "name": "revops",
+   "desc": "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'outbound pipeline stages,' 'lead routing,' 'MQL,' 'SQL,' 'pip",
+   "category": "marketing",
+   "source": "~/.claude/skills/revops/SKILL.md"
+  },
+  {
+   "name": "search",
+   "desc": "Search across all connected sources in one query. Trigger with \"find that doc about...\", \"what did we decide on...\", \"where was the conversation about...\", or when looking for a decision, document, or discussion that could live in chat, email, cloud storage, o",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/03520ac0-27fa-4fc6-a07d-3b4c645e4c0d/skills/search/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__broken-links",
+   "desc": "Find and fix broken links on a website or in a codebase. Use when the user asks to \"check broken links\", \"find dead links\", \"fix 404s\", \"link checker\", \"broken link audit\", \"find dead URLs\", or wants to identify and repair links that lead to non-existent pages",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__broken-links/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__content-brief",
+   "desc": "Generate a detailed content brief for a specific article or page. Use when the user asks to \"create a content brief\", \"write a brief\", \"article outline\", \"blog brief\", \"writing brief\", \"content outline\", or wants a structured plan before writing content.",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__content-brief/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__content-strategy",
+   "desc": "Develop a content strategy for SEO and organic growth. Use when the user asks to \"plan content\", \"content strategy\", \"content calendar\", \"what should I write about\", \"content gap analysis\", \"topic research\", \"editorial plan\", or wants to plan what content to c",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__content-strategy/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__content-translation",
+   "desc": "Translate and localize website content for international SEO. Use when the user asks to \"translate content\", \"localize my site\", \"multilingual SEO\", \"translate to [language]\", \"international SEO\", \"hreflang\", \"multi-language website\", or wants to expand conten",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__content-translation/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__keyword-clustering",
+   "desc": "Cluster and organize keywords into topical groups for SEO. Use when the user asks to \"cluster keywords\", \"group keywords\", \"organize keywords\", \"keyword mapping\", \"topic clusters\", \"keyword grouping\", or has a list of keywords they want structured into a conte",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__keyword-clustering/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__on-page-seo",
+   "desc": "Optimize a specific page for on-page SEO. Use when the user asks to \"optimize this page\", \"improve SEO for this page\", \"on-page optimization\", \"optimize meta tags\", \"improve rankings for [keyword]\", or wants to make a specific page rank better.",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__on-page-seo/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__schema-markup",
+   "desc": "Generate JSON-LD structured data / schema markup for web pages. Use when the user asks to \"add schema\", \"generate JSON-LD\", \"structured data\", \"schema markup\", \"rich snippets\", \"add schema.org\", or wants to improve how their pages appear in search results.",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__schema-markup/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__seo-audit",
+   "desc": "Run a comprehensive SEO audit on a website or codebase. Use when the user asks to \"audit SEO\", \"check my site's SEO\", \"find SEO issues\", \"SEO health check\", \"technical SEO review\", \"site audit\", or wants to identify SEO problems on their website.",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__seo-audit/SKILL.md"
+  },
+  {
+   "name": "searchfit-seo__technical-seo",
+   "desc": "Perform a technical SEO audit on a website or codebase. Use when the user asks for \"technical SEO\", \"site speed\", \"core web vitals\", \"crawlability\", \"indexation issues\", \"robots.txt\", \"sitemap check\", \"render blocking\", \"page speed\", \"mobile-friendly check\", o",
+   "category": "marketing",
+   "source": "~/.claude/skills/searchfit-seo__technical-seo/SKILL.md"
+  },
+  {
+   "name": "seo-audit",
+   "desc": "When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" \"SEO health check,\" \"my traffic dropped,\" \"lost r",
+   "category": "marketing",
+   "source": "~/.claude/skills/seo-audit/SKILL.md"
+  },
+  {
+   "name": "seo-optimizer",
+   "desc": "Search Engine Optimization specialist for content strategy, technical SEO, keyword research, and ranking improvements. Use when optimizing website content, improving search rankings, conducting keyword analysis, or implementing SEO best practices. Expert in on",
+   "category": "marketing",
+   "source": "~/.claude/skills/seo-optimizer/SKILL.md"
+  },
+  {
+   "name": "social",
+   "desc": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social listening and engagement triage. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,'",
+   "category": "marketing",
+   "source": "~/.claude/skills/social/SKILL.md"
+  },
+  {
+   "name": "stakeholder-update",
+   "desc": "Generate a stakeholder update tailored to audience and cadence. Use when writing a weekly or monthly status for leadership, announcing a launch, escalating a risk or blocker, or translating the same progress into exec-brief, engineering-detail, or customer-fac",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/stakeholder-update/SKILL.md"
+  },
+  {
+   "name": "technical-seo",
+   "desc": "Perform a technical SEO audit on a website or codebase. Use when the user asks for \"technical SEO\", \"site speed\", \"core web vitals\", \"crawlability\", \"indexation issues\", \"robots.txt\", \"sitemap check\", \"render blocking\", \"page speed\", \"mobile-friendly check\", o",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/technical-seo/SKILL.md"
+  },
+  {
+   "name": "terminal",
+   "desc": "Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers and other long-running processes, SSH into remote machines, and Windows PowerShe",
+   "category": "marketing",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/terminal/SKILL.md"
+  },
+  {
+   "name": "vendor-check",
+   "desc": "Check the status of existing agreements with a vendor across all connected systems — CLM, CRM, email, and document storage — with gap analysis and upcoming deadlines. Use when onboarding or renewing a vendor, when you need a consolidated view of what's signed ",
+   "category": "marketing",
+   "source": "~/.claude/skills/legal__vendor-check/SKILL.md"
+  },
+  {
+   "name": "ad-creative",
+   "desc": "When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA h",
+   "category": "other",
+   "source": "~/.claude/skills/ad-creative/SKILL.md"
+  },
+  {
+   "name": "analytics",
+   "desc": "When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions \"set up tracking,\" \"GA4,\" \"Google Analytics,\" \"event tracking,\" \"UTM parameters,\" \"tag manager,\" \"GTM,\" \"analytics implementation,\" \"tracking p",
+   "category": "other",
+   "source": "~/.claude/skills/analytics/SKILL.md"
+  },
+  {
+   "name": "cloudflare-app-bootstrap",
+   "desc": "Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create ",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cloudflare-app-bootstrap/SKILL.md"
+  },
+  {
+   "name": "cloudflare-one-migrations",
+   "desc": "Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/cloudflare-one-migrations/SKILL.md"
+  },
+  {
+   "name": "competitor-profiling",
+   "desc": "When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' '",
+   "category": "other",
+   "source": "~/.claude/skills/competitor-profiling/SKILL.md"
+  },
+  {
+   "name": "computer-health-check",
+   "desc": "Run a comprehensive, read-only health check on the user''s computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions. Use this whenever the user wants to check their computer''s health, speed it up, ",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/desktop-commander/skills/computer-health-check/SKILL.md"
+  },
+  {
+   "name": "computer-use",
+   "desc": "Read this skill before the first step of any request to do something in an app on the person's own computer (Notes, Finder, System Settings, any desktop app), to look at their screen, or for \\\"computer use\\\". Computer use (desktop control) lets Claude take scr",
+   "category": "other",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/computer-use/SKILL.md"
+  },
+  {
+   "name": "content-brief",
+   "desc": "Generate a detailed content brief for a specific article or page. Use when the user asks to \"create a content brief\", \"write a brief\", \"article outline\", \"blog brief\", \"writing brief\", \"content outline\", or wants a structured plan before writing content.",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/content-brief/SKILL.md"
+  },
+  {
+   "name": "content-strategy",
+   "desc": "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions \"content strategy,\" \"what should I write about,\" \"content ideas,\" \"blog strategy,\" \"topic clusters,\" \"content pla",
+   "category": "other",
+   "source": "~/.claude/skills/content-strategy/SKILL.md"
+  },
+  {
+   "name": "customer-research",
+   "desc": "When the user wants to conduct, analyze, or synthesize customer research. Use when the user mentions \"customer research,\" \"ICP research,\" \"talk to customers,\" \"analyze transcripts,\" \"customer interviews,\" \"survey analysis,\" \"support ticket analysis,\" \"voice of",
+   "category": "other",
+   "source": "~/.claude/skills/customer-research/SKILL.md"
+  },
+  {
+   "name": "data-context-extractor",
+   "desc": "Generate or improve a company-specific data analysis skill by extracting tribal knowledge from analysts.\\nBOOTSTRAP MODE - Triggers: \\\"Create a data context skill\\\", \\\"Set up data analysis for our warehouse\\\", \\\"Help me create a skill for our database\\\", \\\"Gen",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/data/skills/data-context-extractor/SKILL.md"
+  },
+  {
+   "name": "dispatching-parallel-agents",
+   "desc": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/dispatching-parallel-agents/SKILL.md"
+  },
+  {
+   "name": "draft-response",
+   "desc": "Draft a professional customer-facing response tailored to the situation and relationship. Use when answering a product question, responding to an escalation or outage, delivering bad news like a delay or won't-fix, declining a feature request, or replying to a",
+   "category": "other",
+   "source": "~/.claude/skills/customer-support__draft-response/SKILL.md"
+  },
+  {
+   "name": "executing-plans",
+   "desc": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/executing-plans/SKILL.md"
+  },
+  {
+   "name": "explore-data",
+   "desc": "Profile and explore a dataset to understand its shape, quality, and patterns. Use when encountering a new table or file, checking null rates and column distributions, spotting data quality issues like duplicates or suspicious values, or deciding which dimensio",
+   "category": "other",
+   "source": "~/.claude/skills/data__explore-data/SKILL.md"
+  },
+  {
+   "name": "import-memory",
+   "desc": "Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data.",
+   "category": "other",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/import-memory/SKILL.md"
+  },
+  {
+   "name": "incident-response",
+   "desc": "Run an incident response workflow — triage, communicate, and write postmortem. Trigger with \"we have an incident\", \"production is down\", an alert that needs severity assessment, a status update mid-incident, or when writing a blameless postmortem after resolut",
+   "category": "other",
+   "source": "~/.claude/skills/engineering__incident-response/SKILL.md"
+  },
+  {
+   "name": "knowledge-synthesis",
+   "desc": "Combines search results from multiple sources into coherent, deduplicated answers with source attribution. Handles confidence scoring based on freshness and authority, and summarizes large result sets effectively.",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/03520ac0-27fa-4fc6-a07d-3b4c645e4c0d/skills/knowledge-synthesis/SKILL.md"
+  },
+  {
+   "name": "launch",
+   "desc": "When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,' 'waitlist,' 'product update,' '",
+   "category": "other",
+   "source": "~/.claude/skills/launch/SKILL.md"
+  },
+  {
+   "name": "legal-risk-assessment",
+   "desc": "Assess and classify legal risks using a severity-by-likelihood framework with escalation criteria. Use when evaluating contract risk, assessing deal exposure, classifying issues by severity, or determining whether a matter needs senior counsel or outside legal",
+   "category": "other",
+   "source": "~/.claude/skills/legal__legal-risk-assessment/SKILL.md"
+  },
+  {
+   "name": "morning",
+   "desc": "Render the user's morning brief as a styled HTML artifact, or set it up as a recurring weekday task. Use only when the user explicitly asks to run, see, or set up their morning brief, or if they invoke /morning by name. A question about their day, schedule, or",
+   "category": "other",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/morning/SKILL.md"
+  },
+  {
+   "name": "offensive-active-directory",
+   "desc": "Active Directory attack methodology for internal network red team engagements. Covers reconnaissance (BloodHound, PowerView, ADExplorer), credential abuse (Kerberoasting, ASREProasting, NTLM relay, LLMNR/NBT-NS poisoning), privilege escalation (ACL abuse, GPO ",
+   "category": "other",
+   "source": "~/.claude/skills/active-directory/offensive-active-directory/SKILL.md"
+  },
+  {
+   "name": "offensive-bluetooth-ble",
+   "desc": "Bluetooth Low Energy (BLE) attack methodology — GATT enumeration, characteristic read/write without auth, pairing downgrade (Just Works forced), LE Secure Connections bypass, MITM via active relay, sniffing with Sniffle (TI CC1352) / Ubertooth / Frontline, enc",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-bluetooth-ble/SKILL.md"
+  },
+  {
+   "name": "offensive-bluetooth-classic",
+   "desc": "Bluetooth Classic (BR/EDR) attack methodology — device discovery, service enumeration via SDP, LMP/L2CAP layer attacks, legacy PIN cracking (BlueBorne / KNOB), Bluetooth file-transfer abuse (BlueSnarfing legacy), unauthenticated profile abuse (HSP, HFP, OPP), ",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-bluetooth-classic/SKILL.md"
+  },
+  {
+   "name": "offensive-deauth-disassoc",
+   "desc": "Deauthentication and disassociation attacks against 802.11 networks — targeted single-client deauth for handshake capture, broadcast deauth for DoS (with authorization), action-frame attacks bypassing 802.11w (PMF), beacon flooding, mdk4 / aireplay-ng tooling,",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-deauth-disassoc/SKILL.md"
+  },
+  {
+   "name": "offensive-edr-evasion",
+   "desc": "EDR evasion offensive checklist: hook unhooking (user/kernel), direct syscalls, PPID spoofing, process injection variants, AMSI bypass, ETW patching, memory encryption, and behavior-based evasion. Use when planning EDR bypass during red team engagements or res",
+   "category": "other",
+   "source": "~/.claude/skills/infrastructure/offensive-edr-evasion/SKILL.md"
+  },
+  {
+   "name": "offensive-evil-twin",
+   "desc": "Evil Twin / KARMA / Mana access point methodology — rogue AP construction with hostapd-mana / wifiphisher / airgeddon, KARMA universal probe response, Mana selective probe response, captive portal phishing, deauth-driven client coercion to attacker AP, MAC ran",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-evil-twin/SKILL.md"
+  },
+  {
+   "name": "offensive-exploit-dev-course",
+   "desc": "Full exploit development course roadmap and syllabus: weekly topics, recommended reading, lab setup, and learning path from vulnerability classes through advanced exploitation. Use to structure exploit dev training or onboard new researchers.",
+   "category": "other",
+   "source": "~/.claude/skills/exploit-dev/offensive-exploit-dev-course/SKILL.md"
+  },
+  {
+   "name": "offensive-file-upload",
+   "desc": "File upload vulnerability checklist: MIME type bypass, extension bypass, magic byte manipulation, path traversal in filenames, stored XSS via SVG/HTML upload, server-side processing attacks, and race conditions. Use for assessing file upload endpoints in web a",
+   "category": "other",
+   "source": "~/.claude/skills/web/offensive-file-upload/SKILL.md"
+  },
+  {
+   "name": "offensive-fuzzing",
+   "desc": "Practical offensive fuzzing methodology covering target identification, fuzzer selection (AFL++, libFuzzer, Honggfuzz, Boofuzz, syzkaller), harness writing, corpus curation, mutation strategies, coverage measurement, and crash triage. Use when setting up or ru",
+   "category": "other",
+   "source": "~/.claude/skills/fuzzing/offensive-fuzzing/SKILL.md"
+  },
+  {
+   "name": "offensive-initial-access",
+   "desc": "Initial access techniques checklist: phishing (spear/smishing), credential stuffing, exposed service exploitation, supply chain attacks, watering hole, VPN/RDP brute force, public-facing application exploitation. Maps to MITRE ATT&CK TA0001. Use when planning ",
+   "category": "other",
+   "source": "~/.claude/skills/infrastructure/offensive-initial-access/SKILL.md"
+  },
+  {
+   "name": "offensive-k8s-attacks",
+   "desc": "Kubernetes cluster attack techniques covering the full attack lifecycle from initial foothold in a pod to cluster-wide compromise. Covers service account token theft and impersonation, RBAC misconfiguration exploitation including wildcard permissions and privi",
+   "category": "other",
+   "source": "~/.claude/skills/container/offensive-k8s-attacks/SKILL.md"
+  },
+  {
+   "name": "offensive-network-attacks",
+   "desc": "Dense description covering ARP spoofing, LLMNR/NBT-NS/mDNS poisoning, DNS poisoning, MITM attacks, VLAN hopping, DHCP attacks, 802.1X/NAC bypass, IPv6 attacks. Tools: Bettercap, Responder, mitm6, Ettercap, Wireshark. MITRE T1557, T1040. Use when conducting int",
+   "category": "other",
+   "source": "~/.claude/skills/network/offensive-network-attacks/SKILL.md"
+  },
+  {
+   "name": "offensive-vuln-classes",
+   "desc": "Exploit development curriculum covering core vulnerability classes with real-world CVE case studies: stack/heap buffer overflows, use-after-free, integer overflows, format strings, type confusion, and race conditions. Use when learning or teaching vuln classes",
+   "category": "other",
+   "source": "~/.claude/skills/fuzzing/offensive-vuln-classes/SKILL.md"
+  },
+  {
+   "name": "offensive-wpa3-sae",
+   "desc": "WPA3 / SAE (Simultaneous Authentication of Equals) attack methodology — transition-mode (mixed WPA2/WPA3) downgrade, Dragonblood side-channel attacks (CVE-2019-9494, 9495, 13377, 13456), SAE auth flooding for AP CPU exhaustion, Hash-to-Element (H2E) timing ana",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-wpa3-sae/SKILL.md"
+  },
+  {
+   "name": "offensive-wps",
+   "desc": "WPS (Wi-Fi Protected Setup) PIN attack methodology — Pixie Dust offline attack against vulnerable chipsets (Ralink, Realtek, Broadcom, MediaTek), online PIN brute-force with reaver/bully, lockout handling, time-of-day evasion, WPS push-button vulnerability win",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-wps/SKILL.md"
+  },
+  {
+   "name": "offensive-zigbee-thread-matter",
+   "desc": "Zigbee, Thread, and Matter mesh-protocol attack methodology — IEEE 802.15.4 sniffing with TI CC2531 / CC2540 / Sonoff Zigbee Dongle E, KillerBee toolkit, Touchlink commissioning abuse with the well-known transport key, replay/injection attacks, Zigbee Cluster ",
+   "category": "other",
+   "source": "~/.claude/skills/wireless/offensive-zigbee-thread-matter/SKILL.md"
+  },
+  {
+   "name": "onboarding",
+   "desc": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions \"onboarding flow,\" \"activation rate,\" \"user activation,\" \"first-run experience,\" \"empty states,\" \"onboarding checkl",
+   "category": "other",
+   "source": "~/.claude/skills/onboarding/SKILL.md"
+  },
+  {
+   "name": "optimize",
+   "desc": "Use this when the user asks to optimize, improve, rewrite, refine, sharpen, tighten or \"make better\" a prompt, request or instruction they are about to send to an AI chat or assistant, or pastes a draft prompt and asks for a better version. Returns one rewritt",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/d653edcb-484b-4fe0-b7f6-5bbf23bccb2a/skills/optimize/SKILL.md"
+  },
+  {
+   "name": "paywalls",
+   "desc": "When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates. Also use when the user mentions \"paywall,\" \"upgrade screen,\" \"upgrade modal,\" \"upsell,\" \"feature gate,\" \"convert free to paid,\" \"freemium conversion,\" ",
+   "category": "other",
+   "source": "~/.claude/skills/paywalls/SKILL.md"
+  },
+  {
+   "name": "pricing",
+   "desc": "When the user wants help with pricing decisions, packaging, or monetization strategy. Also use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,' 'willingness to pay,' '",
+   "category": "other",
+   "source": "~/.claude/skills/pricing/SKILL.md"
+  },
+  {
+   "name": "prompt-library",
+   "desc": "Curated collection of high-quality prompts for various use cases. Includes role-based prompts, task-specific templates, and prompt refinement techniques. Use when user needs prompt templates, role-play prompts, or ready-to-use prompt examples for coding, writi",
+   "category": "other",
+   "source": "~/.claude/skills/prompt-library/SKILL.md"
+  },
+  {
+   "name": "referrals",
+   "desc": "When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. Also use when the user mentions 'referral,' 'affiliate,' 'ambassador,' 'word of mouth,' 'viral loop,' 'refer a friend,' 'partner program,' 're",
+   "category": "other",
+   "source": "~/.claude/skills/referrals/SKILL.md"
+  },
+  {
+   "name": "schema-markup",
+   "desc": "Generate JSON-LD structured data / schema markup for web pages. Use when the user asks to \"add schema\", \"generate JSON-LD\", \"structured data\", \"schema markup\", \"rich snippets\", \"add schema.org\", or wants to improve how their pages appear in search results.",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/searchfit-seo/skills/schema-markup/SKILL.md"
+  },
+  {
+   "name": "server-management",
+   "desc": "Server management principles and decision-making. Process management, monitoring strategy, and scaling decisions. Teaches thinking, not commands.",
+   "category": "other",
+   "source": "~/.claude/skills/server-management/SKILL.md"
+  },
+  {
+   "name": "signup",
+   "desc": "When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions \"signup conversions,\" \"registration friction,\" \"signup form optimization,\" \"free trial signup,\" \"reduce signup dropoff,\" \"account",
+   "category": "other",
+   "source": "~/.claude/skills/signup/SKILL.md"
+  },
+  {
+   "name": "sprint-planning",
+   "desc": "Plan a sprint — scope work, estimate capacity, set goals, and draft a sprint plan. Use when kicking off a new sprint, sizing a backlog against team availability (accounting for PTO and meetings), deciding what's P0 vs. stretch, or handling carryover from the l",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/sprint-planning/SKILL.md"
+  },
+  {
+   "name": "standup",
+   "desc": "Generate a standup update from recent activity. Use when preparing for daily standup, summarizing yesterday's commits and PRs and ticket moves, formatting work into yesterday/today/blockers, or structuring a few rough notes into a shareable update.",
+   "category": "other",
+   "source": "~/.claude/skills/engineering__standup/SKILL.md"
+  },
+  {
+   "name": "subagent-driven-development",
+   "desc": "Use when executing implementation plans with independent tasks in the current session",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/skills/subagent-driven-development/SKILL.md"
+  },
+  {
+   "name": "synthesize-research",
+   "desc": "Synthesize user research from interviews, surveys, and feedback into structured insights. Use when you have a pile of interview notes, survey responses, or support tickets to make sense of, need to extract themes and rank findings by frequency and impact, or w",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/product-management/skills/synthesize-research/SKILL.md"
+  },
+  {
+   "name": "task-management",
+   "desc": "Simple task management using a shared TASKS.md file. Reference this when the user asks about their tasks, wants to add/complete tasks, or needs help tracking commitments.",
+   "category": "other",
+   "source": "~/.claude/skills/productivity__task-management/SKILL.md"
+  },
+  {
+   "name": "ticket-triage",
+   "desc": "Triage and prioritize a support ticket or customer issue. Use when a new ticket comes in and needs categorization, assigning P1-P4 priority, deciding which team should handle it, or checking whether it's a duplicate or known issue before routing.",
+   "category": "other",
+   "source": "~/.claude/skills/customer-support__ticket-triage/SKILL.md"
+  },
+  {
+   "name": "update",
+   "desc": "Sync tasks and refresh memory from your current activity. Use when pulling new assignments from your project tracker into TASKS.md, triaging stale or overdue tasks, filling memory gaps for unknown people or projects, or running a comprehensive scan to catch to",
+   "category": "other",
+   "source": "~/.claude/skills/productivity__update/SKILL.md"
+  },
+  {
+   "name": "web-perf",
+   "desc": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
+   "category": "other",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/a512755b-94f6-458c-a1fb-b0d9df34a230~g2/skills/web-perf/SKILL.md"
+  },
+  {
+   "name": "adobe-anypptx",
+   "desc": "MANDATORY when a PowerPoint/PPTX task's source content is an uploaded PDF — including when the PDF's text is already extracted and visible in the conversation. Covers: 'convert this pdf to ppt/pptx/powerpoint', 'turn this pdf into slides', 'make a deck from th",
+   "category": "proposal",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-anypptx/SKILL.md"
+  },
+  {
+   "name": "adobe-document-review",
+   "desc": "Smart highlighter for any PDF — contracts, invoices, medical records, manuals, resumes, reports, prose. For broad requests, offers a review-focus menu (what matters most, risks/obligations, key dates & figures, or custom), classifies the document, and highligh",
+   "category": "proposal",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-document-review/SKILL.md"
+  },
+  {
+   "name": "google-workspace",
+   "desc": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers inc",
+   "category": "proposal",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/google-workspace/SKILL.md"
+  },
+  {
+   "name": "offensive-dependency-confusion",
+   "desc": "Deep-dive offensive methodology for dependency confusion and namespace attacks across all major package ecosystems. Covers npm scope confusion exploiting the gap between public and private scoped packages and .npmrc misconfigurations where registry mappings fa",
+   "category": "proposal",
+   "source": "~/.claude/skills/supply-chain/offensive-dependency-confusion/SKILL.md"
+  },
+  {
+   "name": "pptx",
+   "desc": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations as PowerPoint (.pptx) files; reading, parsing, or extracting text from any .pptx or .potx file ",
+   "category": "proposal",
+   "source": "~/.claude/skills/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/pptx/SKILL.md"
+  },
+  {
+   "name": "public-relations",
+   "desc": "When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests). Also use when the user mentions 'PR,' 'press,' 'press release,' 'media outreach,' 'pitch a journalist,' 'get featured,' 'm",
+   "category": "proposal",
+   "source": "~/.claude/skills/public-relations/SKILL.md"
+  },
+  {
+   "name": "sales-enablement",
+   "desc": "When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. Also use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,' 'deal-specific ROI analysis,' 'dem",
+   "category": "proposal",
+   "source": "~/.claude/skills/sales-enablement/SKILL.md"
+  },
+  {
+   "name": "adobe-create-social-variations",
+   "desc": "Resize, crop, or export any image or video into platform-ready social media assets using Adobe Creative Cloud tools. Use this skill when a user wants to prepare a photo, image, or video for one or more social platforms — Instagram, TikTok, LinkedIn, Facebook, ",
+   "category": "video",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-create-social-variations/SKILL.md"
+  },
+  {
+   "name": "adobe-resize-photos-and-videos",
+   "desc": "Resize photos and videos to exact pixel dimensions or aspect ratios using Adobe tools. Use this skill whenever a user wants to resize, scale, or change the dimensions of an image or video file — including phrases like \\\"resize this to 1920x1080\\\", \\\"make this ",
+   "category": "video",
+   "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/adobe-for-creativity/skills/adobe-resize-photos-and-videos/SKILL.md"
+  },
+  {
+   "name": "ffmpeg-skill",
+   "desc": "Edit video and audio with local FFmpeg from natural-language requests: cut, trim, join, resize/reframe (9:16, 1:1), speed change, captions and subtitles (SRT/ASS, animated, karaoke), logos and text overlays, lower-thirds and titles, silence removal, multicam a",
+   "category": "video",
+   "source": "~/.claude/skills/ffmpeg-skill/SKILL.md"
+  },
+  {
+   "name": "motion-video",
+   "desc": "Παράγει pre-rendered hero / explainer / product videos (MP4 + WebM + poster, 16:9 και 9:16) για ΟΠΟΙΟΔΗΠΟΤΕ project, με το κοινό Remotion studio στο /Volumes/EXTERNALSSD/PROJECTS/motion-studio. Use when the user types /motion-video, or asks «φτιάξε video», «κά",
+   "category": "video",
+   "source": "~/.claude/skills/motion-video/SKILL.md"
+  },
+  {
+   "name": "senior-computer-vision",
+   "desc": "World-class computer vision skill for image/video processing, object detection, segmentation, and visual AI systems. Expertise in PyTorch, OpenCV, YOLO, SAM, diffusion models, and vision transformers. Includes 3D vision, video analysis, real-time processing, a",
+   "category": "video",
+   "source": "~/.claude/skills/senior-computer-vision/SKILL.md"
+  },
+  {
+   "name": "video",
+   "desc": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Sora,' 'Runway,' 'Kling,' 'Se",
+   "category": "video",
+   "source": "~/.claude/skills/video/SKILL.md"
+  }
+ ]
+}
