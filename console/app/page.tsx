@@ -1,6 +1,7 @@
 import { getLinkedProjects, getReusableComponents, getOfficeStatus, getBindings } from '@/lib/office';
 import MemorySearch from '@/app/components/MemorySearch';
 import { getTickets, getDecisionInbox } from '@/lib/dgproject';
+import DecisionInbox from '@/app/components/DecisionInbox';
 
 export const dynamic = 'force-dynamic'; // always read fresh office data
 
@@ -77,24 +78,7 @@ export default async function ConsolePage() {
         <section className="bg-neutral-0 border border-neutral-10 rounded-lg shadow-fluent-8 p-4 mb-4">
           <h2 className="text-subtitle font-semibold mb-1">Αποφάσεις — ζωντανά από DGproject</h2>
           <p className="text-caption text-neutral-60 mb-3">Resolutions προς έγκριση, αναπάντητες ερωτήσεις πελατών, tickets προς δρομολόγηση (όλα τα συνδεδεμένα έργα).</p>
-          {inbox.error && <p className="text-caption text-danger-500 mb-2">MCP: {inbox.error}</p>}
-          {inbox.items.length === 0 ? (
-            <p className="text-body-sm text-neutral-60">Καμία εκκρεμής απόφαση αυτή τη στιγμή. ✓</p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {inbox.items.map((d, i) => (
-                <div key={i} className="flex items-start gap-3 rounded-sm bg-neutral-6 px-3 py-2">
-                  <span className="text-caption font-semibold px-1.5 py-0.5 rounded bg-sisyphus-500/10 text-sisyphus-500 whitespace-nowrap">
-                    {d.type === 'resolution' ? 'έγκριση' : d.type === 'question' ? 'ερώτηση' : 'ticket'}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-body-sm font-semibold truncate">{d.title}</div>
-                    <div className="text-caption text-neutral-60">{d.meta}{d.project ? ` · ${d.project}` : ''}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+          <DecisionInbox items={inbox.items} error={inbox.error} />
         </section>
 
         <section className="bg-neutral-0 border border-neutral-10 rounded-lg shadow-fluent-8 p-4 mb-4">

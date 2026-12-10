@@ -11,7 +11,13 @@ export async function getTickets(limit = 30): Promise<Ticket[]> {
   catch { return []; }
 }
 
-export type DecisionItem = { type: 'ticket' | 'resolution' | 'question'; title: string; meta: string; project: string };
+export type DecisionItem = {
+  type: 'ticket' | 'resolution' | 'question';
+  title: string; meta: string; project: string;
+  taskId?: string;      // resolution target
+  questionId?: string;  // question target
+  qkind?: 'task' | 'customer';
+};
 
 export async function getDecisionInbox(
   projects: { pms_project_id: string | null; pms_project_name: string | null }[],
@@ -30,11 +36,11 @@ export async function getDecisionInbox(
     if (!p.pms_project_id) continue;
     try {
       const review = await callTool('list_tasks', { project_id: p.pms_project_id, status: 'review' });
-      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'resolution προς έγκριση', project: p.pms_project_name || '' });
+      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'resolution προς έγκριση', project: p.pms_project_name || '', taskId: t.id });
     } catch { /* skip project */ }
     try {
       const cq = await callTool('list_customer_questions', { project_id: p.pms_project_id, unanswered: true });
-      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 90), meta: 'ερώτηση πελάτη — αναπάντητη', project: p.pms_project_name || '' });
+      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 90), meta: 'ερώτηση πελάτη — αναπάντητη', project: p.pms_project_name || '', questionId: q.id, qkind: 'customer' });
     } catch { /* skip */ }
   }
 
