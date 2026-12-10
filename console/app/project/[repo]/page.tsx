@@ -23,7 +23,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
       <header className="flex items-center gap-3 px-5 h-12 border-b border-neutral-16 bg-neutral-2/90 backdrop-blur sticky top-0 z-10">
         <Link href="/" className="text-body-sm text-sisyphus-500 hover:underline">← Κονσόλα</Link>
         <span className="font-semibold truncate">{d.pmsName || d.repo}</span>
-        <Link href="/folders" className="ml-auto text-caption text-sisyphus-500 hover:underline">📁 Ενέργειες φακέλου</Link>
+        <Link href={`/pm/${encodeURIComponent(d.repo)}`} className="ml-auto text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 hover:bg-sisyphus-600">▦ Διαχείριση (board)</Link>
+        <Link href="/folders" className="text-caption text-sisyphus-500 hover:underline">📁 Φάκελος</Link>
       </header>
 
       <div className="max-w-6xl mx-auto px-5 py-5 grid gap-4" style={{ gridTemplateColumns: '1fr 360px' }}>

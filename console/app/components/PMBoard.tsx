@@ -1,0 +1,139 @@
+'use client';
+import { useState } from 'react';
+
+type Task = { id: string; title: string; status: string; description?: string; agent?: string | null; part?: string | null };
+type Col = { key: string; label: string; statuses: string[] };
+
+const AC: Record<string, string> = { architect: '#0078D4', 'principal-software-architect': '#0078D4', backend: '#0078D4', 'backend-engineer': '#0078D4', frontend: '#106EBE', 'frontend-engineer': '#106EBE', database: '#5c5c5c', 'database-engineer': '#5c5c5c', softone: '#107C10', 'softone-engineer': '#107C10', integration: '#CA5D00', 'integration-engineer': '#CA5D00', security: '#A4262C', 'cybersecurity-engineer': '#A4262C', 'ui-ux-designer': '#8A8A8A', 'qa-testing-engineer': '#107C10', 'ai-engineer': '#8661C5', 'devops-engineer': '#424242' };
+const color = (a?: string | null) => (a && AC[a]) || '#5c5c5c';
+const ini = (a?: string | null) => (a || '?').replace(/-(engineer|designer|architect)$/, '').split('-').map((s) => s[0]).join('').slice(0, 3).toUpperCase();
+
+export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: { repo: string; pmsId: string | null; parts: string[]; columns: Col[]; initialTasks: Task[] }) {
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [desc, setDesc] = useState('');
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [proposed, setProposed] = useState<any[] | null>(null);
+  const [sel, setSel] = useState<Task | null>(null);
+  const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any }[]>([]);
+  const [reply, setReply] = useState('');
+
+  const colOf = (s: string) => columns.find((c) => c.statuses.includes(s))?.key || 'todo';
+
+  async function dispatch(create: boolean) {
+    if (!desc.trim()) return;
+    setBusy('dispatch'); setMsg(null); setProposed(null);
+    try {
+      const r = await fetch('/api/pm/dispatch', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ repo, description: desc, create }) });
+      const d = await r.json();
+      if (d.error) setMsg('Σφάλμα: ' + d.error);
+      else {
+        setProposed(d.tasks);
+        if (create) { setTasks((t) => [...t, ...d.tasks.map((x: any, i: number) => ({ id: d.created?.[i]?.id || 'new-' + i, title: x.title, status: 'todo', description: x.scope, agent: x.agent }))]); setProposed(null); setDesc(''); }
+      }
+    } catch { setMsg('Σφάλμα δικτύου'); }
+    setBusy(null);
+  }
+
+  function open(t: Task) { setSel(t); setThread([]); setReply(''); }
+
+  async function plan(feedback?: string) {
+    if (!sel) return; setBusy('plan');
+    if (feedback) setThread((x) => [...x, { who: 'me', text: feedback }]);
+    try {
+      const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback }) });
+      const d = await r.json();
+      if (d.error) setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα: ' + d.error }]);
+      else setThread((x) => [...x, { who: 'agent', text: d.plan.codeSketch || 'Σχέδιο έτοιμο.', plan: d.plan }]);
+    } catch { setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα δικτύου' }]); }
+    setReply(''); setBusy(null);
+  }
+
+  async function approve() {
+    if (!sel) return; setBusy('approve');
+    try {
+      await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'start', taskId: sel.id }) });
+      setTasks((t) => t.map((x) => x.id === sel.id ? { ...x, status: 'in_progress' } : x));
+      setThread((x) => [...x, { who: 'agent', text: '▶ Ξεκίνησε (in_progress) στο PMS.' }]);
+    } catch { setMsg('Σφάλμα start'); }
+    setBusy(null);
+  }
+
+  return (
+    <div className="flex-1 grid overflow-hidden" style={{ gridTemplateColumns: sel ? '1fr 400px' : '1fr' }}>
+      {/* board */}
+      <div className="flex flex-col overflow-hidden">
+        <div className="m-3 mb-2 bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-3">
+          <input value={desc} onChange={(e) => setDesc(e.target.value)} placeholder='Τι θέλεις να γίνει; π.χ. «Box Now αποστολές με ετικέτα A6 σε web + mobile»' className="w-full border-0 outline-none text-[15px] bg-transparent" />
+          <div className="flex items-center gap-2 mt-2">
+            <button onClick={() => dispatch(true)} disabled={busy === 'dispatch' || !desc.trim() || !pmsId} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-4 py-2 hover:bg-sisyphus-600 disabled:opacity-50">{busy === 'dispatch' ? 'Ανάλυση + δημιουργία…' : 'Ανάθεση στην ομάδα ▸'}</button>
+            <button onClick={() => dispatch(false)} disabled={busy === 'dispatch' || !desc.trim()} className="text-body-sm font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-2 hover:bg-neutral-8 disabled:opacity-50">Προεπισκόπηση</button>
+            {msg && <span className="text-caption text-danger-500">{msg}</span>}
+            {!pmsId && <span className="text-caption text-neutral-60">σύνδεσε PMS για δημιουργία tasks</span>}
+            <span className="ml-auto text-caption text-neutral-60">♻︎ η μνήμη προτείνει agents + reuse</span>
+          </div>
+          {proposed && <div className="mt-2 border-t border-neutral-10 pt-2">
+            <div className="text-caption text-neutral-60 mb-1">Πρόταση ({proposed.length} tasks) — «Ανάθεση» για δημιουργία:</div>
+            <div className="flex flex-wrap gap-1.5">{proposed.map((t, i) => <span key={i} className="text-caption bg-neutral-6 border border-neutral-16 rounded-full px-2 py-0.5"><b style={{ color: color(t.agent) }}>{ini(t.agent)}</b> {t.title}</span>)}</div>
+          </div>}
+        </div>
+
+        <div className="flex-1 overflow-auto px-3 pb-3">
+          <div className="grid gap-2.5 h-full" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(190px,1fr))` }}>
+            {columns.map((c) => {
+              const items = tasks.filter((t) => colOf(t.status) === c.key);
+              return (
+                <div key={c.key} className="bg-neutral-6 border border-neutral-16 rounded-[9px] p-2 flex flex-col gap-2">
+                  <div className="text-caption uppercase tracking-wide text-neutral-60 flex justify-between px-1"><span>{c.label}</span><span>{items.length}</span></div>
+                  {items.map((t) => (
+                    <button key={t.id} onClick={() => open(t)} className={`text-left bg-neutral-0 border rounded-lg shadow-fluent-2 p-2.5 ${sel?.id === t.id ? 'border-sisyphus-500 ring-1 ring-sisyphus-500' : 'border-neutral-16'}`}>
+                      <div className="text-body-sm font-semibold mb-1.5 leading-tight">{t.title}</div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="grid place-items-center w-5 h-5 rounded text-white text-[9px] font-bold" style={{ background: color(t.agent) }}>{ini(t.agent)}</span>
+                        {t.part && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-info-50 text-sisyphus-500">{t.part}</span>}
+                      </div>
+                    </button>
+                  ))}
+                  {items.length === 0 && <div className="text-caption text-neutral-30 px-1 py-2">—</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* task thread */}
+      {sel && (
+        <aside className="bg-neutral-2 border-l border-neutral-16 flex flex-col overflow-hidden">
+          <div className="p-3 border-b border-neutral-16 flex items-start gap-2">
+            <span className="grid place-items-center w-7 h-7 rounded text-white text-[10px] font-bold shrink-0" style={{ background: color(sel.agent) }}>{ini(sel.agent)}</span>
+            <div className="min-w-0"><div className="font-semibold text-body-sm">{sel.title}</div><div className="text-caption text-neutral-60">{sel.agent || 'agent'} · {sel.status}</div></div>
+            <button onClick={() => setSel(null)} className="ml-auto text-neutral-60 text-caption">✕</button>
+          </div>
+          <div className="flex-1 overflow-auto p-3 flex flex-col gap-2.5">
+            {sel.description && <div className="text-caption text-neutral-60">{sel.description.replace(/\[agent:[^\]]+\]/g, '').trim()}</div>}
+            {thread.length === 0 && <button onClick={() => plan()} disabled={busy === 'plan'} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-2 hover:bg-sisyphus-600 disabled:opacity-50 w-fit">{busy === 'plan' ? 'Ο agent σχεδιάζει…' : '🤖 Σχέδιο υλοποίησης από τον agent'}</button>}
+            {thread.map((m, i) => (
+              <div key={i} className={m.who === 'me' ? 'self-end max-w-[90%]' : 'max-w-[95%]'}>
+                <div className={`rounded-[10px] px-3 py-2 text-body-sm ${m.who === 'me' ? 'bg-sisyphus-500 text-white' : 'bg-neutral-0 border border-neutral-16'}`}>{m.text}</div>
+                {m.plan && <div className="bg-neutral-6 border border-neutral-16 rounded-lg p-2.5 mt-1.5 text-caption">
+                  {m.plan.steps?.length > 0 && <ol className="list-decimal pl-4 space-y-0.5 mb-1.5">{m.plan.steps.map((s: string, j: number) => <li key={j}>{s}</li>)}</ol>}
+                  {m.plan.files?.length > 0 && <div className="text-neutral-60">📁 {m.plan.files.map((f: any) => f.path).join(' · ')}</div>}
+                  {m.plan.reused?.length > 0 && <div className="text-success-500 mt-1">♻︎ {m.plan.reused.join(', ')}</div>}
+                </div>}
+              </div>
+            ))}
+          </div>
+          <div className="p-2.5 border-t border-neutral-16 flex gap-2">
+            <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Έγκριση → start</button>
+            <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Ξανά-σχέδιο</button>
+          </div>
+          <div className="p-2.5 border-t border-neutral-16 flex gap-2">
+            <input value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && reply.trim() && plan(reply)} placeholder="Διόρθωσε/απάντησε στον agent…" className="flex-1 rounded-sm border border-neutral-20 bg-neutral-0 px-2.5 py-1.5 text-body-sm outline-none" />
+            <button onClick={() => reply.trim() && plan(reply)} disabled={busy === 'plan' || !reply.trim()} className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 disabled:opacity-50">▸</button>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}
