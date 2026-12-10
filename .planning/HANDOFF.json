@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T06:56:37.781Z",
+  "timestamp": "2026-12-10T07:01:11.578Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -19,12 +19,8 @@
     {
       "status": "M",
       "path": ".planning/HANDOFF.json"
-    },
-    {
-      "status": "M",
-      "path": "integrations/dgproject/mcp-capabilities.md"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n2e997e2 link electornet-ai (euronics-redesign) <-> PMS 'MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE'\n0af2a2a Add PMS project <-> working folder <-> repo binding\n82ef84f DGproject MCP: operator email set + verified live (list_projects)\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit\nc1f680f DGproject MCP: fix connection drop (cwd/tsconfig-paths) + wire into .mcp.json"
+  "context_notes": "Recent commits:\n65f2c09 office: record DGproject AI-triage fix + MCP ticket/question tools (verified)\n2e997e2 link electornet-ai (euronics-redesign) <-> PMS 'MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE'\n0af2a2a Add PMS project <-> working folder <-> repo binding\n82ef84f DGproject MCP: operator email set + verified live (list_projects)\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit"
 }
