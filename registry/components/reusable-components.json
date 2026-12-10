@@ -1,0 +1,58 @@
+{
+  "generated": "2026-12-10",
+  "note": "Reusable-component candidates found across the 15 analyzed repos. status=candidate until extracted into a shared lib and verified. Pull the source from the repo@sha; do not copy secrets.",
+  "components": [
+    {
+      "name": "softone-client",
+      "what": "Canonical SoftOne WS client: two-step login→authenticate, daily clientID cache, win1253 decode, re-auth on -100/-101, typed service calls",
+      "sources": ["dgwoocommSoftOne@be23a93:src/lib/softone.ts (one-step drift — fix)", "b2beuronics@7d9e84f (correct two-step)"],
+      "canonical_ref": "user CLAUDE.md lib/softone.ts",
+      "status": "candidate",
+      "priority": "high"
+    },
+    {
+      "name": "milesight-webhook-verifier",
+      "what": "Fail-closed Milesight webhook verifier: require signature header, raw-body HMAC-SHA256, timing-safe compare, replay guard, reject on missing/invalid",
+      "sources": ["iotSaas@432e711", "peoplecounting@0b0abfb", "dgparking@568d601"],
+      "status": "candidate",
+      "priority": "high",
+      "note": "Replaces 3 fail-open implementations — see memory/experience/milesight-webhook-pattern.md"
+    },
+    {
+      "name": "fluid-typography",
+      "what": "Fluid rem-based type system: scripts/fluid-type.mjs generator + globals.css --fs-* clamp tokens + @theme map + iOS no-zoom inputs",
+      "sources": ["propertymanagement@088d59d:scripts/fluid-type.mjs + app/globals.css"],
+      "status": "candidate",
+      "priority": "medium"
+    },
+    {
+      "name": "ai-provider-kit",
+      "what": "Provider-switchable LLM layer (OpenRouter | Claude API) with daily budget guard + per-tenant usage ledger; pgvector + BM25 retrieve-then-rewrite RAG",
+      "sources": ["electornet-ai/euronics-redesign@b3b27cd"],
+      "status": "candidate",
+      "priority": "medium"
+    },
+    {
+      "name": "dgespa-libs",
+      "what": "Battle-tested utilities: lib/rbac, lib/vat-check (VIES), lib/softone-sync, lib/backup, lib/bunny, lib/ai/vision-provider (Gemini/OpenRouter), lib/wiki (MDX)",
+      "sources": ["DGEspa (repo postgres-boilerplate)@0b954e4"],
+      "status": "candidate",
+      "priority": "medium"
+    },
+    {
+      "name": "woocommerce-client",
+      "what": "WooCommerce REST + raw-body HMAC webhook (timing-safe, deliveryId dedupe, inbox+worker)",
+      "sources": ["dgwoocommSoftOne@be23a93", "global woocommerce skill"],
+      "status": "candidate",
+      "priority": "medium",
+      "note": "Remove the TEMP diagnostic secret-leak before extracting — security #2"
+    },
+    {
+      "name": "courier-clients",
+      "what": "Greek courier integrations: ELTA, ACS, DHL, Geniki Taxydromiki",
+      "sources": ["kollerisFrontEnd@ef80191 (ACS,DHL)", "euronics-redesign@b3b27cd", "global elta-courier/geniki/dhl skills"],
+      "status": "candidate",
+      "priority": "low"
+    }
+  ]
+}
