@@ -41,6 +41,22 @@ for (const abs of walk('memory')) {
   await add({ kind: 'memory', sourceRef: rel, title, body: stripFm(md).slice(0, 3500), scope: fm(md, 'scope_project') || null });
 }
 
+// 3) Analyzed repositories (registry) — so scanned repos are semantically reusable
+const reg = JSON.parse(read('registry/repositories/index.json') || '{"repositories":[]}');
+for (const r of reg.repositories || []) {
+  const a = r.analysis || {};
+  if (a.status !== 'done') continue;
+  const body = [
+    a.business_domain || r.domain_inferred,
+    `stack: ${(a.frameworks || []).join(', ')}`,
+    `db: ${(a.databases || []).join(', ')}`,
+    `integrations: ${(a.integrations || []).join(', ')}`,
+    `reusable: ${(Array.isArray(a.reusable_components) ? a.reusable_components : []).map((c) => typeof c === 'string' ? c : (c.name || c.what || '')).join('; ')}`,
+    a.architecture, a.notes,
+  ].filter(Boolean).join('. ').slice(0, 3000);
+  await add({ kind: 'repo', sourceRef: `registry:${r.name}@${a.commit_sha || ''}`, title: `repo: ${r.name}`, body, scope: a.product_or_customer || null });
+}
+
 console.log(`\nStored ${n} chunks (db count=${await count()}).`);
 
 // quick self-check

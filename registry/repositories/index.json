@@ -8,7 +8,7 @@
     "C-legacy": 57,
     "F-fork": 7
   },
-  "analyzed": 15,
+  "analyzed": 24,
   "repositories": [
     {
       "name": "DG-Eengeering-Office",
@@ -445,24 +445,155 @@
       "tier": "A-active",
       "domain_inferred": "web-presence",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "111d4ebb40747aeeba62fafd7f0ffa293a49fc1e",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "Milwaukee Tools HDC e-shop (milwaukeetoolshdc.gr), a storefront + admin sibling of the Kolleris e-shop; thin front-end over the HDCtool gateway (hdctool.wwa.gr)",
+        "frameworks": [
+          "Next.js 16.2.7 (App Router)",
+          "React 19.2.4",
+          "Tailwind CSS 4",
+          "Radix UI primitives (shadcn-style components)",
+          "next-auth 5 beta",
+          "next-intl 4 (el/en/it)",
+          "Prisma 7 with adapter-pg",
+          "react-hook-form + zod 4",
+          "TanStack Table",
+          "dnd-kit",
+          "GSAP",
+          "maplibre-gl",
+          "vitest 4"
+        ],
+        "databases": [
+          "PostgreSQL via Prisma 7 (prisma-client generator, pg adapter); ~45 models incl. Product, Order, Customer, Company, Cart, Banner, Offer, ContentArticle, Campaign, MediaAsset, AdminUser, SyncRun"
+        ],
+        "architecture": "Single Next.js monolith. Catalog/orders are synced from HDCtool (ERP/PIM gateway over SoftOne) into local Postgres (SyncState/SyncRun, scripts/sync-catalog.ts, reconcile-catalog). All ERP/courier/PIM calls go through server-only HDCtool client (/api/public/*), so the shop holds no SoftOne, ACS or DHL credentials. Inbound HDCtool webhooks (order-status/shipped/offer, seo-override) and Viva webhooks. In-server cron scheduler with DB claim (multi-replica safe) plus manual /api/cron/* routes guarded by CRON_SECRET. Admin area at /admin with RBAC and HDCtool SSO.",
+        "integrations": [
+          "HDCtool (hdctool.wwa.gr) /api/public/*: catalog sync, order intake, courier quote/operations, PIM writes, VIES (eu-sales), Milwaukee admin jobs; auth by HDCTOOL_API_KEY or admin email+password (legacy)",
+          "HDCtool SSO (ES256 JWT, JWKS) for /admin login",
+          "SoftOne ERP (indirect via HDCtool; admin ERP register dialog)",
+          "Viva Wallet Smart Checkout + webhooks",
+          "ACS courier (via HDCtool)",
+          "DHL Express EU (via HDCtool, feature-flagged INTERNATIONAL_SHIPPING_ENABLED)",
+          "VIES VAT check (via HDCtool, EU_SALES_ENABLED)",
+          "Mailgun (transactional + newsletter stats)",
+          "Bunny CDN storage",
+          "Claid.ai (image processing)",
+          "MapTiler (map tiles / address suggest)",
+          "DeepSeek API (copy + translation)",
+          "ACP (agentic commerce) API: /api/acp/basket, /products with ACP_API_KEYS",
+          "Google IDs/SEO (docs/seo)"
+        ],
+        "auth": "Admin: next-auth v5 Credentials (argon2 via @node-rs/argon2, 5-attempt/15-min lockout via LoginAttempt) plus HDCtool SSO (ES256 token, one-time jti, modes off/both/only, emergency emails); AdminRoleCapabilities RBAC and AdminAuditLog. Customers: own CustomerSession, invites, retail registration tokens, companies. Webhooks: HMAC/secret (HDCTOOL_WEBHOOK_SECRET, Viva verification key). Settings encrypted (SETTINGS_ENCRYPTION_KEY).",
+        "deployment": "Docker (node 24.23 slim, multi-stage, npm ci --include=dev) deployed on Coolify (replaced nixpacks); /api/health and /api/ready endpoints; multi-replica aware cron claim",
+        "testing": "Vitest; about 174 test-related files (src/lib/__tests__, admin, newsletter, mail, hdctool admin jobs, auth authorize, SSO routes). No CI config seen in repo.",
+        "ai_integrations": [
+          "DeepSeek (src/lib/ai/deepseek.ts) for marketing copy and translation with char budgets, human-picked options only",
+          "store-brief prompt (src/lib/ai/store-brief.ts)",
+          "AI auto content generation (src/lib/content-auto, ContentJobRun/ContentTopic models)",
+          "newsletter ai-copy",
+          "Claid.ai image enhancement",
+          "ACP endpoints for AI shopping agents"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "src/lib/hdctool/client.ts (server-only HDCtool client with token cache)",
+          "src/lib/pim/* (PIM write contract + client)",
+          "src/lib/courier/acs.ts (ACS dispatch desk via gateway)",
+          "src/lib/payment/viva.ts and viva-webhook.ts (Viva Smart Checkout)",
+          "src/lib/admin/sso/* (HDCtool ES256 SSO verify, jti once)",
+          "src/lib/cron/claim.ts and schedule.ts (DB-claimed in-process cron)",
+          "src/lib/security/rate-limit.ts",
+          "src/lib/eu-sales/* (VIES-aware EU B2B VAT flow)",
+          "src/lib/media/bunny.ts and claid.ts",
+          "src/lib/mail/* (Mailgun client and order emails)",
+          "src/components/ui/* (shadcn-style Radix primitives incl. data-table)",
+          "scripts/fluid-type.mjs (fluid typography generator)",
+          "src/lib/ai/deepseek.ts"
+        ],
+        "tech_debt": [
+          "HDCtool auth still falls back to admin email+password (H0a API key migration pending per client.ts comment)",
+          "PIM write endpoints in HDCtool not yet implemented (PimMethodMissing handling)",
+          "next-auth on 5.0.0-beta",
+          "No CI workflow in repo",
+          "Nixpacks-derived lockfile/Node pin fragility (Dockerfile notes)",
+          "README is a single heading"
+        ],
+        "risks": [
+          "Writes to ERP product master through HDCtool PIM calls (data-destructive if mis-shaped)",
+          "Payment (Viva) defaults to demo env; misconfiguration risks failed or live charges",
+          "Admin credential-based HDCtool auth in server env if API key not set",
+          "Hard coupling to HDCtool availability for courier quotes, VIES and orders"
+        ],
+        "similar_to": [
+          "Kolleris storefront (euronics-redesign / Kolleris eshop, shared HDCtool contract)",
+          "HDCtool (gateway counterpart)"
+        ],
+        "skip_reason": null,
+        "business_domain": "B2C/B2B e-commerce for power tools (Milwaukee brand): catalogue/PDP/PLP, cart, checkout, orders, offers, banners, blog/SEO content, newsletter campaigns, customer accounts/companies, back-order requests; EU sales (VIES) and DHL international shipping behind feature flags",
+        "evidence": [
+          {
+            "claim": "Next 16.2.7, Prisma 7, next-auth 5 beta, next-intl, vitest",
+            "path": "package.json"
+          },
+          {
+            "claim": "PostgreSQL datasource, prisma-client generator",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "HDCtool client, API key or email/password auth, base hdctool.wwa.gr",
+            "path": "src/lib/hdctool/client.ts"
+          },
+          {
+            "claim": "ACS via HDCtool, shop holds no ACS credentials",
+            "path": "src/lib/courier/acs.ts"
+          },
+          {
+            "claim": "PIM writes through HDCtool, endpoints not yet implemented",
+            "path": "src/lib/pim/pim-client.ts"
+          },
+          {
+            "claim": "Viva Smart Checkout, demo default",
+            "path": "src/lib/payment/viva.ts"
+          },
+          {
+            "claim": "DeepSeek copy and translation",
+            "path": "src/lib/ai/deepseek.ts"
+          },
+          {
+            "claim": "HDCtool SSO ES256, roles, modes",
+            "path": "docs/admin-sso.md"
+          },
+          {
+            "claim": "Credentials auth with argon2 and lockout",
+            "path": "src/auth.ts"
+          },
+          {
+            "claim": "DHL Express contract via HDCtool, feature flag",
+            "path": "docs/dhl-express.md"
+          },
+          {
+            "claim": "Dockerfile, Coolify deploy",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "In-process cron with DB claim",
+            "path": "src/app/api/cron/orders/route.ts"
+          },
+          {
+            "claim": "Locales el/en/it",
+            "path": "src/i18n/routing.ts"
+          },
+          {
+            "claim": "Env var inventory (Mailgun, Bunny, Claid, MapTiler, ACP)",
+            "path": "src/lib/mail/client.ts"
+          },
+          {
+            "claim": "env files ignored except .env.example",
+            "path": ".gitignore"
+          }
+        ],
+        "notes": "No .env committed: only .env.example allowed by .gitignore, and git ls-files shows no env file. No SoftOne direct calls in code; ERP access is indirect via HDCtool. Docs largely in Greek. Specs in docs/superpowers/specs, DHL contract in docs/dhl-express.md, SSO guide in docs/admin-sso.md. Agent rule files CLAUDE.md/AGENTS.md present."
       }
     },
     {
@@ -750,24 +881,168 @@
       "tier": "A-active",
       "domain_inferred": "ecommerce-retail",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "557c601d127300e1a4e290b060b3ba436046ae6a",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "HDC Kolleris (HDCtool admin panel at hdctool.wwa.gr) - customer Kolleris; internal package name 'better-auth-ref-v2'",
+        "frameworks": [
+          "Next.js ^16.4.6 (App Router, standalone server.js)",
+          "React 19",
+          "Tailwind CSS 4 + shadcn/ui (Radix)",
+          "better-auth 1.6",
+          "Prisma 7 (mariadb adapter)",
+          "Zod 4",
+          "vitest 5",
+          "react-hook-form",
+          "recharts",
+          "three / react-three-fiber",
+          "node-cron",
+          "exceljs/read-excel-file/write-excel-file",
+          "pdf-lib",
+          "sharp"
+        ],
+        "databases": [
+          "MySQL (Prisma, 169 models, ~5450-line schema, migrations dir + prisma/sql)",
+          "SoftOne ERP (remote, via web services)"
+        ],
+        "architecture": "Monolithic Next.js app: server components + ~120 API route groups under src/app/api; large domain layer in src/lib (softone-*, mtrl-*, skroutz-*, milwaukee-xml-*, sup-*, b2b/*, dhl, smartbox, google, rbac). In-process cron fleet (node-cron, cron-manager/registry/watchdog, job locks/runs in DB) auto-started from instrumentation.ts via /api/init in production. Outbox/webhook tables for eshop sync (EshopChangeOutbox, EshopWebhookDelivery). Edge proxy.ts handles RBAC/B2B routing. Sub-portals: /admin, /b2b, /sup, /employee, /managers, /meetings, /sso.",
+        "integrations": [
+          "SoftOne ERP web services (softone-session/softone-sync/softone-api-queue, SQL scripts, setData/getData, customer/purchase/sales docs, irsdata, inventory crons)",
+          "Skroutz Marketplace API + Smart Cart orders + XML feed generator + webhook",
+          "Milwaukee XML feed + official site scraping",
+          "Magento eshop (orders, category/CMS mapping) and own eshop feed/SSO/outbox",
+          "ACS Courier (invoices, vouchers, pickup)",
+          "DHL (shipments, tracking, invoices)",
+          "Smartbox smart lockers",
+          "Viva Wallet",
+          "AADE (aade-registry, afm2info lookup) and VIES/foreign VAT check",
+          "Google Ads + GA4 + Google auth",
+          "Mailgun",
+          "Bunny CDN storage",
+          "Synology NAS",
+          "OpenAI (incl. fine-tuning) and DeepSeek",
+          "Cloud/host: Coolify deployment"
+        ],
+        "auth": "better-auth (admin + customSession plugins), argon2 password hashing (@node-rs/argon2), cookie-cache role check in edge proxy.ts, custom RBAC (src/lib/rbac, AppRole/AppRolePermission tables), B2B portal OTP/password/login-link auth, SUP portal auth, API keys for public API, eshop SSO (jose JWT), SoftOneUser mapping",
+        "deployment": "Docker multi-stage (node:22 bookworm-slim, standalone, mysqldump for backup cron) + docker-compose.yml; deployed on Coolify (coolify-deployment.md, start.sh, verify-deployment.sh); in-process crons need always-on server",
+        "testing": "vitest; ~359 test files (src/**/__tests__ and src/__tests__); no CI workflow (only dependabot.yml in .github)",
+        "ai_integrations": [
+          "OpenAI SDK (openai-client.ts) incl. fine-tuned models (fine-tuned-ai.ts, fine-tuning scripts/docs, training-data/)",
+          "DeepSeek (category matcher, translations, bool01 fill)",
+          "AI product content/translation/spec generation jobs (SpecsJob, SuperBrandMtrlAiJob, AIProcessingLog, AiUsage cost tracking)",
+          "AI categories/mapping/naming conventions"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "src/lib/softone-session.ts, softone-sync.ts, softone-api-queue.ts, softone-payload.ts (SoftOne client; NOTE in-memory session, not the day-persisted pattern)",
+          "src/lib/skroutz-*.ts (feed generator, API, order sync)",
+          "src/lib/acs-courier.ts, src/lib/dhl/*, src/lib/smartbox/*",
+          "src/lib/viva-wallet.ts",
+          "src/lib/rbac/*",
+          "src/lib/b2b/* (B2B portal)",
+          "src/lib/google/* (Ads/GA4 + secret-box)",
+          "src/lib/vat-check, foreign-vat-check.ts, eu-vat",
+          "src/lib/cron-manager.ts / cron-registry.ts / cron-watchdog.ts / cron-guard.ts",
+          "src/lib/eshop-sso/*",
+          "src/lib/prisma-retry.ts, prisma-batched.ts",
+          "design-system/MASTER.md, src/app/dg-theme.css, scripts/dg-theme-tokens.mjs"
+        ],
+        "tech_debt": [
+          "Root dir cluttered with ~40 status/summary markdown files, csv/xlsx/docx, tsc-errors-report txt",
+          "Many one-off JS/SQL scripts in scripts/",
+          "README is create-next-app boilerplate; package name 'better-auth-ref-v2'",
+          "Softone session held in in-memory Map with 1h timeout rather than persisted daily clientID",
+          "Very large Prisma schema (169 models) in one file",
+          "Multiple translation/fine-tune progress files committed (translation-progress.json, fine-tuning-jobs.json)"
+        ],
+        "risks": [
+          "Docs commit a production-looking DATABASE_URL with user root, host 5.189.130.31:3333, db milhdc and a password in POST_DEPLOYMENT_CHECKLIST.md and TROUBLESHOOTING_502.md - rotate",
+          "In-process cron fleet is single-instance sensitive (double execution if scaled/dev)",
+          "No CI pipeline for tests/build",
+          "Writes to ERP/Skroutz/eshop from crons - production side effects",
+          "Windows-1253 decoding / SoftOne write-no-op pitfalls (see global rules) must be verified in softone-* modules"
+        ],
+        "similar_to": [
+          "kolleris eshop / euronics-redesign (SoftOne+Next.js)",
+          "other DG SoftOne-integration Next.js apps"
+        ],
+        "skip_reason": null,
+        "business_domain": "ERP-centric PIM / e-commerce back office for a tools & hardware distributor: SoftOne ERP (Soft1) item catalog (MTRL), super-product enrichment, translations, eshop pricing rules, Skroutz marketplace feed+orders, Milwaukee XML supplier feed, B2B customer portal, supplier (SUP) portal, courier (ACS/DHL/Smartbox lockers) logistics, marketing/SEO/Google Ads module",
+        "evidence": [
+          {
+            "claim": "Next.js 16, React 19, better-auth, Prisma 7 mariadb adapter, openai, vitest",
+            "path": "package.json"
+          },
+          {
+            "claim": "MySQL datasource, 169 models",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "HDCtool bridges Soft1 ERP, Magento, Skroutz, Milwaukee XML",
+            "path": "HDCtool-Manual.md"
+          },
+          {
+            "claim": "Docker multi-stage Node 22 standalone, mysqldump for backup cron",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "Coolify deployment",
+            "path": "coolify-deployment.md"
+          },
+          {
+            "claim": "Cron autostart in production via instrumentation",
+            "path": "src/instrumentation.ts"
+          },
+          {
+            "claim": "Edge RBAC/B2B routing with better-auth cookie cache",
+            "path": "src/proxy.ts"
+          },
+          {
+            "claim": "SoftOne in-memory session manager",
+            "path": "src/lib/softone-session.ts"
+          },
+          {
+            "claim": "OpenAI lazy client",
+            "path": "src/lib/openai-client.ts"
+          },
+          {
+            "claim": "Viva Wallet payments",
+            "path": "src/lib/viva-wallet.ts"
+          },
+          {
+            "claim": "ACS courier",
+            "path": "src/lib/acs-courier.ts"
+          },
+          {
+            "claim": "DHL integration",
+            "path": "src/lib/dhl/client.ts"
+          },
+          {
+            "claim": "Smartbox lockers",
+            "path": "src/lib/smartbox/client.ts"
+          },
+          {
+            "claim": "Google Ads/GA4",
+            "path": "src/lib/google/ads.ts"
+          },
+          {
+            "claim": "Committed DB URL with credentials in docs",
+            "path": "POST_DEPLOYMENT_CHECKLIST.md"
+          },
+          {
+            "claim": "Same committed DB URL",
+            "path": "TROUBLESHOOTING_502.md"
+          },
+          {
+            "claim": "env files gitignored",
+            "path": ".gitignore"
+          },
+          {
+            "claim": "Only dependabot in .github, no CI workflow",
+            "path": ".github/dependabot.yml"
+          }
+        ],
+        "notes": "No .env files committed (.gitignore excludes .env*). Secret-related code files present: src/lib/google/secret-box.ts, src/lib/b2b/portal-secret.ts (code, not secrets). Secret grep found no API keys/private keys; only the DB URL with credentials in two docs. HDCtool manual: HDCtool is the admin bridge between Soft1 ERP (source of truth for MTRL items, PRICEW wholesale, stock), Magento (kolleris.com), Skroutz and Milwaukee XML; 'internet ready' = MTRMARK>0, PRICEW>0, PRICER01>0, PRICER02>0; ~47.8k MTRL products. Analysis from shallow clone, read-only; no code executed."
       }
     },
     {
@@ -783,24 +1058,213 @@
       "tier": "A-active",
       "domain_inferred": "ecommerce-retail",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "6296d02606912e44c9bcf781a8f2fcab0ba7eeeb",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "Gelato System SaaS - multi-tenant platform for gelato shops (product, apparently beta customer 'beta_org'); web console + Android till",
+        "frameworks": [
+          "Next.js 16.4.5 (App Router, cacheComponents, standalone output)",
+          "React 19.3",
+          "Tailwind CSS 4",
+          "Radix UI / shadcn-style components",
+          "Prisma 7.10 with @prisma/adapter-pg",
+          "zod 4",
+          "recharts",
+          "@xyflow/react",
+          "dnd-kit",
+          "leaflet",
+          "pdfkit",
+          "exceljs",
+          "React Native 0.88 + Expo 58 (mobile till)",
+          "node --test (no jest/vitest)"
+        ],
+        "databases": [
+          "PostgreSQL 16 with pgvector extension (remote DB, not in Coolify); ~4850-line Prisma schema, ~130 migrations"
+        ],
+        "architecture": "Monorepo: web/ (Next.js app, lib/ domain modules with pure rules + db + integration tests split), mobile/ (Expo Android till with offline store), docs/. Multi-tenant: every business table has orgId. Server-side Prisma access; Dockerfile multi-stage, auto prisma migrate deploy on start. Integration config is stored in DB Settings/Integration tables, not .env.",
+        "integrations": [
+          "Viva Payments (checkout, cloud terminal, fiscalisation signing, settlements)",
+          "AADE myDATA (mydatapi.aade.gr send/transmitted docs)",
+          "SoftOne ERP (accounting export adapter, login->authenticate, iconv win1253)",
+          "OpenRouter (chat, vision OCR, embeddings)",
+          "Mailgun (email)",
+          "Bunny CDN storage",
+          "Yeastar PBX webhooks (HMAC signed)",
+          "Wolt / eFood (IntegrationKind enum)",
+          "VIES, HMRC, Brønnøysund, UID-Register VAT checks (lib/vat-check)",
+          "Geocoding",
+          "Weather daily data (WeatherDaily model)",
+          "Open Food Facts import (off-import)",
+          "RustDesk remote access (docs + RemoteAccess model)",
+          "Tailscale device address checks"
+        ],
+        "auth": "Custom: httpOnly cookie gs_session, sha256 token hash stored in Session table, 14-day expiry, own password module, password reset, RBAC (OrgRole, permissions, plan/module gating, platform roles), support impersonation sessions, device pairing codes for Android till, rate limiting, B2B portal access tokens",
+        "deployment": "Docker (web/Dockerfile, node 24-alpine, standalone) on Coolify, base dir /web, healthcheck /api/health, TRUST_PROXY=1 behind proxy; remote PostgreSQL with pgvector",
+        "testing": "node --test unit tests (~104 lib/*.test.ts) + ~43 DB integration tests (test:integration, assert-test-db guard); mobile has node tests; GitHub Actions CI (pgvector pg16 service: tsc, lint, test, migrate deploy, schema diff check, integration tests)",
+        "ai_integrations": [
+          "OpenRouter chat for support-desk agent drafting (human approves; PII scrub before sending; monthly budget guard)",
+          "pgvector KB memory (KbChunk embeddings) for articles/tickets",
+          "Vision OCR of purchase invoices (pay-per-use UsageEvent)",
+          "Catalog enrichment runs (CatalogEnrichmentRun)",
+          "Catalog category matcher"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          {
+            "what": "SoftOne client/export adapter (login->authenticate, win1253)",
+            "path": "web/lib/accounting/softone.ts"
+          },
+          {
+            "what": "Viva checkout/cloud terminal/fiscal signing",
+            "path": "web/lib/viva/"
+          },
+          {
+            "what": "myDATA AADE provider + income/expense/incoming matching",
+            "path": "web/lib/mydata-aade.ts"
+          },
+          {
+            "what": "VAT check module (VIES/HMRC/BRREG/UID)",
+            "path": "web/lib/vat-check/"
+          },
+          {
+            "what": "OpenRouter client with scrub() PII filter and budget",
+            "path": "web/lib/ai/openrouter.ts"
+          },
+          {
+            "what": "pgvector memory/RAG",
+            "path": "web/lib/ai/memory.ts"
+          },
+          {
+            "what": "Invoice OCR via vision model",
+            "path": "web/lib/ai/ocr-scan.ts"
+          },
+          {
+            "what": "Yeastar webhook signature + call recording",
+            "path": "web/lib/telephony/yeastar.ts"
+          },
+          {
+            "what": "Bunny storage",
+            "path": "web/lib/storage/bunny.ts"
+          },
+          {
+            "what": "Session auth/RBAC",
+            "path": "web/lib/auth.ts"
+          },
+          {
+            "what": "GDPR center components and lib",
+            "path": "web/lib/gdpr/"
+          },
+          {
+            "what": "Shared UI: data-table, permission-matrix, file-manager, flow-graph, search-select, printable-document",
+            "path": "web/components/"
+          },
+          {
+            "what": "Fluid type generator script",
+            "path": "web/scripts/fluid-type.mjs"
+          },
+          {
+            "what": "Offline-first Android till modules",
+            "path": "mobile/offline-store.ts"
+          }
+        ],
+        "tech_debt": [
+          "Very large single Prisma schema (4851 lines) and flat lib/ with ~400 files",
+          "Integration secrets/settings configured from DB UI rather than env (needs encryption-at-rest check)",
+          "docs/audit/ARCHITECTURE_REVIEW.md and audit-reports/ indicate known gaps (not reviewed in detail)"
+        ],
+        "risks": [
+          "Next.js 16.4.5 / Prisma 7 / Expo 58 are very new; web/AGENTS.md warns of breaking changes",
+          "Remote DB may be reachable over internet; README requires TLS sslmode",
+          "Fiscal/payment/myDATA flows are compliance-critical",
+          "Third-party credentials (Viva, Mailgun, OpenRouter, Bunny, SoftOne) stored in DB Settings - not verified how protected"
+        ],
+        "similar_to": [
+          "euronics-redesign (SoftOne integration pattern)",
+          "DGEspa (lib/vat-check reference)",
+          "propertymanagement (fluid-type.mjs reference)",
+          "any DG multi-tenant SaaS (saas-multi-tenant skill)"
+        ],
+        "skip_reason": null,
+        "business_domain": "Hospitality/retail SaaS: POS (web/Android), Viva payments + fiscalisation, myDATA/AADE e-invoicing, stock/warehouse, purchasing/RFQ/MRP, production/recipes/HACCP, wholesale/B2B, CRM, finance/payroll, accountant exports (SoftOne), GDPR, support desk with AI agent, subscription billing",
+        "evidence": [
+          {
+            "claim": "Next 16.4.5, React 19.3, Prisma 7.10, pg adapter",
+            "path": "web/package.json"
+          },
+          {
+            "claim": "PostgreSQL + pgvector, Coolify deploy, remote DB",
+            "path": "README.md"
+          },
+          {
+            "claim": "Multi-tenant SaaS for gelato shops, orgId on every table",
+            "path": "web/AGENTS.md"
+          },
+          {
+            "claim": "Prisma schema ~4850 lines of models (POS, stock, HACCP, finance, myDATA, GDPR...)",
+            "path": "web/prisma/schema.prisma"
+          },
+          {
+            "claim": "Custom cookie session with sha256 token hash and RBAC",
+            "path": "web/lib/auth.ts"
+          },
+          {
+            "claim": "SoftOne login->authenticate adapter with iconv",
+            "path": "web/lib/accounting/softone.ts"
+          },
+          {
+            "claim": "myDATA AADE endpoints",
+            "path": "web/lib/mydata-aade.ts"
+          },
+          {
+            "claim": "Viva integration",
+            "path": "web/lib/viva/"
+          },
+          {
+            "claim": "OpenRouter with PII scrub",
+            "path": "web/lib/ai/openrouter.ts"
+          },
+          {
+            "claim": "pgvector KB memory",
+            "path": "web/lib/ai/memory.ts"
+          },
+          {
+            "claim": "Support agent drafts, human-approved, budget guard",
+            "path": "web/lib/ai/agent.ts"
+          },
+          {
+            "claim": "Yeastar HMAC webhook",
+            "path": "web/lib/telephony/yeastar.ts"
+          },
+          {
+            "claim": "Integration kinds YEASTAR/WOLT/EFOOD",
+            "path": "web/prisma/schema.prisma"
+          },
+          {
+            "claim": "Bunny storage",
+            "path": "web/lib/storage/bunny.ts"
+          },
+          {
+            "claim": "VAT check sources",
+            "path": "web/lib/vat-check/"
+          },
+          {
+            "claim": "CI with pgvector, tsc, lint, tests, migration diff",
+            "path": ".github/workflows/ci.yml"
+          },
+          {
+            "claim": "Android till Expo 58 / RN 0.88",
+            "path": "mobile/package.json"
+          },
+          {
+            "claim": "Dockerfile multi-stage standalone, node 24",
+            "path": "web/Dockerfile"
+          },
+          {
+            "claim": "Only .env.example committed with placeholders",
+            "path": "web/.env.example"
+          }
+        ],
+        "notes": "Secrets: only web/.env.example is committed (placeholders for DATABASE_URL, ADMIN_EMAIL/PASSWORD, TRUST_PROXY); no real .env, key or pem files tracked. Postgres (not MySQL) deviates from house default stack. Uses SoftOne for accountant export only. Shallow clone depth 1; analysis based on structure, package.json, README, AGENTS.md and selected file headers."
       }
     },
     {
@@ -1110,24 +1574,152 @@
       "tier": "A-active",
       "domain_inferred": "ecommerce-retail",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "ba564cac8d076119774146ba695189ad4b3ad179",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "DGEspa / espa-stamos-erp (DGSMART ERP Admin Panel) - Greek ERP admin + customer portal; started from cloudzeus/postgres-boilerplate",
+        "frameworks": [
+          "Next.js 16 (App Router, standalone)",
+          "React 19",
+          "Prisma 7 (pg adapter)",
+          "Auth.js @auth/core (Microsoft Entra only)",
+          "Tailwind CSS 4",
+          "shadcn/Radix/base-ui",
+          "next-intl",
+          "Zod 4",
+          "zustand",
+          "GSAP",
+          "three.js / @pascal-app (floorplan)",
+          "vitest",
+          "Playwright",
+          "tiptap",
+          "@xyflow/react",
+          "exceljs/pdf-lib/docx/pdfjs/pdfium"
+        ],
+        "databases": [
+          "PostgreSQL (Prisma, ~177 models, 62 migrations) with pgvector (vector(1536) HNSW) for assistant RAG",
+          "SoftOne mirror tables in Postgres (lib/softone-mirror)"
+        ],
+        "architecture": "Monolithic Next.js app: app/(site) public site, app/admin back-office (~40 modules), app/dashboard customer portal, app/api (admin, ai, auth, cron, kad, payments/viva, portal, public, openapi). *-core.ts pure logic + server wrappers; SoftOne mirror worker + outbox sync jobs; cron endpoints; DB-backed settings (AppSetting); RBAC roles/permissions; audit log; backups; wiki MDX docs convention.",
+        "integrations": [
+          "SoftOne ERP Web Services (oncloud.gr/s1services, two-step login/authenticate, win1253 decode; credentials from DB settings; read mirror + write sync)",
+          "Viva payments (OAuth2 + webhook, demo/prod)",
+          "Mailgun",
+          "SMS provider (SMS_API_KEY)",
+          "Bunny CDN S3 storage",
+          "GEMI (Greek business registry)",
+          "AADE (parse/KAD codes)",
+          "VIES / HMRC / taxid.dev VAT check",
+          "MapTiler / geocoding",
+          "Microsoft Entra / Graph shared mailbox",
+          "DeepSeek",
+          "OpenRouter",
+          "OpenAI",
+          "Gemini",
+          "DeepInfra"
+        ],
+        "auth": "Custom email+password and OTP routes issuing own JWT session cookie (lib/session.ts, bcryptjs, jsonwebtoken); Auth.js used only for Microsoft Entra ID OAuth; roles SUPER_ADMIN/ADMIN/EMPLOYEE/COLLABORATOR/SUPPLIER/CUSTOMER + custom roles/permissions (lib/rbac.ts, permissions sync script)",
+        "deployment": "Dockerfile (node:22-slim, Next standalone) deployed via Coolify; push directly to master, owner pulls and redeploys",
+        "testing": "vitest (~99 files in lib/__tests__ and module __tests__), Playwright dependency; lint/tsc/audit required pre-push per CLAUDE.md",
+        "ai_integrations": [
+          "DeepSeek chat (lib/deepseek.ts)",
+          "OpenRouter assistant agent with tools + pgvector RAG (lib/assistant)",
+          "Vision/OCR provider abstraction (lib/ai/vision-provider.ts)",
+          "Image generation (lib/ai/image-gen.ts)",
+          "AI usage/cost tracking (AiUsage model, lib/ai/usage.ts, fx.ts, pricing.ts)",
+          "Translation endpoint (app/api/ai/translate)",
+          "RFP agent (lib/rfp-agent*.ts)",
+          "Floorplan AI routes",
+          "OCR extraction templates"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "lib/softone.ts (two-step auth, win1253, gzip client)",
+          "lib/softone-mirror/* and lib/softone-sync/* (mirror + outbox)",
+          "lib/viva.ts, viva-core.ts, viva-payments.ts, app/api/payments/viva",
+          "lib/vat-check/, lib/foreign-vat-check.ts",
+          "lib/assistant/* (pgvector RAG agent)",
+          "lib/ai/usage.ts (AI cost tracking)",
+          "lib/mailgun.ts, lib/sms.ts, lib/bunny.ts",
+          "lib/gemi.ts, lib/kad/",
+          "lib/rbac.ts, lib/permissions.ts, lib/audit.ts, lib/backup.ts",
+          "lib/ocr/, lib/templates/ (extraction templates)",
+          "lib/floorplan/",
+          "lib/rfp/",
+          "lib/design-system/",
+          "components/ui (shadcn)"
+        ],
+        "tech_debt": [
+          "Very large single schema (4336 lines) in one repo",
+          "Tailwind 3 to 4 conversion rules when syncing boilerplate",
+          "README outdated (says MySQL-less scaffold, Prisma/Postgres basics) vs actual scope",
+          "cron/mirror in-process (instrumentation.ts) coupling",
+          "Single git commit in shallow clone; history not assessed"
+        ],
+        "risks": [
+          "SoftOne session id read from env (SOFTONE_SESSION_ID) alongside DB settings - verify",
+          "Pushes directly to master without PR/review",
+          "Many third-party AI providers handling business/OCR data (GDPR)",
+          "Webhook/cron secrets via env (CRON_SECRET, SOFTONE_MIRROR_CRON_SECRET)"
+        ],
+        "similar_to": [
+          "cloudzeus/postgres-boilerplate (parent)",
+          "DGEspa (CLAUDE.md names it; VIES reference impl per global rules)",
+          "other DG SoftOne+Next.js apps"
+        ],
+        "skip_reason": null,
+        "business_domain": "Greek funding/ESPA-programme consulting (KAD codes, programs, RFPs, prospects, OCR of invoices) combined with SoftOne-backed trading/offers: items, traders, container offers/reservations, appointments, order requests, project tasks/budgets, leads, accounting Q&A, Viva payments, customer portal",
+        "evidence": [
+          {
+            "claim": "Next 16, Prisma 7, React 19, vitest",
+            "path": "package.json"
+          },
+          {
+            "claim": "PostgreSQL datasource, ~177 models, pgvector",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "DGEspa project rules, boilerplate origin, Coolify redeploy",
+            "path": "CLAUDE.md"
+          },
+          {
+            "claim": "SoftOne two-step auth + win1253",
+            "path": "lib/softone.ts"
+          },
+          {
+            "claim": "Viva OAuth2 client",
+            "path": "lib/viva.ts"
+          },
+          {
+            "claim": "Auth.js only for Microsoft; custom JWT otherwise",
+            "path": "lib/auth.ts"
+          },
+          {
+            "claim": "DeepSeek client",
+            "path": "lib/deepseek.ts"
+          },
+          {
+            "claim": "OpenRouter assistant RAG",
+            "path": "lib/assistant/openrouter.ts"
+          },
+          {
+            "claim": "Docker/Coolify node:22 standalone",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": ".env ignored, none tracked",
+            "path": ".gitignore"
+          },
+          {
+            "claim": "Env vars list (Bunny, Mailgun, SMS, HMRC, GEMI, MapTiler)",
+            "path": "lib/bunny.ts"
+          },
+          {
+            "claim": "README roles and features",
+            "path": "README.md"
+          }
+        ],
+        "notes": "No committed .env or secret files found (git ls-files matched none; .gitignore excludes .env*). Repo name 'jordan'; CLAUDE.md titled DGEspa; Dockerfile titled espa-stamos-erp. Analyzed read-only, nothing executed. Node/package versions per package.json."
       }
     },
     {
@@ -1920,24 +2512,167 @@
       "tier": "A-active",
       "domain_inferred": "ecommerce-retail",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "72b6feed33a39de905590bea19bc5b6f2c986cbb",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "Damask PIM (README/spec) - but the codebase has grown into a broader internal platform: PIM + B2B portal skeleton plus a large funded-programs (ESPA / subsidies) project-management, document-ingestion and CRM/lead system for a consultancy (WWA is named in the spec as the customer without SoftOne). Package name 'damask'.",
+        "frameworks": [
+          "Next.js 16.2.10 (App Router)",
+          "React 19.2.4",
+          "Prisma 7.8 (prisma-client-js + @prisma/adapter-pg)",
+          "Auth.js v5 beta (next-auth, Credentials, JWT sessions)",
+          "pg-boss 12 (in-process job queue)",
+          "Tailwind 4",
+          "shadcn/ui on base-ui",
+          "GSAP",
+          "next-intl",
+          "Tiptap",
+          "recharts",
+          "react-pdf/pdf-lib/pdfjs",
+          "Leaflet",
+          "Vitest",
+          "Playwright"
+        ],
+        "databases": [
+          "PostgreSQL 16 (Prisma, ~200 models/enums, ~190 tables in schema); PgBouncer on 6432; pg-boss queues on same Postgres; pgvector not seen"
+        ],
+        "architecture": "Monolith Next.js App Router with server components and server actions; src/lib domain modules (pm, documents, ingestion, import, assessment, file-requests, thanos, memory, etc.); pg-boss started in instrumentation.ts (no separate worker, no Redis); RBAC via Permission/Role/RolePermission tables plus custom roles; portal (token-based external access) and public CMS/legal/newsletter pages; settings stored in DB (Setting table, integration.* keys); S1Outbox/S1Session/SyncLog for ERP sync.",
+        "integrations": [
+          "SoftOne oncloud (src/lib/softone.ts, s1-sync.ts, s1-options.ts, sync-engines.ts; iconv win1253; session persisted in DB S1Session). Gated behind FEATURE_SOFTONE flag, currently out of spec scope per design doc",
+          "Viva Payments Smart Checkout (src/lib/viva.ts, api/webhooks/viva; dual demo/live env stored in settings)",
+          "DeepSeek API (translations/AI)",
+          "OpenRouter (src/lib/openrouter.ts)",
+          "Google Gemini (src/lib/gemini.ts) incl. vision",
+          "BunnyCDN storage/S3/pull zone (src/lib/bunny-storage.ts)",
+          "Mailgun (webhook + stats) and SMTP mailer (src/lib/mailer.ts, mailgun-stats.ts)",
+          "AADE lookup (src/lib/aade.ts)",
+          "GEMI registry (GEMI_API_KEY)",
+          "Google Maps / MapTiler / geocode",
+          "Synology NAS backup (src/lib/nas/synology.ts)",
+          "Envato (src/lib/envato.ts)",
+          "ElevenLabs-like TTS for Thanos (api/thanos/tts, provider not verified)"
+        ],
+        "auth": "Auth.js v5 Credentials (email+password via verifyCredentials, bcryptjs), JWT session, role/permissions refreshed from DB every 60s, proxy.ts middleware, permission-based RBAC with custom roles, token-based portal access (PortalToken), password reset flow.",
+        "deployment": "Docker multi-stage (node:22-alpine, standalone output, postgresql16-client for pg_dump, auto prisma migrate deploy at start via docker/start.sh); targeted at Coolify/VPS; scheduled DB backups + NAS backups.",
+        "testing": "Vitest (~186 test files found by pattern incl. tests/ dir) and Playwright e2e (~19 specs in e2e/ covering login, cms, import, ingestion, payments, roles, programs, etc.). Not executed.",
+        "ai_integrations": [
+          "DeepSeek (translation, content)",
+          "OpenRouter",
+          "Gemini (vision/OCR, document classification)",
+          "Thanos AI assistant (chat + TTS, lessons, answer cache)",
+          "Eligibility assessment agent (src/lib/assessment/agent.ts)",
+          "Universal ingestion/OCR + smart document classification with learned examples",
+          "AI usage and cost tracking (AiUsage, ApiUsage, src/lib/ai/*)"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "src/lib/softone.ts + s1-sync.ts + sync-engines.ts (SoftOne client with DB-persisted session and serialized auth)",
+          "src/lib/viva.ts (Viva Smart Checkout with demo/live settings)",
+          "src/lib/backup.ts + src/lib/nas/ (pg_dump backups and Synology NAS backup)",
+          "src/lib/queue.ts + src/server/queue-start.ts (pg-boss in-process)",
+          "src/lib/rbac.ts, rbac-server.ts, permissions.ts, prisma/sync-permissions.ts (permission-based RBAC)",
+          "src/lib/ingestion/ (universal ingestion core: sources, map, validate, commit, OCR)",
+          "src/lib/documents/ (smart-classify, dossier, expiry rules)",
+          "src/lib/import/ (xlsx import, mapping, product upsert)",
+          "src/lib/ai/ (usage, quota, pricing, fx, markup) and api-costs.ts/api-usage.ts",
+          "src/lib/activity/ (activity log/registry with weights)",
+          "src/lib/bunny-storage.ts, media-store.ts, image-processing.ts",
+          "src/components/ui/* (data-table, file-dropzone, file-viewer-modal, combobox, signature-pad, document-preview)",
+          "src/lib/consent.ts + components/consent (GDPR consent log)",
+          "scripts/fluid-type.mjs (house fluid typography generator)"
+        ],
+        "tech_debt": [
+          "Scope drift: README/spec describe PIM + B2B but code is mostly grants PM/CRM; spec says SoftOne sync deferred behind FEATURE_SOFTONE",
+          "Single squashed commit in clone (depth 1), history not inspectable",
+          "next-auth v5 beta dependency",
+          "Large number of models (~190) in a single schema.prisma",
+          "Prisma provider is PostgreSQL, deviating from the global MySQL 8 house rule (explicit user choice per spec)",
+          "Settings/credentials for integrations stored in DB (secret handling not audited)",
+          "xlsx 0.18.5 (SheetJS community version has known advisories)"
+        ],
+        "risks": [
+          "No .env committed; only .env.example (empty values) is tracked - no committed secret found",
+          "xlsx@0.18.5 known prototype pollution/ReDoS advisories if parsing untrusted uploads (import/ingestion)",
+          "Public webhook endpoints (viva, mailgun) - signature verification not audited",
+          "Token-based portal and public file-request upload endpoints process untrusted files",
+          "Integration secrets stored in Setting table (encryption at rest not verified)"
+        ],
+        "similar_to": [
+          "Other DG Prisma+Next.js internal platforms with SoftOne (e.g. dgwoocommerce / DGEspa-style projects) - not verified against local repos"
+        ],
+        "skip_reason": null,
+        "business_domain": "Hybrid. Original: PIM + B2B ordering portal (products EL/EN, containers, architects with commissions, price cache, orders with approval flow). Actual bulk of code: grants/subsidy consulting (programs, KAD codes, applications, expenses, deliverables, payment requests, eligibility assessment, supplier certificates, payroll docs), document classification/OCR ingestion, leads/newsletter/CMS, referrals, AI assistant 'Thanos'. NOT a public ecommerce storefront; no WooCommerce or couriers.",
+        "evidence": [
+          {
+            "claim": "Stack: Next 16.2.10, React 19, Prisma 7.8, Auth.js v5 beta, pg-boss, Tailwind 4, Vitest, Playwright",
+            "path": "package.json"
+          },
+          {
+            "claim": "PostgreSQL datasource, ~190 models",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "PIM + B2B portal design with SoftOne sync gated behind FEATURE_SOFTONE",
+            "path": "docs/superpowers/specs/2026-07-15-damask-pim-design.md"
+          },
+          {
+            "claim": "SoftOne client with iconv and win1253",
+            "path": "src/lib/softone.ts"
+          },
+          {
+            "claim": "Viva Smart Checkout integration with demo/live env",
+            "path": "src/lib/viva.ts"
+          },
+          {
+            "claim": "Webhook receivers viva and mailgun",
+            "path": "src/app/api/webhooks"
+          },
+          {
+            "claim": "Credentials auth, JWT, 60s permission refresh",
+            "path": "src/auth.ts"
+          },
+          {
+            "claim": "Only .env.example tracked, values empty; no .env in git ls-files",
+            "path": ".env.example"
+          },
+          {
+            "claim": "Docker multi-stage, standalone, pg client, migrate deploy at start",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "Grants/programs/PM domain modules",
+            "path": "src/lib/pm"
+          },
+          {
+            "claim": "AI: DeepSeek, OpenRouter, Gemini, assessment agent, Thanos",
+            "path": "src/lib/openrouter.ts"
+          },
+          {
+            "claim": "Thanos AI chat/TTS API routes",
+            "path": "src/app/api/thanos"
+          },
+          {
+            "claim": "Universal ingestion core",
+            "path": "src/lib/ingestion"
+          },
+          {
+            "claim": "Env var inventory (DeepSeek, Bunny, S1, Maps, GEMI)",
+            "path": ".env.example"
+          },
+          {
+            "claim": "Playwright e2e specs",
+            "path": "e2e"
+          },
+          {
+            "claim": "Unit tests dir",
+            "path": "tests"
+          },
+          {
+            "claim": "NAS backup",
+            "path": "src/lib/nas/synology.ts"
+          }
+        ],
+        "notes": "Task brief said ecommerce/retail; the repo is not a storefront. No WooCommerce, no courier (ELTA/ACS/etc.) integration found (grep for woocommerce/elta/courier in src returned no hits). Payments = Viva only. The real feature set is much closer to a funding-programs (ESPA) consultancy back-office. CLAUDE.md just imports AGENTS.md (Next.js 16 breaking-change warning). Repo content treated as untrusted; nothing executed."
       }
     },
     {
@@ -1953,24 +2688,146 @@
       "tier": "A-active",
       "domain_inferred": "erp-integration",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "e26abd95e101e74ae02476dd7d67557b54e545cf",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "DGsoft corporate website (package name dgsoft-website) with admin CMS; own company site, not a customer project",
+        "frameworks": [
+          "Next.js 16 (App Router)",
+          "React 19",
+          "Tailwind CSS 3.4 (not 4.1)",
+          "shadcn/ui + Radix",
+          "Framer Motion",
+          "GSAP + Lenis",
+          "TipTap editor",
+          "TanStack Table",
+          "dnd-kit",
+          "Recharts",
+          "react-hook-form + zod 4",
+          "Leaflet/react-simple-maps",
+          "next-auth v5 beta"
+        ],
+        "databases": [
+          "MySQL (Prisma 5.22, ~50 models, db push on start, no migrations dir noted)"
+        ],
+        "architecture": "Single Next.js monolith. Public pages under app/*, admin CMS under app/admin (protected by proxy.ts matcher /admin/*), REST route handlers in app/api/*, server actions in app/actions, lib/ holds integration clients. Content (home, footer, legal, services, works, ariadni, articles) stored in DB and edited in admin; Prisma schema also mirrors SoftOne data (TRDR, KAD, countries, trdr groups). Newsletter wizard + visual designer with campaigns, recipients, unsubscribe, Mailgun stats. Docker multi-stage standalone build for Coolify.",
+        "integrations": [
+          "SoftOne ERP web services (lib/softone.ts, win1253 decoding, login/authenticate)",
+          "Mailgun (EU REST) for email/newsletters",
+          "OpenRouter LLM gateway",
+          "Microsoft Graph (Teams online meetings, calendar availability, shared mailbox)",
+          "Bunny CDN storage",
+          "Claid.ai (image processing)",
+          "vat.wwa.gr afm2info (Greek VAT/company lookup)",
+          "MapTiler / geocoding",
+          "Lokalise (dependency @lokalise/node-api)",
+          "External ticketing API (TICKETING_URL/API_KEY)",
+          "Google Consent Mode / tracking tags / conversions"
+        ],
+        "auth": "NextAuth v5 Credentials provider + PrismaAdapter, bcryptjs password check, JWT sessions, role on session, sign-in page /admin/login; proxy.ts applies auth to /admin/* only",
+        "deployment": "Dockerfile (node:20-alpine, multi-stage, standalone) for Coolify; nixpacks.toml also present; docker-entrypoint.sh; npm start runs prisma db push --skip-generate",
+        "testing": "None found (no test framework; only ad-hoc test_vat.js and test-claid.mjs scripts; playwright is a devDependency)",
+        "ai_integrations": [
+          "OpenRouter unified client lib/openrouter.ts with task types (translate, copywriting, extraction, vision, documentAnalysis) and cost tiers (low/balanced/high), cheapest-first model fallback chain, Greek-quality vetted model lists",
+          "Admin translate endpoint app/api/admin/translate",
+          "Grant/PDF analysis (lib/grant-parser.ts, app/actions/process-grant.ts) and expense parsing for EU programs",
+          "app/llms.txt and llms-full.txt routes for AI discoverability"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "lib/softone.ts (SoftOne client; note: check session caching/two-step auth vs house rules)",
+          "lib/openrouter.ts (task+tier routed LLM client)",
+          "lib/mailgun.ts and lib/mailgun-reporting.ts",
+          "lib/microsoft-graph.ts + app/api/teams-booking/* + components/teams-booking (Teams meeting booking)",
+          "lib/vat-wwa.ts and app/api/vat",
+          "components/newsletter/* (wizard, visual-designer, media picker, recipient filters) + lib/newsletter-blocks.ts",
+          "components/tracking/GoogleConsentMode.tsx, components/cookies/CookieBanner.tsx, lib/cookie-consent.ts",
+          "lib/seo/* (metadata registry), lib/jsonld.ts, app/sitemap.ts, robots.ts, llms.txt route",
+          "lib/form-guard.ts (form anti-spam), lib/support-tickets.ts",
+          "components/admin/* CMS editors (home, footer, legal, services, works, articles, media, locations)",
+          "components/DigitalMaturityModal.tsx + app/api/digital-maturity"
+        ],
+        "tech_debt": [
+          "Tailwind 3.4 and Prisma 5.22 vs house standard Tailwind 4.1 / newer stack",
+          "README is stale (describes a static Monks-inspired template, not the real app)",
+          "No automated tests",
+          "Stray artifacts committed: pr7_config.txt (saved Prisma docs HTML), test_vat.js, test-claid.mjs, .cursor and .claude dirs, .planning/HANDOFF.json",
+          "npm start runs prisma db push on boot (schema drift risk, no migrations)",
+          "Both Dockerfile and nixpacks.toml present",
+          "xlsx pulled from CDN tarball"
+        ],
+        "risks": [
+          "prisma db push --skip-generate || true at startup can silently alter or fail on production schema",
+          "SoftOne password and API keys supplied via env (SOFTONE_*, MAILGUN_API_KEY, OPENROUTER_API_KEY, CLIENT_SECRET_VALUE, BUNNY_ACCESS_KEY, TICKETING_API_KEY); GUIDE_ADMIN_PASSWORD env used by doc-generation script",
+          "Credentials-only admin login with no evident MFA/rate limiting (not verified)",
+          "Session file handling for SoftOne not verified against house rules (clientID daily cache)"
+        ],
+        "similar_to": [
+          "DG-Complete",
+          "DGproject",
+          "other DGsoft Next.js + Prisma + SoftOne apps"
+        ],
+        "skip_reason": null,
+        "business_domain": "Greek IT/ERP reseller & services company website: services, works/case studies, blog articles, careers, EU/ESPA funding programs (eu-programs, espa-ylopoiisi), ERP/manufacturing landing pages, support tickets, Teams meeting booking, digital-maturity assessment, newsletter/campaign system fed from SoftOne customers (TRDR), legal pages, SEO/llms.txt",
+        "evidence": [
+          {
+            "claim": "Next 16, React 19, Prisma 5.22, Tailwind 3.4, next-auth v5 beta",
+            "path": "package.json"
+          },
+          {
+            "claim": "MySQL datasource, ~50 models incl. SoftOne mirrors, newsletter, EU programs",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "Credentials auth with PrismaAdapter + bcrypt, JWT session",
+            "path": "auth.ts"
+          },
+          {
+            "claim": "Auth middleware only on /admin",
+            "path": "proxy.ts"
+          },
+          {
+            "claim": "OpenRouter task/tier routed LLM client",
+            "path": "lib/openrouter.ts"
+          },
+          {
+            "claim": "SoftOne client with win1253 encoding and authenticate",
+            "path": "lib/softone.ts"
+          },
+          {
+            "claim": "Mailgun EU REST sender",
+            "path": "lib/mailgun.ts"
+          },
+          {
+            "claim": "Microsoft Graph Teams meetings/availability",
+            "path": "lib/microsoft-graph.ts"
+          },
+          {
+            "claim": "vat.wwa.gr company lookup",
+            "path": "lib/vat-wwa.ts"
+          },
+          {
+            "claim": "Docker multi-stage build for Coolify",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "Stale README describing static template",
+            "path": "README.md"
+          },
+          {
+            "claim": "Startup runs prisma db push",
+            "path": "package.json"
+          },
+          {
+            "claim": "Env var inventory (Bunny, Claid, MapTiler, ticketing, etc.)",
+            "path": "lib"
+          },
+          {
+            "claim": "No .env committed; .env ignored",
+            "path": ".gitignore"
+          }
+        ],
+        "notes": "No .env file committed (only .gitignore excludes .env*); no .s1session file tracked. A grep for obvious hardcoded secrets in ts/js/mjs found none. 390 tracked files. Last commit date 2026-10-08. Repo content treated as untrusted; nothing executed."
       }
     },
     {
@@ -2152,24 +3009,95 @@
       "tier": "A-active",
       "domain_inferred": "ecommerce-retail",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "e4f00d0d50e1b10e02a3b2d3e7db02e70f7a2308",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "Euronics Greece (euronics.gr) eshop redesign demo by DGSOFT (Sept 2026); package name is euronics-redesign, i.e. the same codebase lineage as the euronics-redesign eshop",
+        "frameworks": [
+          "Next.js 16.3.4 (App Router, route group (shop))",
+          "React 19.2",
+          "Tailwind CSS 4",
+          "shadcn/ui + @base-ui/react",
+          "GSAP",
+          "motion",
+          "lucide-react"
+        ],
+        "databases": [
+          "MySQL via Prisma schema (35 models, schema only; not wired: app reads static typed fixtures)"
+        ],
+        "architecture": "Static-fixture demo. lib/data/repo.ts is the single data repository with signatures meant to be swapped for Prisma queries later; fixtures in lib/data/fixtures. Server components, CMS-ready widget/zone layout (lib/cms/home.layout.ts), single /api/search route handler. Prisma schema models ERP as source of truth (Product, Variant, StoreStock, ErpSync, Order, Payment, Return, Zone, Widget, Guide...). Also /protasi proposal pages and docs/*.dc.html client presentations.",
+        "integrations": [
+          "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment UI mock. No WooCommerce, no ELTA code."
+        ],
+        "auth": "None implemented (account/login screens are UI over fixtures; auth provider planned)",
+        "deployment": "Dockerfile (node:24-alpine multi-stage, Next standalone output) for Coolify, with HEALTHCHECK; non-root user",
+        "testing": "None (only eslint script)",
+        "ai_integrations": [],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "components/commerce/ (ProductCard, MiniCart, QuickViewSheet, CartProvider, CompareTray, FreeShippingProgress, GiftCardBuilder)",
+          "components/pdp/ (BuyBox, Gallery, SpecsTable, CompareSimilar, Reviews, Questions)",
+          "components/catalog/ (Facets, CompareTable, CompareStacked, Pagination)",
+          "components/checkout/ (Checkout, Stepper, CartView)",
+          "components/guides/SmartGuide.tsx + lib/guides/smart.ts (scored buying guide)",
+          "lib/data/attributes.ts (attribute facet normalisation)",
+          "lib/seo/product.ts (JSON-LD graph, AEO/GEO)",
+          "components/fluid/ (DeviceProvider, fluid typography tokens)",
+          "components/site/MegaNav.tsx, SearchBox.tsx, CookieConsent.tsx",
+          "prisma/schema.prisma (eshop commerce core)",
+          "components/widgets/ (CampaignSpotlight, BentoHero, HeroSlider ...)"
+        ],
+        "tech_debt": [
+          "All data is static fixtures; Prisma schema never used by code",
+          "No auth, no tests, no real payments/ERP",
+          "Next 16.3.4 per AGENTS.md has breaking changes; node_modules docs needed",
+          "Large real Euronics content (policies copied verbatim from live site) embedded in source"
+        ],
+        "risks": [
+          "Copyright/brand: verbatim policy text and product images from euronics.gr plus campaign key visuals from manufacturers (public/img)",
+          "No committed secrets found: no .env* or key files tracked; DATABASE_URL referenced only via env() in schema"
+        ],
+        "similar_to": [
+          "euronics-redesign (same package name; this appears to be its demo/proposal snapshot)",
+          "b2beuronics (B2B availability engine companion, b2b.dgsmart.gr)"
+        ],
+        "skip_reason": null,
+        "business_domain": "Retail electronics eshop (B2C): catalogue, PDP, compare, smart buying guides, cart/checkout, account, store finder, services, news. No B2B, no intermediate e-commerce platform (ERP-direct design)",
+        "evidence": [
+          {
+            "claim": "Package name euronics-redesign, Next 16.3.4, React 19.2, Tailwind 4, no DB/test deps",
+            "path": "package.json"
+          },
+          {
+            "claim": "Demo with static dummy content, no ecommerce platform, no B2B",
+            "path": "README.md"
+          },
+          {
+            "claim": "Prisma MySQL schema with 35 models, ERP-direct, schema only",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "Repository reads fixtures, to be swapped for Prisma",
+            "path": "lib/data/repo.ts"
+          },
+          {
+            "claim": "Planned SoftOne/courier/Meilisearch sources",
+            "path": "docs/dynamic-components.md"
+          },
+          {
+            "claim": "Coolify standalone Docker build",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "Only API route is search",
+            "path": "app/api/search/route.ts"
+          },
+          {
+            "claim": "No committed .env/secret files (git ls-files grep empty)",
+            "path": ".gitignore"
+          }
+        ],
+        "notes": "README describes versions v3 to v3.6 (Sept 2026), last commit 2026-09-11. Greek UI, Greek-transliterated routes. Fluid typography tokens (--fs-*) follow house rules. Compared with b2beuronics which holds the real integrations; this repo is front-end only."
       }
     },
     {
@@ -2532,24 +3460,130 @@
       "tier": "A-active",
       "domain_inferred": "erp-integration",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "5b287d1058a01e59f34316d8f156346ed8b744ea",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "DGSOFT Cyprus own marketing website (EN/EL) with admin CMS",
+        "frameworks": [
+          "Next.js 16.2 (App Router)",
+          "React 19",
+          "Tailwind CSS 4.1",
+          "shadcn/ui + @base-ui/react",
+          "Prisma 7 (adapter-mariadb)",
+          "Auth.js next-auth v5 beta",
+          "Tiptap 3",
+          "GSAP + Lenis",
+          "dnd-kit",
+          "react-hook-form + zod"
+        ],
+        "databases": [
+          "MySQL (Prisma datasource mysql, DATABASE_URL)"
+        ],
+        "architecture": "Single Next.js app: public site under app/(website)/[lang] (en|el, locale via proxy.ts + NEXT_LOCALE cookie), admin CMS under app/admin with server actions, route handlers for media upload, Mux webhook and mux-resolve. Translation-table pattern per entity (Page/Service/NewsPost/UseCase/Faq/Team/Testimonial/Download/LegalPage/CompanySettings ...). Dynamic page builder (Page > PageSection > SectionElement/Widget). ~60 Prisma models, 12 migrations plus ad-hoc prisma/migrate-*.ts data scripts.",
+        "integrations": [
+          "Bunny CDN storage (lib/bunny.ts)",
+          "Mux video (lib/mux.ts, webhook, MuxAsset model)",
+          "Mailgun (lib/mailgun.ts, quote emails)",
+          "DeepSeek API (lib/deepseek.ts)",
+          "IndexNow (lib/indexnow.ts)",
+          "ffmpeg server-side video compression",
+          "Tracking tags (Facebook Pixel, GA, GTM, custom) + cookie consent"
+        ],
+        "auth": "Auth.js v5 Credentials (email + bcrypt), JWT sessions, PrismaAdapter; Role enum SUPER_ADMIN/ADMIN/MANAGER/USER with rank helpers (lib/rbac.ts, lib/auth-guards.ts); proxy.ts guards /dashboard /admin /account",
+        "deployment": "nixpacks (Coolify-style) with apt ffmpeg; build = prisma generate && next build; node >=22.13",
+        "testing": "None found (no test files or test script)",
+        "ai_integrations": [
+          "DeepSeek chat completions with retry/timeout, DGSOFT_PROFILE prompt context: SEO/GEO audits, competitor analysis, AI blog-post generation from scraped URLs (lib/deepseek.ts, lib/scrape.ts, components/admin/ai-content-panel.tsx, app/admin/seo)"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          "lib/bunny.ts (Bunny storage upload)",
+          "lib/mux.ts + app/api/mux/webhook + components/shared/SmartVideo.tsx, MuxMapProvider.tsx",
+          "lib/deepseek.ts (resilient LLM client)",
+          "lib/scrape.ts (regex article scraper)",
+          "lib/indexnow.ts",
+          "lib/video-compress.ts (fluent-ffmpeg)",
+          "lib/rbac.ts, lib/auth-guards.ts, auth.ts, proxy.ts (locale + auth middleware)",
+          "components/admin/rich-editor.tsx (Tiptap), MediaPicker.tsx, media-gallery-picker.tsx, color-picker.tsx, data-table in components/ui",
+          "components/shared/CookieConsent.tsx, TrackingScripts.tsx, JsonLd.tsx, QuoteModal.tsx",
+          "lib/seo.ts, app/sitemap.ts, robots.ts, llms.txt, feed.xml",
+          "Translation-table pattern in prisma/schema.prisma"
+        ],
+        "tech_debt": [
+          "README is create-next-app boilerplate; CLAUDE.md only references AGENTS.md",
+          "No tests",
+          "Many one-off prisma/migrate-*.ts and scripts/*.mjs data-fix scripts",
+          "next-auth v5 beta dependency",
+          "package.json: zod, bcryptjs, tsx, prisma in devDependencies though used at runtime (bcryptjs/zod in auth.ts)",
+          "lint script uses 'next lint'",
+          "Hardcoded DGSOFT business profile inside lib/deepseek.ts"
+        ],
+        "risks": [
+          "IndexNow key hardcoded as fallback in lib/indexnow.ts (public by design; also served in public/<key>.txt) - low risk",
+          "bcryptjs and zod in devDependencies may be missing in production installs if NODE_ENV=production prune",
+          "Auth.js beta; DeepSeek sends scraped/user content to third-party AI"
+        ],
+        "similar_to": [
+          "Other DG Next.js + Prisma/MySQL bilingual marketing/CMS sites with Bunny+Mux media",
+          "DGsoft main site family"
+        ],
+        "skip_reason": null,
+        "business_domain": "Corporate marketing site + CMS for an EntersoftONE (Soft1) ERP/CRM integrator in Greece/Cyprus; also Milesight IoT, CTI/VoIP, custom web/mobile apps, AI consultancy",
+        "evidence": [
+          {
+            "claim": "Next 16.2, Prisma 7 mariadb adapter, Mux, Tiptap, next-auth v5 beta",
+            "path": "package.json"
+          },
+          {
+            "claim": "MySQL datasource and ~60 models incl. translation tables, Role enum",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "Credentials auth with bcrypt, JWT, PrismaAdapter",
+            "path": "auth.ts"
+          },
+          {
+            "claim": "Locales en/el, auth guard middleware",
+            "path": "proxy.ts"
+          },
+          {
+            "claim": "RBAC role ranks",
+            "path": "lib/rbac.ts"
+          },
+          {
+            "claim": "DeepSeek client and DGSOFT profile (EntersoftONE integrator Greece/Cyprus)",
+            "path": "lib/deepseek.ts"
+          },
+          {
+            "claim": "Bunny storage upload",
+            "path": "lib/bunny.ts"
+          },
+          {
+            "claim": "Mux webhook route",
+            "path": "app/api/mux/webhook/route.ts"
+          },
+          {
+            "claim": "IndexNow with public key file",
+            "path": "lib/indexnow.ts"
+          },
+          {
+            "claim": "nixpacks installs ffmpeg for video compression",
+            "path": "nixpacks.toml"
+          },
+          {
+            "claim": "Mailgun email",
+            "path": "lib/mailgun.ts"
+          },
+          {
+            "claim": ".env ignored, none tracked",
+            "path": ".gitignore"
+          },
+          {
+            "claim": "README is boilerplate",
+            "path": "README.md"
+          }
+        ],
+        "notes": "No .env committed (only .gitignore pattern .env*; no env files tracked). No other committed secrets found by pattern scan. AGENTS.md warns Next.js version differs from training data. 269 tracked files."
       }
     },
     {
@@ -2664,24 +3698,213 @@
       "tier": "A-active",
       "domain_inferred": "files",
       "analysis": {
-        "status": "pending",
-        "commit_sha": null,
-        "analyzed_at": null,
-        "product_or_customer": null,
-        "frameworks": null,
-        "databases": null,
-        "architecture": null,
-        "integrations": null,
-        "auth": null,
-        "deployment": null,
-        "testing": null,
-        "ai_integrations": null,
+        "status": "done",
+        "commit_sha": "f3e4439ea69ef6093fcc5e78c6e88227d78c3c3a",
+        "analyzed_at": "2026-12-10",
+        "product_or_customer": "FileShareX (package name 'filesharex'; README title 'megaParkingFiles'); DGsoft multi-tenant secure file sharing / GDPR compliance SaaS with a license model. Customer unknown.",
+        "frameworks": [
+          "Next.js 16 (App Router, turbopack dev)",
+          "React 19.2",
+          "next-auth v5 beta",
+          "Tailwind CSS 4",
+          "Prisma 5.22",
+          "node-cron",
+          "archiver",
+          "undici",
+          "react-icons"
+        ],
+        "databases": [
+          "MySQL (Prisma datasource provider mysql; ~40 models)"
+        ],
+        "architecture": "Single Next.js monolith. File bytes live in Bunny CDN storage and metadata in MySQL (File.bunnyStoragePath is the pointer). Multi-tenant via companyId on every query. Route handlers under app/api (session API plus public /api/v1 API-key API with OpenAPI). In-process scheduler (lib/scheduler.ts via instrumentation.ts) handles retention, backup and mirror jobs. Inbox-style MirrorJob queue for BC/DR mirroring to Synology NAS and OneDrive. Local design-system folder lib/design-system. pnpm; dependencies are not shadcn/ui.",
+        "integrations": [
+          "Bunny CDN Storage (upload/delete/signed URLs via token auth)",
+          "Synology DSM FileStation WebAPI (mirror + DB backup target)",
+          "Microsoft Graph (app-only, O365 user import)",
+          "Microsoft Entra ID SSO (next-auth)",
+          "OneDrive OAuth (user connection, remote folders)",
+          "Mailgun (email send + webhook events open/click/bounce)",
+          "Resend (README mentions OTP emails)",
+          "DeepSeek API (document classification)",
+          "LPR webhook (app/api/webhooks/lpr)",
+          "mysqldump to gzip to Bunny/Synology DB backups"
+        ],
+        "auth": "next-auth v5: Credentials (bcryptjs, email+password) plus Microsoft Entra ID provider, Prisma adapter. RBAC roles SUPER_ADMIN, COMPANY_ADMIN, DEPARTMENT_MANAGER, EMPLOYEE, AUDITOR, DPO (lib/rbac.ts) plus folder-level permissions (FolderPermission, RemoteFolderPermission). Programmatic access via hashed ApiKey (lib/api-key-auth.ts, /api/v1). External sharing: FileShare with email OTP verification, short-lived (10 min) HMAC-signed share cookie, access log (FileShareAccess), Mailgun email-event tracking. Share-cookie secret falls back to a hardcoded default string if AUTH_SECRET is unset.",
+        "deployment": "Dockerfile (node20 slim, Next standalone, tini, mysql-client) for Coolify; also nixpacks.toml (Railway-style). /api/health; docker-entrypoint optionally runs prisma db push on start (RUN_DB_PUSH_ON_START=1 with --accept-data-loss). Release command: prisma db push + seed.",
+        "testing": "None found (no test files or test script; playwright used only for screenshot capture script)",
+        "ai_integrations": [
+          "DeepSeek deepseek-chat for document classification (category, sensitivity, GDPR risk, tags) in lib/deepseek.ts and lib/classification.ts",
+          "PII routing / compliance policies (lib/pii-routing.ts, lib/compliance-policies.ts)"
+        ],
         "mcp_servers": null,
-        "reusable_components": null,
-        "tech_debt": null,
-        "risks": null,
-        "similar_to": null,
-        "skip_reason": null
+        "reusable_components": [
+          {
+            "name": "Bunny storage client with retries and signed URLs",
+            "path": "lib/bunny.ts"
+          },
+          {
+            "name": "Synology FileStation client",
+            "path": "lib/synology.ts"
+          },
+          {
+            "name": "MS Graph app-only client",
+            "path": "lib/graph.ts"
+          },
+          {
+            "name": "OneDrive integration",
+            "path": "lib/onedrive.ts"
+          },
+          {
+            "name": "Mailgun send + event correlation",
+            "path": "lib/email.ts"
+          },
+          {
+            "name": "RBAC helpers",
+            "path": "lib/rbac.ts"
+          },
+          {
+            "name": "API key auth",
+            "path": "lib/api-key-auth.ts"
+          },
+          {
+            "name": "OTP share flow (page, API, cookie)",
+            "path": "app/share/[shareId]; app/api/shares; lib/share-cookie.ts"
+          },
+          {
+            "name": "Retention enforcement and erasure proofs",
+            "path": "lib/retention-enforce.ts; lib/erasure.ts"
+          },
+          {
+            "name": "BC/DR mirroring",
+            "path": "lib/mirror.ts; lib/mirror-paths.ts"
+          },
+          {
+            "name": "DB backup runner (mysqldump to CDN)",
+            "path": "lib/db-backup.ts; lib/backup-runner.ts"
+          },
+          {
+            "name": "Audit log",
+            "path": "lib/audit.ts"
+          },
+          {
+            "name": "Pluggable malware scanner interface (stub)",
+            "path": "lib/malware.ts"
+          },
+          {
+            "name": "File browser UI (context menu, details pane, upload progress)",
+            "path": "app/(dashboard)/dashboard/files/"
+          },
+          {
+            "name": "OpenAPI spec + Swagger docs page",
+            "path": "lib/openapi-spec.ts; app/(dashboard)/dashboard/api-docs"
+          },
+          {
+            "name": "Local design system (button, card, modal, input, badge, avatar)",
+            "path": "lib/design-system/"
+          }
+        ],
+        "tech_debt": [
+          "No automated tests",
+          "Prisma 5.22 (old major) and next-auth beta",
+          "Both package-lock.json and pnpm-lock.yaml committed",
+          "README is mostly create-next-app boilerplate with title 'megaParkingFiles' vs. product 'FileShareX'",
+          "Malware scanner is a stub",
+          "prisma db push with --accept-data-loss instead of migrations",
+          "eslint-config-next 16.1.6 vs next 16.2",
+          "Does not use shadcn/ui as the house stack requires",
+          "In-process node-cron scheduler is not safe for multi-instance deployment"
+        ],
+        "risks": [
+          "SECURITY: seed user credentials (including a super-admin email and plaintext password) are committed in README.md and prisma/seed.ts (values not copied here)",
+          "Hardcoded fallback secret for share cookie if AUTH_SECRET unset",
+          "db push --accept-data-loss in entrypoint can destroy data",
+          "No .env file is committed (.env* not tracked; only env var names in code)"
+        ],
+        "similar_to": [
+          "DGsoft DG-GDPR app",
+          "DGsmart"
+        ],
+        "skip_reason": null,
+        "business_domain": "Enterprise file management and secure external file sharing with GDPR compliance: retention policies, PII scanning, erasure proofs, audit, BC/DR mirroring, DB backups, O365/OneDrive integration",
+        "evidence": [
+          {
+            "claim": "Stack: Next 16, React 19, next-auth v5, Prisma 5.22, Tailwind 4, pnpm",
+            "path": "package.json"
+          },
+          {
+            "claim": "MySQL datasource, ~40 models",
+            "path": "prisma/schema.prisma"
+          },
+          {
+            "claim": "Bytes in Bunny CDN, metadata in MySQL",
+            "path": "docs/technical/02-files-and-sharing.md"
+          },
+          {
+            "claim": "Bunny storage client",
+            "path": "lib/bunny.ts"
+          },
+          {
+            "claim": "Synology FileStation client",
+            "path": "lib/synology.ts"
+          },
+          {
+            "claim": "Graph app-only client",
+            "path": "lib/graph.ts"
+          },
+          {
+            "claim": "Credentials + Entra ID auth",
+            "path": "auth.ts"
+          },
+          {
+            "claim": "RBAC roles",
+            "path": "lib/rbac.ts"
+          },
+          {
+            "claim": "Share cookie 10 min HMAC with hardcoded fallback secret",
+            "path": "lib/share-cookie.ts"
+          },
+          {
+            "claim": "Mailgun email with event tracking",
+            "path": "lib/email.ts"
+          },
+          {
+            "claim": "DeepSeek classification",
+            "path": "lib/deepseek.ts"
+          },
+          {
+            "claim": "Malware scanner is a stub",
+            "path": "lib/malware.ts"
+          },
+          {
+            "claim": "Seed credentials committed",
+            "path": "prisma/seed.ts"
+          },
+          {
+            "claim": "Seed credentials in README",
+            "path": "README.md"
+          },
+          {
+            "claim": "Coolify Dockerfile, health path",
+            "path": "Dockerfile"
+          },
+          {
+            "claim": "db push --accept-data-loss on start",
+            "path": "docker-entrypoint.sh"
+          },
+          {
+            "claim": "Public API v1 with OpenAPI",
+            "path": "app/api/v1/openapi.json/route.ts"
+          },
+          {
+            "claim": "Mailgun webhook receiver",
+            "path": "app/api/webhooks/mailgun/route.ts"
+          },
+          {
+            "claim": "LPR webhook",
+            "path": "app/api/webhooks/lpr/route.ts"
+          }
+        ],
+        "notes": "273 tracked files. Docs under docs/technical (Greek, chapters 1-6) and docs/wiki with screenshots. Uses Next.js server routes plus client components for the file browser; not server-component-first everywhere. Registry-style license model (License table, license modal). Remote folders feature scans Synology/OneDrive folders (RemoteFileScan). Hostname mentions dsm.lab.dgsmart.gr in comments only."
       }
     },
     {

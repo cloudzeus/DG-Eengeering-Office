@@ -41,6 +41,15 @@ All verified clean at HEAD. Script: `scripts/validation/remove-committed-env.sh`
 >    old commits — this IS destructive (rewrites SHAs, needs force-push). Say the word and
 >    I'll do it per repo, but rotate first regardless.
 
+## Batch 3 findings (2026-12-10, +9 repos scanned)
+| # | Repo | Severity | Finding |
+|---|------|----------|---------|
+| 9 | hdckolleris | **HIGH** | Two committed docs (`POST_DEPLOYMENT_CHECKLIST.md`, `TROUBLESHOOTING_502.md`) contain a production-looking `DATABASE_URL` with root user + password (`5.189.130.31:3333/milhdc`) → rotate the DB password |
+| 10 | dgfiles (FileShareX) | **HIGH** | Seed super-admin **email + plaintext password** in `README.md` + `prisma/seed.ts`; share-cookie secret has a hardcoded fallback → rotate + require env secret |
+| 11 | jordan (DGEspa) | **LOW** | `SOFTONE_SESSION_ID` read from env (ensure not logged/committed) |
+
+Empty repos (no code): `filesStamos`, `epicGellato` — nothing to analyze/ingest.
+
 ## Recommended actions (for your decision — not auto-applied)
 
 1. **#1** — rotate the exposed keys, then purge `.env` from history (`git filter-repo`) and
