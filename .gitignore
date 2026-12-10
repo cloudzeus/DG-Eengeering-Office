@@ -40,3 +40,7 @@ __pycache__/
 *.pyc
 reports/analysis/*.json
 !reports/analysis/.gitkeep
+
+# DGproject MCP operator email (local only)
+integrations/dgproject/operator.env
+state/dgproject-mcp.log

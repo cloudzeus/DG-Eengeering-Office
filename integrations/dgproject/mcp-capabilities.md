@@ -34,5 +34,10 @@ agents, assign/start tasks, report progress/blockers, submit resolutions, upload
 
 ## Integration status
 - [x] Capabilities discovered and documented (evidence-based).
-- [ ] Wire the MCP into the office's Claude Code config (`.mcp.json`) — pending Phase 7 build.
-- [ ] Propose the 4 extensions above to the human (do not modify DGproject without approval).
+- [x] **Connection-drop diagnosed & fixed** — cause was wrong cwd breaking `tsconfig-paths`;
+  fixed by `launch-dgproject-mcp.sh` (see `TROUBLESHOOTING.md`). Verified: 24 tools list.
+- [x] **Wired into `.mcp.json`** (server `dgproject`, via the launcher). Checkout:
+  `/Volumes/EXTERNALSSD/dgproject/dgproject/DGproject`.
+- [ ] **You:** set `MCP_OPERATOR_USER_EMAIL` (operator.env or DGproject/.env) — see TROUBLESHOOTING.
+- [ ] Proposed extensions (tickets/customers/knowledge/authn + robustness) in
+  `proposed-extensions.md` — await your approval (no DGproject change without it).

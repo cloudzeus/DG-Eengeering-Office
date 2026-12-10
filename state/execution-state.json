@@ -12,7 +12,7 @@
     "4": { "name": "workflows", "status": "done", "count": 8, "patterns": "orchestration/README.md" },
     "5": { "name": "memory", "status": "done", "records": 8, "note": "structure+protocol+records; pluggable interface" },
     "6": { "name": "hooks", "status": "done", "note": "safe idempotent SessionStart brief wired locally; opt-in wrap-up" },
-    "7": { "name": "dgproject", "status": "done", "note": "MCP map (24 tools) + 4 gaps documented; .mcp.json wiring pending user run-cmd" },
+    "7": { "name": "dgproject", "status": "done", "note": "Connection-drop diagnosed (wrong cwd -> tsconfig-paths crash) & fixed via launch-dgproject-mcp.sh; wired in .mcp.json (server 'dgproject', checkout /Volumes/EXTERNALSSD/dgproject/dgproject/DGproject); verified 24 tools. User: set MCP_OPERATOR_USER_EMAIL. Extensions proposed (approval-gated)." },
     "8": { "name": "m365", "status": "done", "note": "spec only; needs user allowlist + Entra scopes" },
     "9": { "name": "softone", "status": "done", "note": "knowledge domain; read-only default" },
     "10": { "name": "skills", "status": "done", "native": 6, "commands": 15, "note": "rest mapped to existing global skills" },
@@ -26,7 +26,7 @@
     "Rotate keys from the 11 .env repos (external); optional history purge (destructive)",
     "D4: SoftOne one-step vs two-step drift in dgwoocommSoftOne",
     "Deep-analyze remaining 142 repos via /office-sync when useful",
-    "DGproject MCP run-command for .mcp.json wiring; approve 4 proposed MCP extensions",
+    "DGproject MCP: WIRED + connection bug fixed. You: set MCP_OPERATOR_USER_EMAIL (operator.env or DGproject/.env). Optional: approve proposed-extensions.md (tickets/customers/knowledge/authn + robustness)",
     "M365 allowlist + Entra scopes before ingestion",
     "Security findings #2-#8 (reports/security-findings.md)",
     "Decide repo visibility/push (currently local-only)"

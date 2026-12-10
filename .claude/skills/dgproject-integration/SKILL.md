@@ -18,9 +18,15 @@ DGproject is the **system of record** for projects, tasks, tickets, customers an
   `send_task_resolution_email`
 - Files: `list_files`, `read_file`, `upload_file`, `upload_task_attachment`
 
+## Launch / connection
+Wired in `.mcp.json` as server **`dgproject`** via `integrations/dgproject/launch-dgproject-mcp.sh`
+(it `cd`s into the checkout — the fix for the old "Connection closed" bug, which was a
+cwd/`tsconfig-paths` crash; see `integrations/dgproject/TROUBLESHOOTING.md`). If it drops,
+read `state/dgproject-mcp.log`. Operator email must be set (operator.env or DGproject/.env).
+
 ## Procedure
-1. Ensure the DGproject MCP is reachable (stdio, local). Do **not** expose it on a network
-   without authn/authz (it has none) — `.claude/rules/security.md`.
+1. Ensure the DGproject MCP is reachable (stdio, local, via the launcher). Do **not** expose
+   it on a network without authn/authz (it has none) — `.claude/rules/security.md`.
 2. `register_agent` once; then read context (`get_project_context`, `list_tasks`) before acting.
 3. Report progress/blockers as work proceeds; keep `memory/projects/<project>.md` in sync
    (summaries + refs, DGproject stays authoritative).
