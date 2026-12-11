@@ -29,8 +29,8 @@ Microsoft-ecosystem auth/integration.
 
 ## 2. Preferred stack (CONFIRMED — see [[standard-stack]])
 Next.js 16 (App Router, server components) · React 19 · TypeScript · Tailwind 4 +
-shadcn/Radix · Prisma 7 · Zod 4. **DB:** MySQL 8 default; **PostgreSQL (+pgvector, PgBouncer)**
-for multi-tenant SaaS / analytics / RAG ([[postgres-exceptions]]). **Auth:** Microsoft Entra
+shadcn/Radix · Prisma 7 · Zod 4. **DB:** κάθε ΝΕΟ έργο **PostgreSQL (+pgvector) μέσω PgBouncer**
+(απόφαση ιδιοκτήτη 2026-12-11· τα υπάρχοντα έργα σε MySQL 8 κρατούν τη βάση τους, [[postgres-exceptions]]). **Auth:** Microsoft Entra
 / Azure AD (Auth.js) dominant; `better-auth` in newer SaaS; custom JWT/OTP in DGEspa.
 **Deploy:** Docker + Coolify · Cloudflare · Tailscale · Bunny CDN · Mailgun.
 

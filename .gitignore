@@ -44,3 +44,5 @@ reports/analysis/*.json
 # DGproject MCP operator email (local only)
 integrations/dgproject/operator.env
 state/dgproject-mcp.log
+state/.skills-ingest*
+console/tsconfig.tsbuildinfo

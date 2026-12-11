@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
               <div className="max-h-[60vh] overflow-y-auto flex flex-col gap-2">
                 {d.claude.prompts.map((p, i) => (
                   <div key={i} className="text-body-sm border-b border-neutral-8 pb-1.5">
-                    <div className="text-[11px] text-neutral-60">{p.ts}</div>
+                    <div className="text-[length:var(--fs-11)] text-neutral-60">{p.ts}</div>
                     <div>{p.text}</div>
                   </div>
                 ))}

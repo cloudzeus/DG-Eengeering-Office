@@ -34,6 +34,6 @@ Evidence (path = repo @ sha):
 - DG-Complete @ 7e4d39b — Next 16.4, React 19.3, Prisma 7, Better Auth
 - DGEspa (repo `postgres-boilerplate`) @ 0b954e4 — Next 16.2, React 19.2, Prisma 7, Tailwind 3.4
 
-**Database default is MySQL 8**, but a growing set of multi-tenant SaaS deliberately use
+**Από 2026-12-11 κάθε νέο έργο ξεκινά σε PostgreSQL μέσω PgBouncer (απόφαση ιδιοκτήτη).** Ιστορικά: database default was MySQL 8, and a growing set of multi-tenant SaaS deliberately use
 **PostgreSQL** (behind PgBouncer) — see [[postgres-exceptions]]. Not a contradiction: an
 intentional, documented choice for those products.

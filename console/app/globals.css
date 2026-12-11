@@ -5,3 +5,19 @@
 
 html, body { height: 100%; }
 body { background: var(--n4, #f3f2f1); }
+
+/* Γράμματα που προσαρμόζονται: ίδια με πριν σε desktop (1280px), +1px σε κινητό (360px), ομαλά ενδιάμεσα.
+   Τα rem μετρούν με βάση 14px, γιατί το design system ορίζει html { font-size: 14px }. */
+:root {
+  --fs-9: clamp(0.6429rem, 0.7422rem - 0.1087vw, 0.7143rem);
+  --fs-10: clamp(0.7143rem, 0.8137rem - 0.1087vw, 0.7857rem);
+  --fs-10-5: clamp(0.7500rem, 0.8494rem - 0.1087vw, 0.8214rem);
+  --fs-11: clamp(0.7857rem, 0.8851rem - 0.1087vw, 0.8571rem);
+  --fs-12: clamp(0.8571rem, 0.9565rem - 0.1087vw, 0.9286rem);
+  --fs-14: clamp(1.0000rem, 1.0994rem - 0.1087vw, 1.0714rem);
+}
+body { font-size: var(--fs-14); }
+@media (max-width: 767px) {
+  /* 16px σταθερά (όχι rem, που εδώ είναι 14px): αλλιώς το iOS κάνει zoom όταν πατάς σε πεδίο */
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+}

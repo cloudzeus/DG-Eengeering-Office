@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Νέο έργο — ροή από το brief στους agents</title>
+<style>
+:root{
+--dg:#E31E2A;--dg6:#C8121D;--b:#0078D4;--b6:#106EBE;--b50:#EFF6FC;
+--n0:#fff;--n4:#FAFAFA;--n6:#F5F4F3;--n8:#F3F2F1;--n10:#EDEBE9;--n20:#D1D1D1;--n40:#8A8A8A;--n50:#707070;--n60:#5C5C5C;--n70:#424242;--n90:#1F1F1F;
+--ok:#107C10;--ok50:#DFF6DD;--warn:#CA5D00;--warn50:#FFF4CE;--err:#A4262C;--err50:#FED9CC;
+--sh2:0 1px 2px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.06);--sh8:0 4px 8px rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.10);
+--r:6px;--rl:10px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;
+--font:'Segoe UI Variable','Segoe UI',Inter,system-ui,sans-serif;}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--n8);color:var(--n90);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums} a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+svg{display:block;flex:none} .muted{color:var(--n60)} .cap{font-size:12px;color:var(--n60)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--n50)}
+.picker{position:sticky;top:0;z-index:50;display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);background:var(--n90);color:#fff;font-size:12px;flex-wrap:wrap}
+.picker b{letter-spacing:.04em;text-transform:uppercase;color:#bdbdbd;margin-right:var(--s2)}
+.picker button{background:transparent;border:1px solid #4a4a4a;color:#e8e8e8;border-radius:999px;padding:4px 11px;font-size:12px}
+.picker button[aria-selected="true"]{background:#fff;color:var(--n90);border-color:#fff;font-weight:600}
+.screen{display:none}.screen.on{display:block}
+.top{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);height:48px;background:var(--n4);border-bottom:1px solid var(--n10)}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--n60)}.crumb b{color:var(--n90)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 var(--s3);border-radius:var(--r);border:1px solid var(--n20);background:var(--n0);color:var(--n90);font-size:13px;font-weight:600}
+.btn:hover{background:var(--n8)} .btn-p{background:var(--b);border-color:var(--b);color:#fff} .btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-lg{height:36px;padding:0 var(--s4)} .btn:disabled{opacity:.45}
+.body{padding:var(--s4)} .wrap{max-width:1140px;margin:0 auto}
+.card{background:var(--n0);border:1px solid var(--n10);border-radius:var(--rl);box-shadow:var(--sh2)}
+.card.pad{padding:var(--s4)}
+h2.sec{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--n50);margin:var(--s6) 0 var(--s2)}
+h2.sec:first-child{margin-top:0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--n8);color:var(--n70);border:1px solid transparent}
+.chip.ok{background:var(--ok50);color:#0b5c0b}.chip.warn{background:var(--warn50);color:#8a3f00}.chip.err{background:var(--err50);color:var(--err)}
+.chip.info{background:var(--b50);color:#005A9E}.chip.out{background:var(--n0);border-color:var(--n20);color:var(--n60)}
+.ag{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:700;flex:none}
+.bar{height:6px;border-radius:999px;background:var(--n10);overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:var(--b)}
+.stack{display:flex;flex-direction:column;gap:var(--s2)}
+.item{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border:1px solid var(--n10);border-radius:var(--r);background:var(--n0)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s4);align-items:start}
+.gate{border:1px solid var(--warn);background:var(--warn50);border-radius:var(--rl);padding:var(--s3) var(--s4);display:flex;gap:var(--s3);align-items:center}
+.gate.ok{border-color:var(--ok);background:var(--ok50)}
+/* stepper */
+.steps{display:flex;gap:var(--s1);padding:var(--s3) var(--s4);background:var(--n4);border-bottom:1px solid var(--n10);overflow:auto}
+.st{display:flex;align-items:center;gap:var(--s2);padding:6px 12px;border-radius:999px;font-size:12.5px;color:var(--n60);white-space:nowrap;border:1px solid transparent}
+.st .k{width:19px;height:19px;border-radius:50%;background:var(--n10);color:var(--n60);font-size:10px;font-weight:700;display:grid;place-items:center}
+.st.done{color:var(--ok)}.st.done .k{background:var(--ok);color:#fff}
+.st.now{background:var(--n0);border-color:var(--b);color:var(--n90);font-weight:600;box-shadow:var(--sh2)}.st.now .k{background:var(--b);color:#fff}
+.st .who{font-size:10px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.drop{border:2px dashed var(--n20);border-radius:var(--rl);padding:var(--s6);text-align:center;background:var(--n4)}
+.tree{font-family:'Cascadia Code','JetBrains Mono',monospace;font-size:12px;line-height:1.75;color:var(--n70);white-space:pre}
+.tree b{color:var(--n90)} .tree em{color:var(--b6);font-style:normal}
+textarea,input[type=text]{width:100%;border:1px solid var(--n20);border-radius:var(--r);padding:var(--s3);font:inherit;outline:none}
+textarea:focus,input:focus{border-color:var(--b)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--n50);font-weight:600;padding:var(--s2) var(--s3);border-bottom:1px solid var(--n10)}
+td{padding:9px var(--s3);border-bottom:1px solid var(--n6);vertical-align:top}
+.ver{display:flex;gap:var(--s2);align-items:center;font-size:12px;padding:6px var(--s2);border-left:2px solid var(--n10)}
+.ver.now{border-left-color:var(--b);font-weight:600}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.mk{border:1px solid var(--n10);border-radius:var(--r);overflow:hidden;background:var(--n0)}
+.mk .shot{height:132px;background:var(--n6);padding:8px;display:grid;gap:5px;align-content:start}
+.mk .shot i{display:block;border-radius:3px;background:var(--n20);height:8px}
+.mk .shot .hd{display:flex;gap:5px;align-items:center}.mk .shot .hd b{width:14px;height:14px;border-radius:3px;background:var(--dg)}
+.mk .shot .row{display:grid;gap:5px}
+.mk .meta{padding:var(--s2) var(--s3);border-top:1px solid var(--n10)}
+.mks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:700px){.mks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="picker" role="tablist">
+  <b>Νέο έργο</b>
+  <button role="tab" aria-selected="true"  data-s="p1">1 · Brief &amp; αρχεία</button>
+  <button role="tab" aria-selected="false" data-s="p2">2 · Ανάλυση &amp; μνήμη</button>
+  <button role="tab" aria-selected="false" data-s="p3">3 · Πρόταση &amp; mockups</button>
+  <button role="tab" aria-selected="false" data-s="p4">4 · Διανομή στους agents</button>
+  <button role="tab" aria-selected="false" data-s="p5">5 · Εξέλιξη ανά agent</button>
+</div>
+
+<!-- =========== 1 =========== -->
+<section class="screen on" id="p1">
+<div class="top"><div class="crumb"><a href="#">Έργα</a><span>›</span><b>Νέο έργο</b></div><span class="chip out" style="margin-left:auto">δεν έχει δημιουργηθεί τίποτα ακόμα</span></div>
+<div class="steps">
+  <div class="st now"><span class="k">1</span><span>Brief &amp; αρχεία<br><span class="who">εσύ</span></span></div>
+  <div class="st"><span class="k">2</span><span>Ανάλυση<br><span class="who">analyst</span></span></div>
+  <div class="st"><span class="k">3</span><span>Πρόταση &amp; mockups<br><span class="who">πελάτης</span></span></div>
+  <div class="st"><span class="k">4</span><span>Διανομή<br><span class="who">orchestrator</span></span></div>
+  <div class="st"><span class="k">5</span><span>Υλοποίηση<br><span class="who">agents</span></span></div>
+</div>
+<div class="body"><div class="wrap grid2">
+  <div class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <h2 class="sec">Περίγραψε το έργο</h2>
+      <textarea rows="5" placeholder="Τι ζητάει ο πελάτης, με δικά σου λόγια.">B2B portal παπουτσιών για «Παπαδόπουλος ΑΕ». Οι αντιπρόσωποι βλέπουν απόθεμα και τιμοκατάλογο από το SoftOne, περνάνε παραγγελίες, και οι αποστολές φεύγουν με Box Now. Θέλουν και εφαρμογή για κινητό για τους πωλητές.</textarea>
+      <div style="display:grid;grid-template-columns:1fr 200px;gap:var(--s3);margin-top:var(--s3)">
+        <div><div class="lbl" style="margin-bottom:4px">Πελάτης</div><input type="text" value="Παπαδόπουλος ΑΕ"></div>
+        <div><div class="lbl" style="margin-bottom:4px">Κωδικός έργου</div><input type="text" value="papadopoulos-b2b"></div>
+      </div>
+    </div>
+
+    <div class="card pad">
+      <h2 class="sec">Αρχεία του πελάτη</h2>
+      <div class="drop">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--n40)" stroke-width="2" style="margin:0 auto 6px"><path d="M12 16V4m-5 5 5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div style="font-weight:600">Σύρε αρχεία ή διάλεξε</div>
+        <div class="cap">pdf · docx · xlsx · εικόνες · emails — πηγαίνουν στο <code>00-brief/</code> και στη μνήμη του έργου</div>
+      </div>
+      <div class="stack" style="margin-top:var(--s3)">
+        <div class="item" style="padding:var(--s2) var(--s3);align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--err)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><div style="flex:1"><div style="font-size:13px;font-weight:600">Προδιαγραφές_B2B_v2.pdf</div><div class="cap">1.4 MB · 18 σελίδες</div></div><span class="chip ok">θα διαβαστεί</span></div>
+        <div class="item" style="padding:var(--s2) var(--s3);align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><div style="flex:1"><div style="font-size:13px;font-weight:600">Τιμοκατάλογος_2026.xlsx</div><div class="cap">340 KB · 4 φύλλα</div></div><span class="chip ok">θα διαβαστεί</span></div>
+        <div class="item" style="padding:var(--s2) var(--s3);align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--n50)" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div style="flex:1"><div style="font-size:13px;font-weight:600">RE_ Συνάντηση 3-12.eml</div><div class="cap">22 KB</div></div><span class="chip out">μόνο αρχείο</span></div>
+      </div>
+      <p class="cap" style="margin:var(--s3) 0 0">Τα αρχεία μένουν τοπικά. Μπαίνουν στη μνήμη <b>του έργου</b> — όχι στην εταιρική, όχι σε άλλον πελάτη.</p>
+    </div>
+  </div>
+
+  <aside class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Τι θα δημιουργηθεί μόλις πατήσεις</div>
+      <div class="tree">/PROJECTS/<b>papadopoulos-b2b/</b>
+├─ <b>00-brief/</b>        <em>τα αρχεία σου</em>
+├─ <b>01-analysis/</b>     <em>ανάλυση + reuse</em>
+├─ <b>02-proposal/</b>     <em>docx + mockups</em>
+├─ <b>03-design/</b>       <em>ADR · data model</em>
+├─ <b>app/</b>             <em>ο κώδικας</em>
+├─ <b>docs/</b>
+├─ <b>.office/</b>         <em>project.json</em>
+└─ <b>CLAUDE.md</b>        <em>stack &amp; κανόνες</em></div>
+      <hr style="border:0;border-top:1px solid var(--n10);margin:var(--s3) 0">
+      <div class="stack">
+        <div style="display:flex;gap:var(--s2);align-items:center;font-size:13px"><span class="chip ok">1</span>Φάκελος με την ίδια δομή σε κάθε έργο</div>
+        <div style="display:flex;gap:var(--s2);align-items:center;font-size:13px"><span class="chip ok">2</span>Project στο PMS, κατάσταση «σχεδιασμός»</div>
+        <div style="display:flex;gap:var(--s2);align-items:center;font-size:13px"><span class="chip ok">3</span>git init + CLAUDE.md του έργου</div>
+        <div style="display:flex;gap:var(--s2);align-items:center;font-size:13px"><span class="chip info">4</span>Ο analyst ξεκινά την 1η ανάλυση</div>
+      </div>
+      <button class="btn btn-p btn-lg" style="width:100%;margin-top:var(--s4);justify-content:center">Δημιουργία &amp; ανάλυση ▸</button>
+      <p class="cap" style="margin:var(--s2) 0 0;text-align:center">~90 δευτ. · κανένα email δεν φεύγει</p>
+    </div>
+  </aside>
+</div></div>
+</section>
+
+<!-- =========== 2 =========== -->
+<section class="screen" id="p2">
+<div class="top"><div class="crumb"><a href="#">Έργα</a><span>›</span><a href="#">Παπαδόπουλος ΑΕ</a><span>›</span><b>B2B portal</b><span class="chip info" style="margin-left:6px">PMS · σχεδιασμός</span><span class="chip out">φάκελος ✓</span></div></div>
+<div class="steps">
+  <div class="st done"><span class="k">✓</span><span>Brief &amp; αρχεία<br><span class="who">εσύ</span></span></div>
+  <div class="st now"><span class="k">2</span><span>Ανάλυση<br><span class="who">analyst</span></span></div>
+  <div class="st"><span class="k">3</span><span>Πρόταση &amp; mockups<br><span class="who">πελάτης</span></span></div>
+  <div class="st"><span class="k">4</span><span>Διανομή<br><span class="who">orchestrator</span></span></div>
+  <div class="st"><span class="k">5</span><span>Υλοποίηση<br><span class="who">agents</span></span></div>
+</div>
+<div class="body"><div class="wrap grid2">
+  <div>
+    <div class="gate" style="margin-bottom:var(--s4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a3f00" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <div style="flex:1"><b>Η ανάλυση είναι έτοιμη — δική σου πύλη.</b> <span class="muted">Τίποτα δεν φεύγει στον πελάτη πριν την εγκρίνεις.</span></div>
+      <button class="btn">Διόρθωσε</button><button class="btn btn-ok">Φτιάξε πρόταση &amp; mockups ▸</button>
+    </div>
+
+    <h2 class="sec">Τι κατάλαβε ο analyst <span class="chip out">v1 · διάβασε 3 αρχεία</span></h2>
+    <div class="card pad" style="margin-bottom:var(--s4)">
+      <p style="margin:0 0 var(--s3)">B2B παραγγελιοληψία με ζωντανό απόθεμα και τιμοκατάλογο ανά αντιπρόσωπο από το SoftOne, παραγγελίες που γυρίζουν σε παραστατικά, και αποστολές Box Now. Δεύτερη φάση: εφαρμογή πωλητή.</p>
+      <div style="display:flex;gap:var(--s6);flex-wrap:wrap">
+        <div><div class="num" style="font-size:20px;font-weight:700">~38</div><div class="cap">ημέρες</div></div>
+        <div><div class="num" style="font-size:20px;font-weight:700;color:var(--ok)">61%</div><div class="cap">από έτοιμα κομμάτια</div></div>
+        <div><div style="font-size:20px;font-weight:700">MySQL 8</div><div class="cap">βάση</div></div>
+        <div><div class="num" style="font-size:20px;font-weight:700">4</div><div class="cap">ανοιχτά ερωτήματα</div></div>
+      </div>
+    </div>
+
+    <h2 class="sec">♻︎ Το έχουμε ξανακάνει — τι θα επαναχρησιμοποιηθεί</h2>
+    <div class="stack">
+      <div class="item" style="border-left:3px solid var(--ok)">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip ok">94% ταίριασμα</span><span class="chip out">από: b2beuronics</span><span class="chip out">+ hdckolleris</span></div>
+          <div style="font-weight:600">softone-client — two-step auth, cache clientID, win1253</div>
+          <div class="cap">Δουλεύει σε 2 έργα. Ο analyst προτείνει: <b>χρήση ως έχει</b> + εξαγωγή σε κοινή βιβλιοθήκη.</div>
+        </div>
+        <div class="stack" style="gap:4px"><button class="btn btn-ok" style="height:26px">Ως έχει</button><button class="btn" style="height:26px">Βελτίωσέ το</button></div>
+      </div>
+      <div class="item" style="border-left:3px solid var(--warn)">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip warn">71% ταίριασμα</span><span class="chip out">από: dgwoocommSoftOne</span></div>
+          <div style="font-weight:600">order→FINDOC mapper</div>
+          <div class="cap">Υπάρχει αλλά για eshop, όχι B2B τιμοκαταλόγους. Προτείνει: <b>βελτίωση</b> → γυρνά στη μνήμη ως v2 για όλα τα έργα.</div>
+        </div>
+        <div class="stack" style="gap:4px"><button class="btn" style="height:26px">Ως έχει</button><button class="btn btn-ok" style="height:26px">Βελτίωσέ το</button></div>
+      </div>
+      <div class="item">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip ok">88% ταίριασμα</span><span class="chip out">από: euronics-redesign</span></div>
+          <div style="font-weight:600">courier adapter (Box Now / ΕΛΤΑ / ACS)</div>
+          <div class="cap">Κοινή διεπαφή· λείπει μόνο ο Box Now locker picker.</div>
+        </div>
+        <div class="stack" style="gap:4px"><button class="btn btn-ok" style="height:26px">Ως έχει</button><button class="btn" style="height:26px">Βελτίωσέ το</button></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:var(--s3);display:flex;gap:var(--s3);align-items:center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">Αναφορά επαναχρησιμοποίησης · v1</div>
+      <div class="cap">Για κάθε component: τι κάνει, σε ποια έργα δουλεύει ήδη, πού είναι ο κώδικας (repo@commit), τι χρειάζεται προσαρμογή, πόσες ημέρες γλιτώνει. 3 components · ~14 ημέρες κέρδος.</div></div>
+      <button class="btn">Άνοιξε</button><button class="btn">.pdf</button>
+    </div>
+    <p class="cap" style="margin-top:var(--s2)">Γράφεται στο <code>01-analysis/reuse-report-v1.md</code> και ξαναβγαίνει σε κάθε νέα ανάλυση. Ό,τι διαλέξεις «βελτίωσέ το» γυρίζει στη μνήμη ως νέα έκδοση του component — το επόμενο έργο το βρίσκει καλύτερο.</p>
+
+    <h2 class="sec">Ερωτήματα που δεν απαντά το brief</h2>
+    <div class="card pad">
+      <ol style="margin:0;padding-left:20px" class="stack">
+        <li>Οι τιμοκατάλογοι είναι ανά αντιπρόσωπο ή ανά ομάδα πελατών στο SoftOne;</li>
+        <li>Πληρωμή online ή μόνο υπόλοιπο/πίστωση;</li>
+        <li>Η εφαρμογή πωλητή είναι φάση 2 ή μέσα στο ίδιο budget;</li>
+      </ol>
+      <p class="cap" style="margin:var(--s3) 0 0">Μπαίνουν αυτόματα στην πρόταση ως «Παραδοχές» — ο πελάτης τα απαντά εκεί.</p>
+    </div>
+  </div>
+
+  <aside class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Φάκελος έργου</div>
+      <div class="tree">papadopoulos-b2b/
+├─ 00-brief/      <em>3 αρχεία</em>
+├─ 01-analysis/   <em>v1 ✓ + reuse-report</em>
+├─ 02-proposal/   <em>—</em>
+├─ 03-design/     <em>—</em>
+└─ .office/       <em>project.json</em></div>
+    </div>
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Μνήμη έργου</div>
+      <div class="stack">
+        <div style="display:flex;gap:var(--s2);font-size:13px"><span class="chip out">brief</span><div style="flex:1">3 αρχεία πελάτη → 11 αποσπάσματα</div></div>
+        <div style="display:flex;gap:var(--s2);font-size:13px"><span class="chip ok">verified</span><div style="flex:1">SoftOne two-step auth</div></div>
+        <div style="display:flex;gap:var(--s2);font-size:13px"><span class="chip warn">υπόθεση</span><div style="flex:1">Box Now API v2 (δεν ελέγχθηκε)</div></div>
+      </div>
+      <p class="cap" style="margin:var(--s3) 0 0">Εμβέλεια: <b>customer:papadopoulos</b> — απομονωμένη.</p>
+    </div>
+  </aside>
+</div></div>
+</section>
+
+<!-- =========== 3 =========== -->
+<section class="screen" id="p3">
+<div class="top"><div class="crumb"><a href="#">Έργα</a><span>›</span><a href="#">Παπαδόπουλος ΑΕ</a><span>›</span><b>B2B portal</b><span class="chip warn" style="margin-left:6px">στον πελάτη · v2</span></div></div>
+<div class="steps">
+  <div class="st done"><span class="k">✓</span><span>Brief &amp; αρχεία<br><span class="who">εσύ</span></span></div>
+  <div class="st done"><span class="k">✓</span><span>Ανάλυση<br><span class="who">analyst</span></span></div>
+  <div class="st now"><span class="k">3</span><span>Πρόταση &amp; mockups<br><span class="who">πελάτης</span></span></div>
+  <div class="st"><span class="k">4</span><span>Διανομή<br><span class="who">orchestrator</span></span></div>
+  <div class="st"><span class="k">5</span><span>Υλοποίηση<br><span class="who">agents</span></span></div>
+</div>
+<div class="body"><div class="wrap grid2">
+  <div>
+    <div class="gate" style="margin-bottom:var(--s4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a3f00" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div style="flex:1"><b>Στάλθηκε 8 Δεκ · περιμένουμε τον πελάτη.</b> <span class="muted">Όταν απαντήσει, κατέγραψε εδώ τι ζήτησε.</span></div>
+      <button class="btn">Υπενθύμιση</button><button class="btn btn-ok">Ο πελάτης αποδέχτηκε ▸</button>
+    </div>
+
+    <h2 class="sec">Η πρόταση <span class="chip out">dg-proposal-builder · .docx</span></h2>
+    <div class="card pad" style="margin-bottom:var(--s4)">
+      <div style="display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s3)">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--b6)" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <div style="flex:1"><div style="font-weight:600">Προταση_B2B_Παπαδόπουλος_v2.docx</div><div class="cap">10 κεφάλαια · 8 DG διαγράμματα · DG crimson + Sisyphus blue</div></div>
+        <button class="btn">Άνοιξε</button><button class="btn btn-p">Στείλε ξανά</button>
+      </div>
+      <div class="lbl" style="margin-bottom:6px">Επιβεβαίωση ανά κεφάλαιο (όπως ζητά το skill)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        <span class="chip ok">Σύνοψη ✓</span><span class="chip ok">Επιχ. πλαίσιο ✓</span><span class="chip ok">Ρόλοι ✓</span><span class="chip ok">Λειτουργίες ✓</span><span class="chip ok">Ροές ✓</span><span class="chip ok">Stack ✓</span><span class="chip ok">Οφέλη ✓</span><span class="chip ok">Φάσεις ✓</span><span class="chip ok">Παραδοχές ✓</span><span class="chip ok">Συμπέρασμα ✓</span>
+      </div>
+    </div>
+
+    <h2 class="sec">Mockups οθονών — μέρος της πρότασης <span class="chip out">ui-ux-designer · DG design system στα admin</span></h2>
+    <div class="card pad" style="margin-bottom:var(--s4)">
+      <div class="mks">
+        <div class="mk"><div class="shot"><div class="hd"><b></b><i style="flex:1"></i><i style="width:30px;background:var(--b)"></i></div><div class="row" style="grid-template-columns:repeat(3,1fr)"><i style="height:44px;background:var(--n0);border:1px solid var(--n20)"></i><i style="height:44px;background:var(--n0);border:1px solid var(--n20)"></i><i style="height:44px;background:var(--n0);border:1px solid var(--n20)"></i></div><i style="width:60%"></i><i style="width:40%"></i></div>
+          <div class="meta"><div style="font-size:13px;font-weight:600">Κατάλογος &amp; απόθεμα</div><div style="display:flex;gap:5px;align-items:center;margin-top:3px"><span class="chip ok">στην πρόταση</span><button class="btn" style="height:24px;margin-left:auto">Άνοιξε</button></div></div></div>
+        <div class="mk"><div class="shot"><div class="hd"><b></b><i style="flex:1"></i></div><i></i><i></i><i style="width:70%"></i><div class="row" style="grid-template-columns:1fr 60px"><span></span><i style="height:16px;background:var(--ok)"></i></div></div>
+          <div class="meta"><div style="font-size:13px;font-weight:600">Καλάθι &amp; παραγγελία</div><div style="display:flex;gap:5px;align-items:center;margin-top:3px"><span class="chip warn">αλλαγή από πελάτη</span><button class="btn" style="height:24px;margin-left:auto">Άνοιξε</button></div></div></div>
+        <div class="mk"><div class="shot"><div class="row" style="grid-template-columns:34px 1fr;height:100%"><i style="height:100%;background:var(--n90)"></i><div class="row" style="align-content:start"><div class="row" style="grid-template-columns:repeat(3,1fr)"><i style="height:24px;background:var(--n0);border:1px solid var(--n20)"></i><i style="height:24px;background:var(--n0);border:1px solid var(--n20)"></i><i style="height:24px;background:var(--n0);border:1px solid var(--n20)"></i></div><i></i><i></i><i></i><i style="width:80%"></i></div></div></div>
+          <div class="meta"><div style="font-size:13px;font-weight:600">Admin: παραγγελίες</div><div style="display:flex;gap:5px;align-items:center;margin-top:3px"><span class="chip ok">στην πρόταση</span><span class="chip out">DG design system</span><button class="btn" style="height:24px;margin-left:auto">Άνοιξε</button></div></div></div>
+      </div>
+      <div style="display:flex;gap:var(--s2);margin-top:var(--s3);align-items:center;flex-wrap:wrap">
+        <button class="btn">＋ Ζήτα mockup για άλλη οθόνη</button>
+        <span class="cap">Πραγματικά HTML mockups που ανοίγουν στον browser. Μπαίνουν στο .docx ως εικόνες και στο <code>02-proposal/mockups/</code>. Κάθε διόρθωση πελάτη τα ξαναφτιάχνει μαζί με την ανάλυση.</span>
+      </div>
+    </div>
+
+    <h2 class="sec">Τι ζήτησε ο πελάτης</h2>
+    <div class="card pad" style="margin-bottom:var(--s3)">
+      <textarea rows="3" placeholder="Γράψε ή επικόλλησε τις διορθώσεις του πελάτη — ο analyst θα ξανακάνει ανάλυση.">Να μπει και επιστροφές προϊόντων. Η εφαρμογή πωλητή να φύγει σε φάση 2. Τιμοκατάλογος ανά ομάδα πελατών, όχι ανά αντιπρόσωπο.</textarea>
+      <div style="display:flex;gap:var(--s2);margin-top:var(--s3);align-items:center">
+        <button class="btn btn-p">Νέα ανάλυση με τις διορθώσεις → v3</button>
+        <span class="cap">Ξαναγράφει ανάλυση + πρόταση + mockup. Οι παλιές εκδόσεις μένουν.</span>
+      </div>
+    </div>
+
+    <h2 class="sec">Εκδόσεις προσφοράς — Word &amp; PDF</h2>
+    <div class="card" style="overflow-x:auto"><div style="min-width:560px">
+    <table>
+      <thead><tr><th style="width:56px">Έκδοση</th><th>Τι άλλαξε</th><th>Κατάσταση</th><th style="width:150px">Αρχεία</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip info">v2</span></td><td><b>Χωρίς online πληρωμή</b><div class="cap">38 ημ · 61% από έτοιμα · 3 mockups</div></td><td><span class="chip warn">εστάλη 8 Δεκ</span></td><td><div style="display:flex;gap:5px"><button class="btn" style="height:26px">.docx</button><button class="btn" style="height:26px">.pdf</button></div></td></tr>
+        <tr><td><span class="chip out">v1</span></td><td>Πρώτη προσφορά<div class="cap">44 ημ · 55% από έτοιμα · 2 mockups</div></td><td><span class="chip out">αντικαταστάθηκε · 5 Δεκ</span></td><td><div style="display:flex;gap:5px"><button class="btn" style="height:26px">.docx</button><button class="btn" style="height:26px">.pdf</button></div></td></tr>
+      </tbody>
+    </table></div></div>
+    <p class="cap" style="margin-top:var(--s2)">Κάθε έκδοση είναι αμετάβλητη: Word + PDF + mockups + η ανάλυση από την οποία βγήκε. Στον πελάτη πάει το PDF· το Word μένει για επεξεργασία. Η αποδοχή δένεται με συγκεκριμένη έκδοση.</p>
+  </div>
+
+  <aside class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Αποδοχή</div>
+      <p class="cap" style="margin:0 0 var(--s3)">Χωρίς καταγραμμένη αποδοχή δεν ξεκινά καμία υλοποίηση.</p>
+      <div class="stack">
+        <div><div class="lbl" style="margin-bottom:3px">Ποιος αποδέχτηκε</div><input type="text" placeholder="όνομα / email"></div>
+        <div><div class="lbl" style="margin-bottom:3px">Πώς</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap"><button class="chip out">Email</button><button class="chip out">Υπογραφή</button><button class="chip out">Προφορικά</button></div></div>
+      </div>
+      <button class="btn btn-ok btn-lg" style="width:100%;margin-top:var(--s4);justify-content:center">Καταγραφή αποδοχής v2</button>
+      <p class="cap" style="margin:var(--s2) 0 0;text-align:center">γράφεται στο <code>02-proposal/acceptance.md</code> + audit log</p>
+    </div>
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Φάκελος έργου</div>
+      <div class="tree">02-proposal/
+├─ v1/ <em>docx · pdf · mockups · feedback</em>
+├─ <b>v2/</b>
+│  ├─ proposal-v2.docx
+│  ├─ proposal-v2.pdf
+│  └─ mockups/ <em>3</em>
+└─ acceptance.md <em>—</em></div>
+    </div>
+  </aside>
+</div></div>
+</section>
+
+<!-- =========== 4 =========== -->
+<section class="screen" id="p4">
+<div class="top"><div class="crumb"><a href="#">Έργα</a><span>›</span><a href="#">Παπαδόπουλος ΑΕ</a><span>›</span><b>B2B portal</b><span class="chip ok" style="margin-left:6px">αποδεκτό v3 · 9 Δεκ</span></div></div>
+<div class="steps">
+  <div class="st done"><span class="k">✓</span><span>Brief &amp; αρχεία<br><span class="who">εσύ</span></span></div>
+  <div class="st done"><span class="k">✓</span><span>Ανάλυση<br><span class="who">analyst</span></span></div>
+  <div class="st done"><span class="k">✓</span><span>Πρόταση &amp; mockups<br><span class="who">πελάτης</span></span></div>
+  <div class="st now"><span class="k">4</span><span>Διανομή<br><span class="who">orchestrator</span></span></div>
+  <div class="st"><span class="k">5</span><span>Υλοποίηση<br><span class="who">agents</span></span></div>
+</div>
+<div class="body"><div class="wrap grid2">
+  <div>
+    <div class="gate" style="margin-bottom:var(--s4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a3f00" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <div style="flex:1"><b>Ο orchestrator προτείνει 9 εργασίες σε 6 ειδικούς.</b> <span class="muted">Με την έγκρισή σου γράφονται στο PMS και ξεκινούν.</span></div>
+      <button class="btn">Αλλαγές</button><button class="btn btn-ok">Έγκριση &amp; εκκίνηση</button>
+    </div>
+
+    <div style="display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s2)">
+      <h2 class="sec" style="margin:0">Κάθε εργασία, σε δύο γλώσσες</h2>
+      <span class="chip out" style="margin-left:auto">εμφάνιση: πελάτη ▾</span>
+    </div>
+    <div class="card" style="overflow-x:auto;margin-bottom:var(--s3)"><div style="min-width:620px">
+    <table>
+      <thead><tr><th style="width:34px"></th><th>Τι θα δει ο πελάτης στο PMS</th><th style="width:30%">Τι πάει στον agent</th><th style="width:70px">Χρόνος</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ag" style="background:#0078D4">PSA</span></td>
+          <td><b>Σχεδιασμός του συστήματος και των ρόλων χρηστών</b><div class="cap">Ορίζουμε πώς συνδέονται portal, SoftOne και αποστολές.</div></td>
+          <td class="cap">ADR + spec ροής παραγγελίας· επιλογή MySQL 8· όρια RBAC ανά αντιπρόσωπο</td><td class="num">~0,5 ημ</td></tr>
+        <tr><td><span class="ag" style="background:#5c5c5c">DB</span></td>
+          <td><b>Δομή δεδομένων: πελάτες, τιμοκατάλογοι, παραγγελίες, επιστροφές</b><div class="cap">Για να κρατάμε σωστά ιστορικό και υπόλοιπα.</div></td>
+          <td class="cap">Prisma schema + migrations· index σε (customerGroup, sku)· soft-delete επιστροφών</td><td class="num">~1 ημ</td></tr>
+        <tr><td><span class="ag" style="background:#107C10">S1</span></td>
+          <td><b>Σύνδεση με το SoftOne για απόθεμα και τιμές</b><div class="cap">Ζωντανά στοιχεία, χωρίς χειροκίνητη ενημέρωση.</div><span class="chip warn" style="margin-top:4px">χρειάζεται έγκριση για εγγραφή στο ERP</span></td>
+          <td class="cap">♻︎ softone-client ως έχει· getBrowserInfo τιμοκαταλόγων ανά ομάδα· read-only μέχρι έγκριση</td><td class="num">~2 ημ</td></tr>
+        <tr><td><span class="ag" style="background:#CA5D00">INT</span></td>
+          <td><b>Αποστολές με Box Now</b><div class="cap">Επιλογή locker και αυτόματο voucher.</div></td>
+          <td class="cap">♻︎ courier adapter + νέος locker picker· idempotency key ανά παραγγελία</td><td class="num">~1,5 ημ</td></tr>
+        <tr><td><span class="ag" style="background:#8A8A8A">UX</span></td>
+          <td><b>Οθόνες παραγγελίας και καλαθιού</b><div class="cap">Θα τις δείτε σε mockup πριν φτιαχτούν.</div></td>
+          <td class="cap">DG design system· ui-ux-pro-max + unslop· mockup πριν την υλοποίηση</td><td class="num">~1 ημ</td></tr>
+        <tr><td><span class="ag" style="background:#106EBE">FE</span></td>
+          <td><b>Το portal των αντιπροσώπων</b><div class="cap">Σύνδεση, κατάλογος, παραγγελία, ιστορικό.</div></td>
+          <td class="cap">Next.js 16 App Router· server components για fetch· DG design system</td><td class="num">~4 ημ</td></tr>
+        <tr style="opacity:.6"><td><span class="ag" style="background:#107C10">QA</span></td>
+          <td><b>Έλεγχος και παράδοση</b><div class="cap">Ανεξάρτητος έλεγχος πριν δείτε το αποτέλεσμα.</div></td>
+          <td class="cap">reviewer ≠ author· tests ροής παραγγελίας &amp; επιστροφής</td><td class="num">~1 ημ</td></tr>
+      </tbody>
+    </table></div></div>
+    <p class="cap">Ο πελάτης βλέπει μόνο την αριστερή στήλη. Η δεξιά μένει στο γραφείο, στο <code>description</code> του task με <code>[agent: …]</code>.</p>
+  </div>
+
+  <aside class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Η ομάδα που προτείνεται</div>
+      <div class="stack">
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#0078D4">PSA</span><div style="flex:1;font-size:13px">architect</div><span class="chip out">strong</span></div>
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#5c5c5c">DB</span><div style="flex:1;font-size:13px">database</div><span class="chip out">mid</span></div>
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#107C10">S1</span><div style="flex:1;font-size:13px">softone</div><span class="chip out">mid</span></div>
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#CA5D00">INT</span><div style="flex:1;font-size:13px">integration</div><span class="chip out">mid</span></div>
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#8A8A8A">UX</span><div style="flex:1;font-size:13px">ui-ux</div><span class="chip out">mid</span></div>
+        <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#107C10">QA</span><div style="flex:1;font-size:13px">qa</div><span class="chip out">mid</span></div>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--n10);margin:var(--s3) 0">
+      <div class="cap">1 strong + 5 mid · ταυτόχρονα το πολύ 3 · σύνολο ~11 ημέρες εργασίας agent</div>
+    </div>
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Με την έγκριση</div>
+      <div class="stack" style="font-size:13px">
+        <div>→ 9 tasks στο PMS, σε γλώσσα πελάτη</div>
+        <div>→ Τοπική βάση MySQL 8 + Prisma</div>
+        <div>→ <code>app/</code> scaffold με DG design system</div>
+        <div>→ Ο architect ξεκινά πρώτος</div>
+      </div>
+      <p class="cap" style="margin:var(--s3) 0 0">Production, deploy και εγγραφές στο ERP παραμένουν κλειδωμένα — χωριστή έγκριση.</p>
+    </div>
+  </aside>
+</div></div>
+</section>
+
+<!-- =========== 5 =========== -->
+<section class="screen" id="p5">
+<div class="top"><div class="crumb"><a href="#">Έργα</a><span>›</span><a href="#">Παπαδόπουλος ΑΕ</a><span>›</span><b>B2B portal</b><span class="chip ok" style="margin-left:6px">σε υλοποίηση</span></div><span class="chip info" style="margin-left:auto">3 agents δουλεύουν τώρα</span></div>
+<div class="steps">
+  <div class="st done"><span class="k">✓</span><span>Brief &amp; αρχεία</span></div>
+  <div class="st done"><span class="k">✓</span><span>Ανάλυση</span></div>
+  <div class="st done"><span class="k">✓</span><span>Πρόταση</span></div>
+  <div class="st done"><span class="k">✓</span><span>Διανομή</span></div>
+  <div class="st now"><span class="k">5</span><span>Υλοποίηση<br><span class="who">agents</span></span></div>
+</div>
+<div class="body"><div class="wrap grid2">
+  <div>
+    <div class="card pad" style="margin-bottom:var(--s4);display:flex;gap:var(--s6);flex-wrap:wrap">
+      <div><div class="num" style="font-size:22px;font-weight:700">3/9</div><div class="cap">ολοκληρωμένα</div></div>
+      <div><div class="num" style="font-size:22px;font-weight:700;color:var(--b)">3</div><div class="cap">σε εξέλιξη</div></div>
+      <div><div class="num" style="font-size:22px;font-weight:700;color:var(--warn)">1</div><div class="cap">περιμένει εσένα</div></div>
+      <div style="margin-left:auto;min-width:200px"><div class="cap" style="margin-bottom:4px">Συνολική πρόοδος έργου</div><div class="bar"><i style="width:42%"></i></div><div class="cap num" style="margin-top:3px">42% · εκτίμηση παράδοσης 6 Ιαν</div></div>
+    </div>
+
+    <h2 class="sec">Ανά agent</h2>
+    <div class="stack">
+      <div class="item" style="border-left:3px solid var(--ok)">
+        <span class="ag" style="background:#0078D4">PSA</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center"><b>principal-software-architect</b><span class="chip ok">ολοκλήρωσε</span></div>
+          <div class="cap">Σχεδιασμός συστήματος και ρόλων · 2 ADR · έγραψε 3 εγγραφές στη μνήμη</div>
+          <div class="bar" style="margin-top:6px"><i style="width:100%;background:var(--ok)"></i></div>
+        </div>
+      </div>
+      <div class="item" style="border-left:3px solid var(--b)">
+        <span class="ag" style="background:#107C10">S1</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center"><b>softone-engineer</b><span class="chip info">δουλεύει</span><span class="cap" style="margin-left:auto">~25′ απομένουν</span></div>
+          <div class="cap">Τιμοκατάλογοι ανά ομάδα πελατών · ♻︎ softone-client ως έχει</div>
+          <div style="display:flex;gap:var(--s2);align-items:center;margin-top:6px"><div class="bar" style="flex:1"><i style="width:70%"></i></div><span class="cap num">70%</span></div>
+          <div class="cap" style="margin-top:4px">τώρα: χαρτογράφηση MTRL → κατάλογος· επόμενο: cache 15′</div>
+        </div>
+      </div>
+      <div class="item" style="border-left:3px solid var(--warn)">
+        <span class="ag" style="background:#CA5D00">INT</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center"><b>integration-engineer</b><span class="chip warn">σε ερώτηση</span></div>
+          <div class="cap">Box Now: «Έχουμε λογαριασμό sandbox ή να δουλέψω με mock;»</div>
+          <div style="display:flex;gap:var(--s2);margin-top:6px"><input type="text" placeholder="Απάντησε…" style="flex:1;height:28px;padding:0 var(--s2)"><button class="btn" style="height:28px">Στείλε</button></div>
+        </div>
+      </div>
+      <div class="item" style="border-left:3px solid var(--b)">
+        <span class="ag" style="background:#8A8A8A">UX</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center"><b>ui-ux-designer</b><span class="chip info">δουλεύει</span><span class="cap" style="margin-left:auto">mockup έτοιμο σε ~10′</span></div>
+          <div class="cap">Οθόνες παραγγελίας · DG design system · θα ζητήσει έγκριση mockup</div>
+          <div style="display:flex;gap:var(--s2);align-items:center;margin-top:6px"><div class="bar" style="flex:1"><i style="width:45%"></i></div><span class="cap num">45%</span></div>
+        </div>
+      </div>
+      <div class="item" style="opacity:.55">
+        <span class="ag" style="background:#106EBE">FE</span>
+        <div style="flex:1"><div><b>frontend-engineer</b> <span class="chip out">περιμένει</span></div><div class="cap">Ξεκινά όταν εγκριθεί το mockup</div></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="stack" style="gap:var(--s4)">
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Τι βλέπει ο πελάτης</div>
+      <div class="stack" style="font-size:13px">
+        <div style="display:flex;gap:var(--s2)"><span class="chip ok">✓</span><div style="flex:1">Σχεδιασμός συστήματος και ρόλων</div></div>
+        <div style="display:flex;gap:var(--s2)"><span class="chip ok">✓</span><div style="flex:1">Δομή δεδομένων</div></div>
+        <div style="display:flex;gap:var(--s2)"><span class="chip info">…</span><div style="flex:1">Σύνδεση με το SoftOne</div></div>
+        <div style="display:flex;gap:var(--s2)"><span class="chip info">…</span><div style="flex:1">Οθόνες παραγγελίας</div></div>
+      </div>
+      <p class="cap" style="margin:var(--s3) 0 0">Καμία τεχνική λεπτομέρεια, κανένα όνομα agent.</p>
+    </div>
+    <div class="card pad">
+      <div class="lbl" style="margin-bottom:var(--s2)">Τι κέρδισε η μνήμη</div>
+      <div class="stack" style="font-size:13px">
+        <div style="display:flex;gap:var(--s2)"><span class="chip ok">νέο</span><div style="flex:1">order→FINDOC mapper <b>v2</b> (B2B τιμοκατάλογοι)<div class="cap">διαθέσιμο σε όλα τα έργα</div></div></div>
+        <div style="display:flex;gap:var(--s2)"><span class="chip ok">νέο</span><div style="flex:1">Box Now locker picker<div class="cap">μπήκε στον courier adapter</div></div></div>
+        <div style="display:flex;gap:var(--s2)"><span class="chip warn">ουρά</span><div style="flex:1">3 εγγραφές περιμένουν επαλήθευση</div></div>
+      </div>
+    </div>
+  </aside>
+</div></div>
+</section>
+
+<script>
+const btns=[...document.querySelectorAll('.picker button')];
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));window.scrollTo(0,0);});
+</script>
+</body></html>

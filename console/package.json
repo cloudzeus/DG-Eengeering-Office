@@ -8,7 +8,8 @@
     "start": "next start -H 127.0.0.1 -p 4600",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "ingest": "node --env-file=.env.local scripts/ingest-memory.mjs"
+    "ingest": "node --env-file=.env.local scripts/ingest-memory.mjs && node --env-file=.env.local scripts/catalog-skills.mjs",
+    "ingest:skills": "node --env-file=.env.local scripts/catalog-skills.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

@@ -71,8 +71,8 @@ export default function FolderBrowser({ folders }: { folders: Folder[] }) {
             <button key={f.repo} onClick={() => pick(f)} className={`w-full text-left px-3 py-2 border-b border-neutral-8 hover:bg-neutral-6 ${sel?.repo === f.repo ? 'bg-info-50' : ''}`}>
               <div className="text-body-sm font-semibold truncate">{f.repo}</div>
               <div className="flex gap-1.5 mt-0.5">
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${f.analyzed ? 'bg-success-50 text-success-500' : 'bg-neutral-8 text-neutral-60'}`}>{f.analyzed ? '✓ μνήμη' : 'όχι ανάλυση'}</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${f.pmsId ? 'bg-info-50 text-sisyphus-500' : 'bg-neutral-8 text-neutral-60'}`}>{f.pmsId ? '🔗 PMS' : 'χωρίς PMS'}</span>
+                <span className={`text-[length:var(--fs-10)] px-1.5 py-0.5 rounded-full ${f.analyzed ? 'bg-success-50 text-success-500' : 'bg-neutral-8 text-neutral-60'}`}>{f.analyzed ? '✓ μνήμη' : 'όχι ανάλυση'}</span>
+                <span className={`text-[length:var(--fs-10)] px-1.5 py-0.5 rounded-full ${f.pmsId ? 'bg-info-50 text-sisyphus-500' : 'bg-neutral-8 text-neutral-60'}`}>{f.pmsId ? '🔗 PMS' : 'χωρίς PMS'}</span>
               </div>
             </button>
           ))}

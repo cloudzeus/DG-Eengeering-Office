@@ -1,7 +1,8 @@
 // Project analyst: the Principal Architect persona via the Claude API, with reusable
 // knowledge auto-injected from local pgvector RAG (so you don't re-describe Box Now etc.).
-import { search, upsertChunk } from './rag.mjs';
+import { search, recall, upsertChunk } from './rag.mjs';
 import fs from 'node:fs';
+import { customerNeeds, appendixText } from './customer-needs.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -42,26 +43,45 @@ async function claude(system, user, maxTokens = 16000) {
 
 const SYSTEM = `Είσαι ο Principal Software Architect του DG Engineering Office (solo engineer, DGsoft).
 House stack: Next.js 16 App Router + React 19 + TypeScript, Tailwind + shadcn/DG design system,
-Prisma. DB: MySQL 8 default· PostgreSQL (+pgvector) για multi-tenant SaaS/analytics/RAG. Auth:
+Prisma. DB: ΠΑΝΤΑ PostgreSQL σε νέα έργα (υπάρχον έργο κρατά τη βάση που ήδη έχει). Auth:
 Microsoft Entra/Azure AD (Auth.js) ή better-auth. Deploy: Docker + Coolify, Cloudflare, Bunny CDN,
 Mailgun. Integrations: SoftOne ERP (two-step login→authenticate, win1253), Microsoft Graph, AADE,
 Viva/Klarna, couriers (ELTA/ACS/DHL/Geniki/Box Now).
 Σου δίνεται περιγραφή νέου έργου + ΣΧΕΤΙΚΑ ΕΠΑΝΑΧΡΗΣΙΜΟΠΟΙΗΣΙΜΑ από την εταιρική μνήμη. ΧΡΗΣΙΜΟΠΟΙΗΣΕ
 τα υπάρχοντα components αντί να σχεδιάσεις νέα· μην ξαναπεριγράφεις ό,τι υπάρχει ήδη.
+Σου δίνεται και ο ΚΑΤΑΛΟΓΟΣ ΕΤΟΙΜΩΝ: κάθε διασύνδεση/κομμάτι που έχουμε ήδη φτιάξει και σε ποια έργα. ΚΑΝΟΝΑΣ: για ΚΑΘΕ ανάγκη
+του έργου που καλύπτεται από τον κατάλογο (login/ρόλοι, email, αρχεία/εικόνες, ERP, courier, πληρωμή, ΑΦΜ, AI κ.λπ.) βάλε εγγραφή στο
+"reused" με name = το [id] του καταλόγου και source = το έργο από το οποίο θα παρθεί. ΜΗΝ προτείνεις να φτιαχτεί από την αρχή κάτι που
+είναι στον κατάλογο. Στο "newComponents" μπαίνει ΜΟΝΟ ό,τι είναι πραγματικά νέο για αυτό το έργο.
 Απάντησε ΑΥΣΤΗΡΑ με JSON (ελληνικά στα κείμενα):
-{"summary": string, "architecture": string, "dbChoice": "mysql"|"postgres", "reused": [{"name": string, "why": string}],
+{"summary": string, "architecture": string, "dbChoice": "mysql"|"postgres", "reused": [{"name": string, "why": string, "source": string}],
  "newComponents": [string], "integrations": [string], "openQuestions": [string], "risks": [string], "confidence": number}`;
 
+/** The owner's fixed rules for every new project (registry/components/house-rules.md). */
+export function houseRules() {
+  try { return fs.readFileSync(path.join(OFFICE, 'registry/components/house-rules.md'), 'utf8').trim(); } catch { return ''; }
+}
+
+/** Every integration / building block already built, one line each — always given to the analyst (not left to RAG top-k). */
+export function catalogContext() {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(OFFICE, 'registry/components/integrations-catalog.json'), 'utf8'));
+    const fam = c.families.map((f) => `- [${f.id}] ${f.name} — σε ${f.count} έργα: ${f.repos.slice(0, 4).map((r) => r.repo).join(', ') || '—'}${f.skill ? ` · έτοιμο skill: ${f.skill}` : ''}${f.ready ? ` · ΕΤΟΙΜΟ ΚΟΜΜΑΤΙ v${f.version || '?'} (${f.status})` : ''}${f.offer?.text ? ` · ΤΑΙΡΙΑΖΕΙ όταν το έργο έχει: ${f.offer.when.replace(/\|/g, ', ')}` : ''}`).join('\n');
+    const ds = (c.designSystems || []).map((d) => `- ${d.name}${d.use ? ` — ${d.use}` : ''}${d.components.length ? ` · έτοιμα components: ${d.components.join(', ')}` : ''}${d.tokens ? ' · tokens' : ''}`).join('\n');
+    return houseRules() + '\n\nΚΑΤΑΛΟΓΟΣ:\n' + fam + (ds ? `\n\nDESIGN SYSTEMS (skills — χρησιμοποίησέ τα, μην γράφεις components/tokens από την αρχή· ό,τι λείπει: shadcn/ui):\n${ds}` : '');
+  } catch { return houseRules() + '\n\n(ο κατάλογος δεν έχει χτιστεί — τρέξε scripts/indexing/build-integrations-catalog.mjs)'; }
+}
+
 /** Analyze a new project description. prior+feedback → refine the previous analysis. */
-export async function analyzeProject({ description, feedback = null, prior = null }) {
-  const hits = await search(description + (feedback ? '\n' + feedback : ''), 6);
+export async function analyzeProject({ description, feedback = null, prior = null, scope = /** @type {string | null} */ (null) }) {
+  const { recallId, hits } = await recall(description + (feedback ? '\n' + feedback : ''), { k: 6, scope, purpose: 'project' });
   const reuseCtx = hits.map((h) => `- ${h.title} (${Math.round(h.score * 100)}%): ${h.body.slice(0, 160)}`).join('\n') || '(κανένα)';
-  let user = `ΠΕΡΙΓΡΑΦΗ ΕΡΓΟΥ:\n${description}\n\nΣΧΕΤΙΚΑ ΕΠΑΝΑΧΡΗΣΙΜΟΠΟΙΗΣΙΜΑ (εταιρική μνήμη):\n${reuseCtx}`;
+  let user = `ΠΕΡΙΓΡΑΦΗ ΕΡΓΟΥ:\n${description}\n\nΣΧΕΤΙΚΑ ΕΠΑΝΑΧΡΗΣΙΜΟΠΟΙΗΣΙΜΑ (εταιρική μνήμη):\n${reuseCtx}\n\nΚΑΤΑΛΟΓΟΣ ΕΤΟΙΜΩΝ (όλα όσα έχουμε ήδη φτιάξει):\n${catalogContext()}`;
   if (prior && feedback) user += `\n\nΠΡΟΗΓΟΥΜΕΝΗ ΑΝΑΛΥΣΗ:\n${JSON.stringify(prior)}\n\nΑΝΑΤΡΟΦΟΔΟΤΗΣΗ (διόρθωσε ανάλογα):\n${feedback}`;
   user += `\n\nΑπάντησε με το JSON.`;
   const raw = await claude(SYSTEM, user, 16000);
   const parsed = parseJsonLoose(raw);
-  return { ...parsed, reuseHits: hits.map((h) => ({ title: h.title, score: h.score })) };
+  return { ...parsed, recallId, reuseHits: hits.map((h) => ({ title: h.title, score: h.score })) };
 }
 
 const AGENTS = ['principal-software-architect', 'backend-engineer', 'frontend-engineer', 'database-engineer', 'integration-engineer', 'softone-engineer', 'ui-ux-designer', 'devops-engineer', 'qa-testing-engineer', 'ai-engineer', 'cybersecurity-engineer', 'technical-documentation-engineer'];
@@ -76,16 +96,16 @@ export async function decomposeProject({ description, analysis }) {
 }
 
 /** A specialist agent drafts an implementation plan for its task (persona + RAG reuse). */
-export async function planTask({ task, description, analysis }) {
+export async function planTask({ task, description, analysis, qa = '', scope = /** @type {string | null} */ (null) }) {
   const persona = agentPersona(task.agent);
-  const hits = await search(`${task.title}\n${task.scope}`, 5);
+  const { recallId, hits } = await recall(`${task.title}\n${task.scope}`, { k: 5, scope, purpose: 'task' }); // με scope φαίνονται και οι εγκεκριμένες αποφάσεις αυτού του έργου
   const reuse = hits.map((h) => `- ${h.title}: ${h.body.slice(0, 150)}`).join('\n') || '(κανένα)';
   const sys = persona + `\n\n---\nΒγάλε ΣΧΕΔΙΟ ΥΛΟΠΟΙΗΣΗΣ για το task σου (ΟΧΙ εκτέλεση). Χρησιμοποίησε τα διαθέσιμα reusables· μην ξαναγράφεις ό,τι υπάρχει. Απάντησε ΑΥΣΤΗΡΑ με JSON:
 {"steps":[string], "files":[{"path": string, "action": "create"|"modify", "what": string}], "reused":[string], "codeSketch": string, "risks":[string]}`;
   const stack = [(analysis.frameworks || []).join(', '), (analysis.databases || []).join(', ')].filter(Boolean).join(' | ');
   const dbLine = analysis.dbChoice ? `ΒΑΣΗ: ${analysis.dbChoice} (ΧΡΗΣΙΜΟΠΟΙΗΣΕ ΑΥΤΗΝ, όχι άλλη)` : 'ΒΑΣΗ: ανίχνευσε από το stack — ΜΗΝ υποθέσεις MySQL αν το stack λέει Postgres';
-  const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ: ${analysis.summary || ''}\n${stack ? `STACK: ${stack}\n` : ''}${analysis.architecture ? `ΑΡΧΙΤΕΚΤΟΝΙΚΗ: ${analysis.architecture}\n` : ''}${(analysis.integrations || []).length ? `INTEGRATIONS: ${analysis.integrations.join(', ')}\n` : ''}${dbLine}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΒάσισε το σχέδιο στο ΠΡΑΓΜΑΤΙΚΟ stack του έργου. Δώσε το JSON σχέδιο.`;
-  return parseJsonLoose(await claude(sys, user, 14000));
+  const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ: ${analysis.summary || ''}\n${stack ? `STACK: ${stack}\n` : ''}${analysis.architecture ? `ΑΡΧΙΤΕΚΤΟΝΙΚΗ: ${analysis.architecture}\n` : ''}${(analysis.integrations || []).length ? `INTEGRATIONS: ${analysis.integrations.join(', ')}\n` : ''}${dbLine}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΚΑΤΑΛΟΓΟΣ ΕΤΟΙΜΩΝ (μην ξαναγράψεις ό,τι υπάρχει εδώ):\n${catalogContext()}\n\nΒάσισε το σχέδιο στο ΠΡΑΓΜΑΤΙΚΟ stack του έργου. Δώσε το JSON σχέδιο.`;
+  return { ...parseJsonLoose(await claude(sys, qa ? `${user}\n\n${qa}` : user, 14000)), recallId };
 }
 
 // ---- New-project flow: simple design + customer proposal, and a ui/ux mockup ----
@@ -94,10 +114,16 @@ export async function customerProposal({ description, analysis, feedback = null 
   const sys = `Είσαι senior solution designer του DG. Φτιάξε ΑΠΛΗ πρόταση για τον ΠΕΛΑΤΗ (όχι τεχνική ορολογία). Απάντησε ΑΥΣΤΗΡΑ με JSON (ελληνικά):
 {"design":[string],  // τι θα φτιαχτεί, απλά, 4-7 σημεία
  "proposalText": string,  // ευγενικό κείμενο προς τον πελάτη, έτοιμο για email
- "estimateDays": number, "readyPct": number, "dbChoice":"mysql"|"postgres", "phases":[string]}`;
+ "estimateDays": number, "readyPct": number, "dbChoice":"mysql"|"postgres", "phases":[string]}
+Αν σου δοθούν ΕΤΟΙΜΑ ΚΟΜΜΑΤΙΑ: γράψε στο proposalText, με απλά λόγια, τι κερδίζει ο πελάτης από το καθένα και ότι είναι ήδη έτοιμο (και δοκιμασμένο, όπου το λέει), άρα λιγότερος χρόνος και ρίσκο. Όσα έχουν σήμανση ΠΡΟΑΙΡΕΤΙΚΟ πρότεινέ τα ως επιπλέον δυνατότητα που μπορεί να δεχτεί ή όχι. Μην εφεύρεις δυνατότητες πέρα από όσα γράφει το κείμενο κάθε κομματιού.
+ΜΗΝ γράψεις λίστα κωδικών ή στοιχείων πρόσβασης: προστίθεται αυτόματα παράρτημα στο τέλος. Αν υπάρχει παράρτημα, κλείσε με μία πρόταση που παραπέμπει σε αυτό.`;
+  let catalog = { families: [] }; try { catalog = JSON.parse(fs.readFileSync(path.join(OFFICE, 'registry/components/integrations-catalog.json'), 'utf8')); } catch { /* χωρίς κατάλογο: πρόταση χωρίς παράρτημα */ }
+  const needs = customerNeeds(analysis, catalog, description), appendix = appendixText(needs);
   let user = `ΑΙΤΗΜΑ:\n${description}\n\nΤΕΧΝΙΚΗ ΑΝΑΛΥΣΗ (για context, μην την αντιγράψεις):\n${JSON.stringify(analysis).slice(0, 4000)}`;
+  if (needs.parts.length) user += `\n\nΕΤΟΙΜΑ ΚΟΜΜΑΤΙΑ:\n${needs.parts.map((p) => { const o = needs.offers.find((x) => x.skill === p.skill); return `- ${p.name}${p.tested ? ' (δοκιμασμένο)' : ''}${p.picked ? '' : ' · ΠΡΟΑΙΡΕΤΙΚΟ'}${o ? `: ${o.text}` : ''}`; }).join('\n')}\n\nΠΑΡΑΡΤΗΜΑ ΚΩΔΙΚΩΝ: ${appendix ? 'υπάρχει' : 'δεν χρειάζεται'}`;
   if (feedback) user += `\n\nΔΙΟΡΘΩΣΗ ΑΠΟ ΕΜΕΝΑ (εφάρμοσέ την):\n${feedback}`;
-  return parseJsonLoose(await claude(sys, user, 6000));
+  const out = parseJsonLoose(await claude(sys, user, 6000));
+  return { ...out, proposalText: appendix ? `${out.proposalText}\n\n${appendix}` : out.proposalText, readyParts: needs.parts, offers: needs.offers, appendix: needs.items };
 }
 
 /** ui/ux agent: a self-contained HTML mockup of the key screen (ui-ux-pro-max + unslop + DG design). */
@@ -107,7 +133,7 @@ export async function generateMockup({ description, analysis, feedback = null })
 Αρχές (ui-ux-pro-max + unslop): καθαρό, κατανοητό, ΟΧΙ AI-looking — χωρίς purple gradients, glows, gradient text, emoji-labels, uppercase tracked badges. Χρώμα με νόημα.
 DG design system: DG Red #E31E2A (brand μόνο), Sisyphus Blue #0078D4 (CTA/links), warm neutrals (όχι ψυχρά γκρι), Segoe UI/Inter, κάρτες radius 8px, Fluent two-layer σκιές, fluid τυπογραφία. Ελληνικό UI. Dark-mode tokens με prefers-color-scheme.
 Επίστρεψε ΜΟΝΟ HTML (ξεκινά με <!doctype html>), χωρίς markdown/εξηγήσεις.`;
-  let user = `ΕΡΓΟ:\n${description}\n\nΠΕΡΙΛΑΜΒΑΝΕΙ: ${analysis.summary || ''}\nIntegrations: ${(analysis.integrations || []).join(', ')}`;
+  let user = `ΕΡΓΟ:\n${description}\n\nΠΕΡΙΛΑΜΒΑΝΕΙ: ${analysis.summary || ''}\nIntegrations: ${(analysis.integrations || []).join(', ')}\n\n${houseRules()}\n\n${catalogContext().split('\n\n').find((b) => b.startsWith('DESIGN SYSTEMS')) || ''}`;
   if (feedback) user += `\n\nΔΙΟΡΘΩΣΗ UI:\n${feedback}`;
   let html = await claude(sys, user, 16000);
   html = html.replace(/```html\s*/gi, '').replace(/```\s*$/g, '').trim();
@@ -160,7 +186,7 @@ export async function ingestFolderReport(report) {
 
 /** Compare implementations of the same component/pattern across repos and pick the best. */
 export async function compareComponents({ component }) {
-  const hits = await search(component, 8);
+  const hits = await search(component, 8, null, 'reuse');
   const ctx = hits.map((h) => `[${h.kind}] ${h.title} (${Math.round(h.score * 100)}%): ${h.body.slice(0, 320)}`).join('\n\n') || '(καμία εγγραφή)';
   const sys = `Είσαι ο Principal Architect του DG Engineering Office. Σου δίνονται αποσπάσματα από την εταιρική μνήμη για ένα component/pattern που μπορεί να υπάρχει σε πολλά projects. Σύγκρινε τις υλοποιήσεις, αξιολόγησε και διάλεξε την ΚΑΛΥΤΕΡΗ (canonical), με βάση τους house κανόνες (π.χ. SoftOne two-step > one-step, webhooks fail-closed, no committed secrets). Απάντησε ΑΥΣΤΗΡΑ με JSON:
 {"component": string, "implementations":[{"where": string, "pros":[string], "cons":[string], "score": number}], "best": string, "why": string, "recommendation": string}`;

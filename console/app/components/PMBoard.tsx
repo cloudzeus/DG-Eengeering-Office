@@ -41,7 +41,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
     if (!sel) return; setBusy('plan');
     if (feedback) setThread((x) => [...x, { who: 'me', text: feedback }]);
     try {
-      const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback, repo }) });
+      const r = await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'plan', title: sel.title, scope: sel.description, agent: sel.agent, feedback, repo, pmsId, taskId: sel.id }) });
       const d = await r.json();
       if (d.error) setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα: ' + d.error }]);
       else {
@@ -49,7 +49,8 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
         const lead = d.plan.reused?.length
           ? `♻︎ Βρήκα reuse: ${d.plan.reused.slice(0, 2).join(', ')}. Σχέδιο ${n} βημάτων — δεν ξαναγράφω ό,τι υπάρχει.`
           : `Σχέδιο υλοποίησης — ${n} βήματα.`;
-        setThread((x) => [...x, { who: 'agent', text: lead, plan: d.plan }]);
+        const q = d.qa, qaLine = q && (q.answered || q.open) ? `\nΔιάβασα από το PMS ${q.answered} ${q.answered === 1 ? 'απαντημένη ερώτηση' : 'απαντημένες ερωτήσεις'}${q.open ? ` και ${q.open} ${q.open === 1 ? 'ανοιχτή' : 'ανοιχτές'} (δεν υπέθεσα την απάντηση)` : ''}.${q.proposed ? ` ${q.proposed === 1 ? 'Μία απόφαση περιμένει' : `${q.proposed} αποφάσεις περιμένουν`} την έγκρισή σου στο «Τι έμαθε το γραφείο».` : ''}` : '';
+        setThread((x) => [...x, { who: 'agent', text: lead + qaLine, plan: d.plan }]);
       }
     } catch { setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα δικτύου' }]); }
     setReply(''); setBusy(null);
@@ -58,9 +59,10 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
   async function approve() {
     if (!sel) return; setBusy('approve');
     try {
-      await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'start', taskId: sel.id }) });
+      const last = [...thread].reverse().find((m) => m.plan)?.plan; // το σχέδιο που εγκρίνεις είναι το τελευταίο
+      const d = await (await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'start', taskId: sel.id, recallId: last?.recallId, reused: last?.reused }) })).json();
       setTasks((t) => t.map((x) => x.id === sel.id ? { ...x, status: 'in_progress' } : x));
-      setThread((x) => [...x, { who: 'agent', text: '▶ Ξεκίνησε (in_progress) στο PMS.' }]);
+      setThread((x) => [...x, { who: 'agent', text: `▶ Ξεκίνησε (in_progress) στο PMS.${d.credited ? ` Σημείωσα ότι ${d.credited === 1 ? 'μία γνώση από τη μνήμη βοήθησε' : `${d.credited} γνώσεις από τη μνήμη βοήθησαν`} σε αυτό το σχέδιο.` : ''}` }]);
     } catch { setMsg('Σφάλμα start'); }
     setBusy(null);
   }
@@ -95,8 +97,8 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
                     <button key={t.id} onClick={() => open(t)} className={`text-left bg-neutral-0 border rounded-lg shadow-fluent-2 p-2.5 ${sel?.id === t.id ? 'border-sisyphus-500 ring-1 ring-sisyphus-500' : 'border-neutral-16'}`}>
                       <div className="text-body-sm font-semibold mb-1.5 leading-tight">{t.title}</div>
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="grid place-items-center w-5 h-5 rounded text-white text-[9px] font-bold" style={{ background: color(t.agent) }}>{ini(t.agent)}</span>
-                        {t.part && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-info-50 text-sisyphus-500">{t.part}</span>}
+                        <span className="grid place-items-center w-5 h-5 rounded text-white text-[length:var(--fs-9)] font-bold" style={{ background: color(t.agent) }}>{ini(t.agent)}</span>
+                        {t.part && <span className="text-[length:var(--fs-10)] px-1.5 py-0.5 rounded-full bg-info-50 text-sisyphus-500">{t.part}</span>}
                       </div>
                     </button>
                   ))}
@@ -112,7 +114,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
       {sel && (
         <aside className="bg-neutral-2 border-l border-neutral-16 flex flex-col overflow-hidden">
           <div className="p-3 border-b border-neutral-16 flex items-start gap-2">
-            <span className="grid place-items-center w-7 h-7 rounded text-white text-[10px] font-bold shrink-0" style={{ background: color(sel.agent) }}>{ini(sel.agent)}</span>
+            <span className="grid place-items-center w-7 h-7 rounded text-white text-[length:var(--fs-10)] font-bold shrink-0" style={{ background: color(sel.agent) }}>{ini(sel.agent)}</span>
             <div className="min-w-0"><div className="font-semibold text-body-sm">{sel.title}</div><div className="text-caption text-neutral-60">{sel.agent || 'agent'} · {sel.status}</div></div>
             <button onClick={() => setSel(null)} className="ml-auto text-neutral-60 text-caption">✕</button>
           </div>
@@ -125,9 +127,9 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
                 {m.plan && <div className="bg-neutral-6 border border-neutral-16 rounded-lg p-2.5 mt-1.5 text-caption">
                   {m.plan.reused?.length > 0 && <div className="flex flex-wrap gap-1 mb-2">{m.plan.reused.map((r: string, j: number) => <span key={j} className="bg-success-50 text-success-500 rounded-full px-2 py-0.5">♻︎ {r}</span>)}</div>}
                   {m.plan.steps?.length > 0 && <ol className="list-decimal pl-4 space-y-1 mb-2 max-h-56 overflow-auto">{m.plan.steps.map((s: string, j: number) => <li key={j} className="leading-snug">{s}</li>)}</ol>}
-                  {m.plan.files?.length > 0 && <div className="flex flex-wrap gap-1 mb-1">{m.plan.files.map((f: any, j: number) => <span key={j} className="bg-neutral-0 border border-neutral-16 rounded px-1.5 py-0.5 font-mono text-[10px]">📄 {typeof f === 'string' ? f : f.path}</span>)}</div>}
+                  {m.plan.files?.length > 0 && <div className="flex flex-wrap gap-1 mb-1">{m.plan.files.map((f: any, j: number) => <span key={j} className="bg-neutral-0 border border-neutral-16 rounded px-1.5 py-0.5 font-mono text-[length:var(--fs-10)]">📄 {typeof f === 'string' ? f : f.path}</span>)}</div>}
                   {m.plan.risks?.length > 0 && <div className="text-danger-500 mt-1">⚠ {m.plan.risks.slice(0, 3).join(' · ')}</div>}
-                  {m.plan.codeSketch && <details className="mt-1.5"><summary className="cursor-pointer text-neutral-60">Code sketch</summary><pre className="whitespace-pre-wrap text-[10.5px] bg-neutral-0 border border-neutral-16 rounded p-2 mt-1 max-h-60 overflow-auto">{m.plan.codeSketch}</pre></details>}
+                  {m.plan.codeSketch && <details className="mt-1.5"><summary className="cursor-pointer text-neutral-60">Code sketch</summary><pre className="whitespace-pre-wrap text-[length:var(--fs-10-5)] bg-neutral-0 border border-neutral-16 rounded p-2 mt-1 max-h-60 overflow-auto">{m.plan.codeSketch}</pre></details>}
                 </div>}
               </div>
             ))}

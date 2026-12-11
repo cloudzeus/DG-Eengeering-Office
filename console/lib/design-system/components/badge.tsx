@@ -48,7 +48,7 @@ export function Badge({
  */
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-xs text-[11px] font-semibold bg-neutral-6 text-neutral-70 border border-neutral-10">
+    <span className="inline-flex items-center px-2 py-0.5 rounded-xs text-[length:var(--fs-11)] font-semibold bg-neutral-6 text-neutral-70 border border-neutral-10">
       #{children}
     </span>
   );

@@ -4,6 +4,9 @@ import path from 'node:path';
 import { planTask } from '@/lib/analyst.mjs';
 import { callTool } from '@/lib/dgproject-mcp.mjs';
 import { appendAudit } from '@/lib/audit';
+import { creditUsed } from '@/lib/rag.mjs';
+import { projectQa, proposeQa } from '@/lib/pms-qa.mjs';
+import { qaContext, qaScope } from '@/lib/pms-qa-core.mjs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,12 +31,17 @@ export async function POST(req: NextRequest) {
   try {
     if (b.action === 'plan') {
       const analysis = projectAnalysis(b.repo || '', b.title);
+      // Ό,τι ρωτήθηκε και απαντήθηκε στο PMS για αυτή την εργασία ή προς τον πελάτη: ο βοηθός το διαβάζει πριν σχεδιάσει,
+      // και οι απαντημένες μπαίνουν στην ουρά έγκρισης για να μείνουν στη μνήμη του έργου.
+      const qa = b.pmsId ? await projectQa({ pmsId: b.pmsId, tasks: b.taskId ? [{ id: b.taskId, title: b.title }] : [] }) : [];
+      const learned = qa.length && b.repo ? await proposeQa(qa, { repo: b.repo, projectName: b.projectName || b.repo }).catch(() => null) : null;
       const plan = await planTask({
+        qa: qaContext(qa, b.taskId || null), scope: b.repo ? qaScope(b.repo) : null,
         task: { agent: b.agent || 'principal-software-architect', title: b.title, scope: b.scope || '' },
         description: b.feedback ? `${b.scope}\n\nΑνατροφοδότηση: ${b.feedback}` : (b.scope || b.title),
         analysis: analysis as any,
       });
-      return Response.json({ plan });
+      return Response.json({ plan, qa: { answered: qa.filter((q) => q.answer).length, open: qa.filter((q) => !q.answer).length, proposed: learned?.proposed ?? 0 } });
     }
     if (b.action === 'feed') {
       const feed = await callTool('get_task_feed', { task_id: b.taskId }).catch(() => []);
@@ -46,8 +54,10 @@ export async function POST(req: NextRequest) {
     }
     if (b.action === 'start') {
       await callTool('start_task', { task_id: b.taskId });
+      // Η έγκριση του σχεδίου είναι το σήμα: «βοήθησε» παίρνει μόνο ό,τι από τη μνήμη μπήκε στο σχέδιο με το όνομά του.
+      const credited = b.recallId ? await creditUsed(b.recallId, b.reused || []).catch(() => 0) : 0;
       appendAudit({ agent: 'console-operator', action: 'task-start', target: b.taskId });
-      return Response.json({ ok: true });
+      return Response.json({ ok: true, credited });
     }
     return Response.json({ error: 'unknown action' }, { status: 400 });
   } catch (e) { return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 }); }

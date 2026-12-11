@@ -23,7 +23,10 @@ export async function POST(req: NextRequest) {
   try {
     try { execFileSync('docker', ['exec', CONTAINER, 'createdb', '-U', PG_USER, db], { encoding: 'utf8' }); }
     catch (e: any) { const out = `${e?.stdout || ''}${e?.stderr || ''}`; if (!/already exists/i.test(out)) throw new Error(out.slice(0, 200) || 'createdb failed'); }
-    setEnvKey(folder, 'DATABASE_URL', `postgresql://${PG_USER}:${PG_PASS}@${PG_HOSTPORT}/${db}`);
+    const url = `postgresql://${PG_USER}:${PG_PASS}@${PG_HOSTPORT}/${db}`;
+    // Τοπικά δεν υπάρχει PgBouncer: και τα δύο δείχνουν στην ίδια βάση. Στην παραγωγή DATABASE_URL = PgBouncer (?pgbouncer=true), DIRECT_URL = PostgreSQL.
+    setEnvKey(folder, 'DATABASE_URL', url);
+    setEnvKey(folder, 'DIRECT_URL', url);
     appendAudit({ agent: 'console-operator', action: 'db-create-local', target: b.repo, scope: db });
     return Response.json({ ok: true, db });
   } catch (e) { return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 }); }

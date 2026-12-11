@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { upsertChunk, clearManaged, count, search } from '../lib/rag.mjs';
+import { reindexLessons } from '../lib/lessons.mjs';
 
 const OFFICE = process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..');
 const read = (rel) => { try { return fs.readFileSync(path.join(OFFICE, rel), 'utf8'); } catch { return null; } };
@@ -91,6 +92,7 @@ for (const root of KN_ROOTS) {
 }
 console.log(`\n+${cm} CLAUDE.md files (deduped)`);
 
+try { console.log(`\n+ ${await reindexLessons()} εγκεκριμένα μαθήματα`); } catch { /* ο πίνακας μαθημάτων δεν υπάρχει ακόμη */ }
 console.log(`\nStored ${n} chunks (db count=${await count()}).`);
 
 // quick self-check

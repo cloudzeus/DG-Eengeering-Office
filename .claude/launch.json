@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "console",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "console",
+        "run",
+        "dev"
+      ],
+      "port": 4600
+    },
+    {
+      "name": "shelldemo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/claude-501/s/022518890873/scratchpad/shelldemo",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "4610"
+      ],
+      "port": 4610
+    }
+  ]
+}

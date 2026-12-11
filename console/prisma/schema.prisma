@@ -27,3 +27,58 @@ model MemoryChunk {
 
   @@index([kind])
 }
+
+/// Μία ανάκληση: τι ζητήθηκε από τη μνήμη, για ποια δουλειά, και αν τελικά βοήθησε.
+model MemoryRecall {
+  id        String            @id @default(cuid())
+  query     String            @db.Text
+  purpose   String // search | project | task | reuse | ...
+  scope     String?
+  outcome   String? // helped | not · null = δεν ξέρουμε ακόμη
+  createdAt DateTime          @default(now())
+  decidedAt DateTime?
+  hits      MemoryRecallHit[]
+
+  @@index([createdAt])
+}
+
+/// Τι έφερε η ανάκληση. Κλειδί η πηγή και ο τίτλος, όχι το id του chunk: τα chunks ξαναγράφονται σε κάθε ingest.
+model MemoryRecallHit {
+  id        String       @id @default(cuid())
+  recallId  String
+  recall    MemoryRecall @relation(fields: [recallId], references: [id], onDelete: Cascade)
+  sourceRef String
+  title     String
+  rank      Int
+  score     Float
+  verdict   String? // helped | not
+
+  @@index([recallId])
+  @@index([sourceRef, title])
+}
+
+/// Πρόταση προς τον υπεύθυνο: νέο μάθημα, ή συμμάζεμα (συγχώνευση / αρχειοθέτηση). Γίνεται γνώση ΜΟΝΟ με απόφαση ανθρώπου.
+model MemoryLesson {
+  id              String    @id @default(cuid())
+  kind            String    @default("lesson") // lesson | merge | retire
+  question        String    @db.Text // η ερώτηση προς τον άνθρωπο, σε απλά ελληνικά
+  title           String
+  statement       String    @db.Text // τι ακριβώς θα θυμόμαστε
+  why             String    @db.Text // τι πρόβλημα λύνει / τι θα πάθαινε κάποιος χωρίς αυτό
+  evidence        String    @db.Text // από πού το ξέρουμε
+  validation      String // tested | source | assumption
+  ifYes           String    @db.Text
+  ifNo            String    @db.Text
+  scope           String? // null = κοινή γνώση · customer:<id> · project:<repo>
+  sourceTask      String
+  similar         Json? // τι παρόμοιο θυμόμαστε ήδη, όπως ήταν τη στιγμή της πρότασης
+  supersedesRef   String? // εγγραφή που αντικαθιστά ή αρχειοθετεί (αντίφαση / συμμάζεμα)
+  supersedesTitle String?
+  status          String    @default("proposed") // proposed | confirmed | assumption | rejected | both | kept-old
+  note            String?   @db.Text
+  createdAt       DateTime  @default(now())
+  decidedAt       DateTime?
+
+  @@index([status, createdAt])
+  @@index([supersedesRef, supersedesTitle])
+}

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Admin shell DG</title>
+<style>
+:root{
+  /* DG design system: ζεστά ουδέτερα, μπλε Sisyphus μέσα στην εφαρμογή, κόκκινο DG μόνο στο σήμα */
+  --n0:#fff;--n4:#FAFAFA;--n6:#F5F4F3;--n8:#F3F2F1;--n10:#EDEBE9;--n20:#D1D1D1;--n40:#8A8A8A;--n60:#5C5C5C;--n70:#424242;--n90:#1F1F1F;
+  --accent:#0078D4;--accent-ink:#005A9E;--accent-soft:#EFF6FC;--red:#E31E2A;
+  --ok:#107C10;--ok-bg:#DFF6DD;--warn:#8A4B00;--warn-bg:#FFF4CE;--bad:#A4262C;--bad-bg:#FDE7E9;
+  --line:rgb(31 31 31 / .1);--ease:cubic-bezier(.33,0,.67,1);
+  --fs-11:clamp(.6875rem,.7745rem - .1087vw,.75rem);
+  --fs-12:clamp(.75rem,.837rem - .1087vw,.8125rem);
+  --fs-13:clamp(.8125rem,.8995rem - .1087vw,.875rem);
+  --fs-14:clamp(.875rem,.962rem - .1087vw,.9375rem);
+  --fs-22:clamp(1.0725rem,.9541rem + .5261vw,1.375rem);
+  --fs-28:clamp(1.365rem,1.2144rem + .6696vw,1.75rem);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;font-size:var(--fs-14);line-height:1.45;color:var(--n90);background:var(--n8)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--n60)}
+
+.note{background:var(--n90);color:#fff;font-size:var(--fs-12);padding:8px 12px;border-radius:8px;margin-bottom:20px}
+.note b{font-weight:600}
+.app{display:flex;min-height:100dvh}
+
+/* ── Πλαϊνό μενού ── */
+.side{width:244px;flex:none;background:var(--n0);border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;transition:width .15s var(--ease)}
+.side[data-collapsed]{width:60px}
+.side-top{height:56px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--red);flex:none}
+.icon-btn{width:32px;height:32px;display:grid;place-items:center;border:0;background:none;border-radius:6px;color:var(--n60);transition:background-color .15s var(--ease)}
+.icon-btn:hover{background:var(--n10);color:var(--n90)}
+.side-top .icon-btn{margin-left:auto}
+.side nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px}
+.grp{margin-top:20px}.grp:first-child{margin-top:4px}
+.grp h3{margin:0 0 4px;padding:0 8px;font-size:var(--fs-11);font-weight:600;color:var(--n60);display:flex;justify-content:space-between;gap:8px}
+.grp h3 span{font-weight:400;color:var(--accent-ink)}
+.nav{display:flex;align-items:center;gap:10px;height:36px;width:100%;padding:0 8px;margin-bottom:2px;border:0;background:none;border-radius:6px;text-align:left;font-size:var(--fs-13);color:var(--n70);transition:background-color .15s var(--ease)}
+.nav:hover{background:var(--n10)}
+.nav[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:500;box-shadow:inset 3px 0 0 var(--accent)}
+.nav .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .cnt{font-size:var(--fs-11);color:var(--n60)}
+.side-foot{border-top:1px solid var(--line);padding:8px;display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;background:var(--n10);display:grid;place-items:center;font-size:var(--fs-11);font-weight:600;flex:none}
+.who{min-width:0;flex:1;font-size:var(--fs-12)}.who b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side[data-collapsed] :is(.lbl,.cnt,.grp h3,.who,.logo span){display:none}
+.side[data-collapsed] .side-top{padding:0;justify-content:center}.side[data-collapsed] .logo{display:none}.side[data-collapsed] .side-top .icon-btn{margin:0}
+.side[data-collapsed] .nav{justify-content:center;padding:0}.side[data-collapsed] .grp{margin-top:8px}
+.side[data-collapsed] .side-foot{flex-direction:column}
+
+/* ── Περιεχόμενο ── */
+main{flex:1;min-width:0;padding:24px 32px 48px;max-width:1480px}
+.screen[hidden]{display:none}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+h1{margin:0;font-size:var(--fs-22);font-weight:600}
+.head p{margin:4px 0 0;color:var(--n60);font-size:var(--fs-13);max-width:68ch}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--n20);background:var(--n0);font-size:var(--fs-13);font-weight:500;white-space:nowrap;transition:background-color .15s var(--ease)}
+.btn:hover{background:var(--n6)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#106EBE}
+.card{background:var(--n0);border:1px solid var(--line);border-radius:12px}
+
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-bottom:16px}
+.stats{display:grid;gap:16px;grid-template-rows:repeat(3,1fr)}
+.stat{padding:14px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.stat .v{font-size:var(--fs-28);font-weight:600;line-height:1;min-width:2ch}
+.stat .t{font-size:var(--fs-13);font-weight:500}
+.stat .d{font-size:var(--fs-12);color:var(--n60);margin-top:2px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:var(--fs-11);font-weight:500;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:#0B5A0B}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.off{background:var(--n10);color:var(--n70)}
+.link{border:0;background:none;padding:0;color:var(--accent-ink);font-size:var(--fs-12);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.chart{padding:20px}
+.chart h2,.sec h2{margin:0;font-size:var(--fs-14);font-weight:600}
+.chart .sum{font-size:var(--fs-13);margin:4px 0 12px}
+.legend{display:flex;gap:16px;font-size:var(--fs-12);color:var(--n60);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#bars{width:100%;height:auto;display:block}
+#bars text{font-size:11px;fill:var(--n60);font-variant-numeric:tabular-nums}
+
+/* ── Ο ένας πίνακας ── */
+.tbl{container-type:inline-size;overflow:hidden}
+.bar{display:flex;gap:8px;padding:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.field{position:relative;flex:1 1 220px;max-width:360px}
+.field svg{position:absolute;left:10px;top:50%;translate:0 -50%;color:var(--n60)}
+.field input,.sel{height:36px;width:100%;border:1px solid var(--n20);border-radius:6px;background:var(--n0);padding:0 12px;font-size:var(--fs-13)}
+.field input{padding-left:34px}
+.sel{width:auto}
+.bar .sp{margin-left:auto;display:flex;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-13)}
+th{height:36px;padding:0 12px;text-align:left;font-size:var(--fs-12);font-weight:600;color:var(--n60);background:var(--n4);border-bottom:1px solid var(--line);white-space:nowrap}
+th button{border:0;background:none;padding:0;font-weight:600;color:inherit;display:inline-flex;align-items:center;gap:4px}
+td{height:52px;padding:0 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--n4)}
+.r{text-align:right}
+.person{display:flex;align-items:center;gap:10px;min-width:0}
+.person div{min-width:0}.person b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person small{display:block;color:var(--n60);font-size:var(--fs-12);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person small.role{display:none}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:var(--n4);font-size:var(--fs-12);color:var(--n60)}
+.foot div{display:flex;align-items:center;gap:4px}
+/* Δεν υπάρχει οριζόντιο scroll: οι στήλες κρύβονται με βάση το πλάτος του ίδιου του πίνακα */
+@container (max-width:860px){.c-how{display:none}}
+@container (max-width:680px){.c-last{display:none}}
+@container (max-width:520px){.c-role{display:none}.person small.role{display:block}}
+
+/* πίνακας: σταθερά πλάτη, αλλαγή πλάτους, επιλογή, μενού γραμμής */
+table{table-layout:fixed}
+th{position:relative}
+th,td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matrix td{white-space:normal}
+.ckc{width:44px}.act{width:52px}.exc{width:40px;padding:0}
+.exc .icon-btn svg{transition:transform .15s var(--ease)}.exc .icon-btn[aria-expanded=true] svg{transform:rotate(90deg)}
+tr.open,tr.open:hover{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+tr.open td{border-bottom-color:transparent}
+tr.exp td{height:auto;white-space:normal;padding:4px 20px 20px 96px;background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.det h3{margin:0 0 8px;font-size:var(--fs-12);font-weight:600;color:var(--n60)}
+.det ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--fs-13)}
+.det li{display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:360px}
+.rz{position:absolute;left:0;top:0;bottom:0;width:10px;cursor:col-resize;touch-action:none}
+.rz::after{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--n20)}
+.rz:hover::after,.rz.on::after{width:2px;background:var(--accent)}
+tbody tr.sel,tbody tr.sel:hover{background:var(--accent-soft)}
+.bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.bulk b{font-weight:600;margin-right:8px}
+.bulk[hidden],.bar[hidden]{display:none}
+.pop{position:fixed;z-index:40;min-width:224px;background:var(--n0);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0 / .14);padding:4px}
+.pop[hidden]{display:none}
+.pop h4{margin:6px 10px;font-size:var(--fs-11);font-weight:600;color:var(--n60)}
+.pop button,.pop label{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:0;background:none;border-radius:6px;font-size:var(--fs-13);text-align:left;cursor:pointer}
+.pop button:hover,.pop label:hover{background:var(--n10)}
+.pop .danger{color:var(--bad)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+dialog{border:0;border-radius:14px;padding:0;width:min(480px,calc(100% - 32px));color:inherit;box-shadow:0 24px 64px rgb(0 0 0 / .24)}
+dialog::backdrop{background:rgb(0 0 0 / .4)}
+.dlg-h{padding:20px 24px 0}.dlg-h h2{margin:0;font-size:var(--fs-16,1rem);font-weight:600}.dlg-h p{margin:4px 0 0;font-size:var(--fs-13);color:var(--n60)}
+.dlg-b{padding:20px 24px;display:grid;gap:16px}
+.dlg-f{padding:12px 24px;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);background:var(--n4)}
+.fl{display:grid;gap:6px;font-size:var(--fs-13);font-weight:500}
+.fl input,.fl select{height:40px;border:1px solid var(--n20);border-radius:6px;padding:0 12px;font-weight:400;background:var(--n0)}
+.fl small{font-weight:400;color:var(--n60)}
+.chk{display:flex;gap:10px;align-items:center;font-size:var(--fs-13)}
+@container (max-width:680px){.rz{display:none}}
+@container (max-width:520px){tr.exp td{padding:4px 12px 16px}.exc{width:32px}th,td{padding:0 8px}.ckc{width:36px}.act{width:48px}.c-st{width:124px!important;white-space:normal}.tag{white-space:normal;height:auto;min-height:22px;padding:2px 8px}}
+.empty{padding:32px;text-align:center;color:var(--n60)}
+
+/* ── Ρόλοι ── */
+.matrix th.rc,.matrix td.rc{width:112px;text-align:center}
+.matrix td{height:44px}
+.matrix tr.g td{height:36px;background:var(--n4);font-size:var(--fs-12);font-weight:600;color:var(--n60)}
+.matrix tr.g td span{font-weight:400;color:var(--accent-ink);margin-left:8px}
+.matrix code{font-family:ui-monospace,Menlo,monospace;font-size:var(--fs-11);color:var(--n60);margin-left:8px}
+.ck{width:18px;height:18px;accent-color:var(--accent)}
+.rolepick{display:none;padding:12px;border-bottom:1px solid var(--line)}
+.savebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:var(--n4);font-size:var(--fs-13)}
+
+/* ── Σειρά με σύρσιμο ── */
+.sort{list-style:none;margin:0;padding:8px}
+.sort li{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px;border-radius:8px;background:var(--n0);border:1px solid transparent;transition:box-shadow .15s var(--ease)}
+.sort li+li{margin-top:2px}
+.sort li:hover{background:var(--n4)}
+.sort li.drag{border-color:var(--accent);box-shadow:0 8px 24px rgb(0 0 0 / .12);background:var(--n0)}
+.sort li.over{box-shadow:inset 0 2px 0 var(--accent)}
+.grip{cursor:grab;color:var(--n40)}
+.pos{width:2ch;color:var(--n60);font-size:var(--fs-12);text-align:right}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.sort .name{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sort .n{font-size:var(--fs-12);color:var(--n60);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--n90);color:#fff;border-radius:8px;padding:10px 16px;font-size:var(--fs-13);display:flex;gap:16px;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:30}
+.toast.on{opacity:1;pointer-events:auto}.toast button{border:0;background:none;color:#9CCBF2;font-weight:500;text-decoration:underline}
+
+/* ── Κινητό: κάτω μπάρα αντί για πλαϊνό μενού ── */
+.bottom{display:none}
+@media (max-width:1023px){
+  .side{display:none}
+  main{padding:16px 16px 96px}
+  .top{grid-template-columns:1fr}
+  .stats{grid-template-rows:none}
+  .bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0 0;background:var(--n0);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+  .bottom button{height:56px;border:0;background:none;display:grid;place-items:center;align-content:center;gap:2px;font-size:var(--fs-11);color:var(--n60)}
+  .bottom button[aria-current]{color:var(--accent-ink);font-weight:600}
+  .btn,.icon-btn,.field input,.sel,.fl input,.fl select,.pop button,.pop label{min-height:44px}.fl input,.fl select{font-size:max(1rem,1em)}.icon-btn{min-width:44px}
+  .field input,.sel{font-size:max(1rem,1em)}
+  .head .btn{width:100%;justify-content:center}
+  .matrix .rc{display:none}.matrix .rc.show{display:table-cell;width:64px}
+  .rolepick{display:block}.rolepick .sel{width:100%}
+  .matrix code{display:none}
+  .toast{bottom:72px;width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.3 7.2l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1A1.7 1.7 0 0 0 20.9 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="srt" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+</svg>
+
+
+<div class="app">
+  <aside class="side" id="side">
+    <div class="side-top">
+      <div class="logo"><i></i><span>DG Tickets</span></div>
+      <button class="icon-btn" id="collapse" aria-label="Σύμπτυξη μενού" aria-expanded="true"><svg class="i"><use href="#left"/></svg></button>
+    </div>
+    <nav aria-label="Κύριο μενού">
+      <div class="grp">
+        <button class="nav" data-go="soon"><svg class="i"><use href="#home"/></svg><span class="lbl">Αρχική</span></button>
+      </div>
+      <div class="grp">
+        <h3>Αιτήματα <span>του έργου</span></h3>
+        <button class="nav" data-go="soon"><svg class="i"><use href="#ticket"/></svg><span class="lbl">Αιτήματα</span><span class="cnt num">37</span></button>
+        <button class="nav" data-go="order"><svg class="i"><use href="#list"/></svg><span class="lbl">Κατηγορίες</span></button>
+      </div>
+      <div class="grp">
+        <h3>Πρόσβαση <span>ίδιο παντού</span></h3>
+        <button class="nav" data-go="users" aria-current="page"><svg class="i"><use href="#users"/></svg><span class="lbl">Χρήστες</span><span class="cnt num">12</span></button>
+        <button class="nav" data-go="roles"><svg class="i"><use href="#shield"/></svg><span class="lbl">Ρόλοι και δικαιώματα</span></button>
+      </div>
+      <div class="grp">
+        <h3>Σύστημα <span>ίδιο παντού</span></h3>
+        <button class="nav" data-go="soon"><svg class="i"><use href="#clock"/></svg><span class="lbl">Ιστορικό συνδέσεων</span></button>
+        <button class="nav" data-go="soon"><svg class="i"><use href="#gear"/></svg><span class="lbl">Ρυθμίσεις</span></button>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <span class="av">ΓΚ</span>
+      <div class="who"><b>Γιάννης Κ.</b><span class="muted">Ιδιοκτήτης</span></div>
+      <button class="icon-btn" aria-label="Αποσύνδεση"><svg class="i"><use href="#out"/></svg></button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="note"><b>Mockup</b> · admin shell: δομή από jordan (ba564ca), χρώματα και components του DG design system. Παράδειγμα έργου: ticketing. Τα δεδομένα είναι ενδεικτικά.</div>
+    <!-- ═══ Χρήστες ═══ -->
+    <section class="screen" id="users">
+      <div class="head">
+        <div><h1>Χρήστες</h1><p>Ποιος μπαίνει στην εφαρμογή, με ποιον ρόλο και πώς συνδέεται.</p></div>
+        <button class="btn primary" id="new"><svg class="i"><use href="#plus"/></svg>Νέος χρήστης</button>
+      </div>
+
+      <div class="top">
+        <div class="stats">
+          <div class="card stat"><div class="v num">12</div><div><div class="t">χρήστες <span class="tag ok">10 ενεργοί</span></div><div class="d">Όλοι οι ενεργοί συνδέονται με 2 βήματα ή με πάροχο</div></div></div>
+          <div class="card stat"><div class="v num">1</div><div><div class="t">περιμένει επιβεβαίωση email <span class="tag warn">Θέλει ενέργεια</span></div><div class="d">Έκανε εγγραφή πριν 2 ημέρες · <button class="link">Στείλε ξανά τον κωδικό</button></div></div></div>
+          <div class="card stat"><div class="v num">1</div><div><div class="t">απενεργοποιημένος <span class="tag off">Καμία ενέργεια</span></div><div class="d">Δεν μπορεί να συνδεθεί· τα δεδομένα του μένουν</div></div></div>
+        </div>
+        <div class="card chart">
+          <h2>Συνδέσεις, τελευταίες 14 ημέρες</h2>
+          <p class="sum"><span class="tag ok">Φυσιολογικό</span> <span id="sum"></span></p>
+          <svg id="bars" viewBox="0 0 560 150" role="img" aria-label="Ραβδόγραμμα συνδέσεων ανά ημέρα"></svg>
+          <div class="legend"><span><i style="background:var(--n20)"></i>Πέτυχαν</span><span><i style="background:var(--bad)"></i>Απέτυχαν</span><span>Πάνω από 15% αποτυχίες: άνοιξε το ιστορικό</span></div>
+        </div>
+      </div>
+
+      <div class="card tbl" id="tbl">
+        <div class="bar" id="bar">
+          <div class="field"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Όνομα ή email" aria-label="Αναζήτηση χρήστη"></div>
+          <select class="sel" id="fr" aria-label="Ρόλος"><option value="">Όλοι οι ρόλοι</option><option>Ιδιοκτήτης</option><option>Διαχειριστής</option><option>Τεχνικός</option><option>Υπάλληλος</option></select>
+          <div class="sp"><button class="btn" id="colbtn" aria-haspopup="true"><svg class="i"><use href="#cols"/></svg>Στήλες</button></div>
+        </div>
+        <div class="bulk" id="bulk" hidden>
+          <b id="nsel"></b>
+          <button class="btn" data-bulk="role">Αλλαγή ρόλου</button>
+          <button class="btn" data-bulk="off">Απενεργοποίηση</button>
+          <button class="btn" data-bulk="csv">Εξαγωγή CSV</button>
+          <button class="link" data-bulk="clear" style="margin-left:auto">Καμία επιλογή</button>
+        </div>
+        <table><thead id="thead"></thead><tbody id="rows"></tbody></table>
+        <div class="empty" id="none" hidden>Κανένας χρήστης δεν ταιριάζει. Άλλαξε την αναζήτηση ή τον ρόλο.</div>
+        <div class="foot">
+          <span id="count" class="num"></span>
+          <div><select class="sel" id="size" style="height:32px" aria-label="Γραμμές ανά σελίδα"><option value="5">5 ανά σελίδα</option><option value="10" selected>10 ανά σελίδα</option><option value="25">25 ανά σελίδα</option></select>
+            <button class="icon-btn" id="pp" aria-label="Προηγούμενη σελίδα"><svg class="i"><use href="#left"/></svg></button><span class="num" id="pg"></span><button class="icon-btn" id="pn" aria-label="Επόμενη σελίδα"><svg class="i"><use href="#right"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Ρόλοι ═══ -->
+    <section class="screen" id="roles" hidden>
+      <div class="head">
+        <div><h1>Ρόλοι και δικαιώματα</h1><p>Κάθε χρήστης έχει έναν ρόλο. Εδώ ορίζεις τι βλέπει και τι αλλάζει κάθε ρόλος. Η αλλαγή ισχύει μέσα σε 1 λεπτό, χωρίς νέα σύνδεση.</p></div>
+        <button class="btn"><svg class="i"><use href="#plus"/></svg>Νέος ρόλος</button>
+      </div>
+      <div class="card tbl">
+        <div class="rolepick"><select class="sel" id="rp" aria-label="Ρόλος"></select></div>
+        <table class="matrix">
+          <thead><tr><th>Δικαίωμα</th><th class="rc" data-r="0">Ιδιοκτήτης<br><span class="muted num" style="font-weight:400">1 χρήστης</span></th><th class="rc" data-r="1">Διαχειριστής<br><span class="muted num" style="font-weight:400">2 χρήστες</span></th><th class="rc" data-r="2">Τεχνικός<br><span class="muted num" style="font-weight:400">5 χρήστες</span></th><th class="rc" data-r="3">Υπάλληλος<br><span class="muted num" style="font-weight:400">4 χρήστες</span></th></tr></thead>
+          <tbody id="perms"></tbody>
+        </table>
+        <div class="savebar"><span id="dirty" class="muted">Καμία αλλαγή</span><div style="display:flex;gap:8px"><button class="btn" id="undo">Αναίρεση</button><button class="btn primary" id="save">Αποθήκευση</button></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ Σειρά με σύρσιμο ═══ -->
+    <section class="screen" id="order" hidden>
+      <div class="head">
+        <div><h1>Κατηγορίες αιτημάτων</h1><p>Με αυτή τη σειρά τις βλέπει ο πελάτης όταν ανοίγει αίτημα. Σύρε μια γραμμή από τη λαβή ή πάτα τα βελάκια. Η σειρά αποθηκεύεται μόλις αφήσεις τη γραμμή.</p></div>
+        <button class="btn primary"><svg class="i"><use href="#plus"/></svg>Νέα κατηγορία</button>
+      </div>
+      <div class="card"><ul class="sort" id="sort"></ul></div>
+    </section>
+
+    <section class="screen" id="soon" hidden>
+      <div class="head"><div><h1>Δεν είναι στο mockup</h1><p>Δες Χρήστες, Ρόλοι και δικαιώματα, και Κατηγορίες: δείχνουν τον πίνακα, τα δικαιώματα και τη σειρά με σύρσιμο.</p></div></div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom" aria-label="Κύριο μενού">
+  <button data-go="soon"><svg class="i"><use href="#ticket"/></svg>Αιτήματα</button>
+  <button data-go="order"><svg class="i"><use href="#list"/></svg>Κατηγορίες</button>
+  <button data-go="users" aria-current="page"><svg class="i"><use href="#users"/></svg>Χρήστες</button>
+  <button data-go="roles"><svg class="i"><use href="#shield"/></svg>Ρόλοι</button>
+</nav>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Αναίρεση</button></div>
+<div class="pop" id="pop" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <form method="dialog" id="uf">
+    <div class="dlg-h"><h2 id="dt"></h2><p id="dp"></p></div>
+    <div class="dlg-b">
+      <label class="fl">Ονοματεπώνυμο<input name="name" required autocomplete="off"></label>
+      <label class="fl">Email<input name="email" type="email" required autocomplete="off"><small>Εδώ θα έρχεται ο κωδικός σύνδεσης μιας χρήσης</small></label>
+      <label class="fl">Ρόλος<select name="role"><option>Διαχειριστής</option><option>Τεχνικός</option><option selected>Υπάλληλος</option></select></label>
+      <label class="chk" id="inv"><input type="checkbox" class="ck" checked> Στείλε του email για να ορίσει κωδικό</label>
+    </div>
+    <div class="dlg-f"><button type="button" class="btn" id="dx">Άκυρο</button><button class="btn primary" value="ok">Αποθήκευση</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const enter = (els) => { if (window.gsap && !still) gsap.from(els, { opacity: 0, y: 6, duration: .25, stagger: .02, ease: 'power1.out', clearProps: 'all' }); };
+
+// Πλοήγηση
+function go(id) {
+  $$('.screen').forEach((s) => (s.hidden = s.id !== id));
+  $$('[data-go]').forEach((b) => (b.dataset.go === id && id !== 'soon' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  enter($$(`#${id} tbody tr, #${id} .sort li`));
+  scrollTo(0, 0);
+}
+$$('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+$('#collapse').addEventListener('click', (e) => {
+  const c = $('#side').toggleAttribute('data-collapsed');
+  e.currentTarget.setAttribute('aria-expanded', !c);
+  $('use', e.currentTarget).setAttribute('href', c ? '#right' : '#left');
+});
+
+// Μήνυμα κάτω, με αναίρεση όταν γίνεται
+let tt, undoFn;
+function say(msg, undo) { $('#tmsg').textContent = msg; undoFn = undo; $('#tundo').hidden = !undo; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 4000); }
+$('#tundo').addEventListener('click', () => { undoFn?.(); $('#toast').classList.remove('on'); });
+
+// Αναδυόμενο μενού (γραμμής, στηλών, ρόλων)
+const pop = $('#pop');
+function openPop(html, anchor) {
+  pop.innerHTML = html; pop.hidden = false;
+  const a = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(a.right - w, innerWidth - w - 8)) + 'px';
+  pop.style.top = (a.bottom + h + 8 > innerHeight ? a.top - h - 4 : a.bottom + 4) + 'px';
+  pop.querySelector('button,input')?.focus();
+}
+const closePop = () => (pop.hidden = true);
+document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !pop.contains(e.target)) closePop(); }, true);
+document.addEventListener('keydown', (e) => e.key === 'Escape' && closePop());
+addEventListener('scroll', closePop, true);
+
+// Χρήστες: ο ένας πίνακας (ταξινόμηση, πλάτη, στήλες, σελίδες, επιλογή, μαζικές ενέργειες)
+let U = [
+  ['Γιάννης Κ.', 'giannis@dgtickets.example', 'Ιδιοκτήτης', 'Κωδικός + email', 'Σήμερα 09:12', 'ok', 40],
+  ['Μαρία Παππά', 'maria@dgtickets.example', 'Διαχειριστής', 'Microsoft', 'Σήμερα 08:47', 'ok', 65],
+  ['Νίκος Αντωνίου', 'nikos@dgtickets.example', 'Διαχειριστής', 'Κωδικός + email', 'Χθες 17:30', 'ok', 980],
+  ['Ελένη Δήμου', 'eleni@dgtickets.example', 'Τεχνικός', 'Google', 'Σήμερα 07:58', 'ok', 114],
+  ['Κώστας Ρήγας', 'kostas@dgtickets.example', 'Τεχνικός', 'Κωδικός + email', 'Χθες 12:04', 'ok', 1300],
+  ['Άννα Λιάπη', 'anna@dgtickets.example', 'Τεχνικός', 'Microsoft', '8 Δεκ 16:20', 'ok', 2500],
+  ['Πέτρος Μάνος', 'petros@dgtickets.example', 'Τεχνικός', 'Κωδικός + email', '7 Δεκ 10:15', 'ok', 4300],
+  ['Σοφία Καρρά', 'sofia@dgtickets.example', 'Τεχνικός', 'Κωδικός + email', '4 Δεκ 09:02', 'ok', 8700],
+  ['Δημήτρης Ζήκος', 'dimitris@dgtickets.example', 'Υπάλληλος', 'Google', '9 Δεκ 14:41', 'ok', 1150],
+  ['Χρύσα Βλάχου', 'chrysa@dgtickets.example', 'Υπάλληλος', 'Κωδικός + email', '9 Δεκ 11:26', 'ok', 1340],
+  ['Θανάσης Μπέης', 'thanasis@dgtickets.example', 'Υπάλληλος', 'Κωδικός + email', 'Ποτέ', 'wait', 1e9],
+  ['Ρένα Τσιώλη', 'rena@dgtickets.example', 'Υπάλληλος', 'Κωδικός + email', '12 Οκτ 13:00', 'off', 85000],
+];
+const ST = { ok: ['ok', 'Ενεργός'], wait: ['warn', 'Περιμένει email'], off: ['off', 'Ανενεργός'] };
+const COLS = [['name', 'Χρήστης', 0], ['role', 'Ρόλος', 150], ['how', 'Συνδέεται με', 170], ['last', 'Τελευταία σύνδεση', 190], ['st', 'Κατάσταση', 160]];
+const T = { sort: ['last', 1], hidden: new Set(), page: 0, size: 10, sel: new Set(), w: {}, open: null };
+const val = (u, id) => ({ name: u[0], role: u[2], how: u[3], last: u[6], st: ST[u[5]][1] })[id];
+const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+function filtered() {
+  const q = $('#q').value.trim().toLowerCase(), r = $('#fr').value, [id, dir] = T.sort;
+  return U.filter((u) => (!q || (u[0] + u[1]).toLowerCase().includes(q)) && (!r || u[2] === r))
+    .sort((a, b) => { const x = val(a, id), y = val(b, id); return dir * (typeof x === 'number' ? x - y : x.localeCompare(y, 'el')); });
+}
+function users() {
+  const list = filtered(), pages = Math.max(1, Math.ceil(list.length / T.size));
+  T.page = Math.min(T.page, pages - 1);
+  const view = list.slice(T.page * T.size, (T.page + 1) * T.size), cols = COLS.filter((c) => !T.hidden.has(c[0]));
+  $('#thead').innerHTML = `<tr><th class="ckc"><input class="ck" type="checkbox" id="all" aria-label="Επιλογή όλων στη σελίδα"></th><th class="exc"></th>${cols.map(([id, label, w]) => {
+    const on = T.sort[0] === id;
+    return `<th class="c-${id}" ${w ? `style="width:${T.w[id] || w}px"` : ''} aria-sort="${on ? (T.sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${w ? `<span class="rz" data-rz="${id}" title="Σύρε για αλλαγή πλάτους"></span>` : ''}<button data-sort="${id}">${label} <svg class="i"><use href="#${on ? (T.sort[1] > 0 ? 'up' : 'down') : 'srt'}"/></svg></button></th>`;
+  }).join('')}<th class="act"><span class="rz" style="pointer-events:none"></span></th></tr>`;
+  const shown = $$('#thead th').filter((t) => getComputedStyle(t).display !== 'none').length;
+  const cell = { name: (u) => `<div class="person"><span class="av">${ini(u[0])}</span><div><b>${u[0]}</b><small>${u[1]}</small><small class="role">${u[2]}</small></div></div>`, role: (u) => u[2], how: (u) => `<span class="muted">${u[3]}</span>`, last: (u) => `<span class="muted num">${u[4]}</span>`, st: (u) => `<span class="tag ${ST[u[5]][0]}">${ST[u[5]][1]}</span>` };
+  $('#rows').innerHTML = view.map((u) => `<tr class="${T.sel.has(u[1]) ? 'sel' : ''} ${T.open === u[1] ? 'open' : ''}"><td class="ckc"><input class="ck" type="checkbox" data-e="${u[1]}" ${T.sel.has(u[1]) ? 'checked' : ''} aria-label="Επιλογή: ${u[0]}"></td><td class="exc"><button class="icon-btn" data-open="${u[1]}" aria-expanded="${T.open === u[1]}" aria-label="Λεπτομέρειες: ${u[0]}"><svg class="i"><use href="#right"/></svg></button></td>${cols.map(([id]) => `<td class="c-${id}">${cell[id](u)}</td>`).join('')}<td class="act r"><button class="icon-btn" data-menu="${u[1]}" aria-haspopup="true" aria-label="Ενέργειες για ${u[0]}"><svg class="i"><use href="#more"/></svg></button></td></tr>${T.open === u[1] ? `<tr class="exp"><td colspan="${shown}">${detail(u)}</td></tr>` : ''}`).join('');
+  const n = view.filter((u) => T.sel.has(u[1])).length;
+  $('#all').checked = view.length > 0 && n === view.length; $('#all').indeterminate = n > 0 && n < view.length;
+  $('#bar').hidden = T.sel.size > 0; $('#bulk').hidden = T.sel.size === 0;
+  $('#nsel').textContent = `${T.sel.size} ${T.sel.size === 1 ? 'επιλεγμένος' : 'επιλεγμένοι'}`;
+  $('#none').hidden = list.length > 0;
+  $('#count').textContent = list.length ? `${T.page * T.size + 1}–${T.page * T.size + view.length} από ${list.length}` : '0 χρήστες';
+  $('#pg').textContent = `${T.page + 1} / ${pages}`; $('#pp').disabled = T.page === 0; $('#pn').disabled = T.page >= pages - 1;
+}
+// Ανοιχτή γραμμή (accordion: μία κάθε φορά). Το περιεχόμενο το δίνει κάθε οθόνη· ο πίνακας μένει ο ίδιος
+function detail(u) {
+  const ri = R.indexOf(u[2]), can = P.flatMap((g) => g[2]).filter((p) => p[2][ri] === '1').map((p) => p[0]);
+  const log = u[5] === 'wait' ? [] : [[u[4], u[3], 1], ['3 Δεκ 09:40', u[3], 1], ['3 Δεκ 09:38', 'Λάθος κωδικός', 0]];
+  return `<div class="det"><div><h3>Τελευταίες συνδέσεις</h3>${log.length ? `<ul>${log.map(([d, m, ok]) => `<li><span class="num">${d}</span><span class="muted">${m}</span><span class="tag ${ok ? 'ok' : 'bad'}">${ok ? 'Πέτυχε' : 'Απέτυχε'}</span></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Δεν έχει συνδεθεί ακόμα. Περιμένει να επιβεβαιώσει το email του</p>'}</div>
+  <div><h3>Τι μπορεί να κάνει ως ${u[2]}</h3><ul>${can.map((c) => `<li>${c}</li>`).join('')}</ul></div></div>`;
+}
+const find = (e) => U.find((u) => u[1] === e);
+function setStatus(emails, st) { const before = U.map((u) => [...u]); emails.forEach((e) => { const u = find(e); if (u && u[2] !== 'Ιδιοκτήτης') u[5] = st; }); users(); return () => { U = before; users(); }; }
+function setRole(emails, role) { const before = U.map((u) => [...u]); emails.forEach((e) => { const u = find(e); if (u && u[2] !== 'Ιδιοκτήτης') u[2] = role; }); users(); return () => { U = before; users(); }; }
+const rolesMenu = (attr) => `<h4>Νέος ρόλος</h4>${['Διαχειριστής', 'Τεχνικός', 'Υπάλληλος'].map((r) => `<button ${attr}="${r}">${r}</button>`).join('')}`;
+
+$('#q').addEventListener('input', () => { T.page = 0; users(); });
+$('#fr').addEventListener('change', () => { T.page = 0; users(); });
+$('#size').addEventListener('change', (e) => { T.size = +e.target.value; T.page = 0; users(); });
+$('#pp').addEventListener('click', () => { T.page--; users(); }); $('#pn').addEventListener('click', () => { T.page++; users(); });
+$('#tbl').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'); if (o) { T.open = T.open === o.dataset.open ? null : o.dataset.open; users(); if (window.gsap && !still && T.open) gsap.from('tr.exp .det', { opacity: 0, y: -6, duration: .2, clearProps: 'all' }); }
+  const s = e.target.closest('[data-sort]'), m = e.target.closest('[data-menu]'), b = e.target.closest('[data-bulk]');
+  if (s) { T.sort = [s.dataset.sort, T.sort[0] === s.dataset.sort ? -T.sort[1] : 1]; users(); }
+  if (m) { const u = find(m.dataset.menu); openPop(`<button data-act="edit">Επεξεργασία</button><button data-act="reset">Στείλε link νέου κωδικού</button>${u[5] === 'wait' ? '<button data-act="otp">Στείλε ξανά τον κωδικό επιβεβαίωσης</button>' : ''}<hr>${u[5] === 'off' ? '<button data-act="on">Ενεργοποίηση</button>' : '<button class="danger" data-act="off">Απενεργοποίηση</button>'}`, m); pop.dataset.e = u[1]; }
+  if (b) { const sel = [...T.sel], k = b.dataset.bulk;
+    if (k === 'clear') { T.sel.clear(); users(); }
+    if (k === 'csv') say(`Εξαγωγή ${sel.length} χρηστών σε CSV`);
+    if (k === 'off') say(`Απενεργοποιήθηκαν ${sel.length} χρήστες`, setStatus(sel, 'off'));
+    if (k === 'role') { openPop(rolesMenu('data-brole'), b); } }
+});
+$('#tbl').addEventListener('change', (e) => {
+  if (e.target.id === 'all') { $$('#rows [data-e]').forEach((c) => (e.target.checked ? T.sel.add(c.dataset.e) : T.sel.delete(c.dataset.e))); users(); }
+  else if (e.target.dataset.e) { e.target.checked ? T.sel.add(e.target.dataset.e) : T.sel.delete(e.target.dataset.e); users(); }
+});
+$('#colbtn').addEventListener('click', (e) => openPop(`<h4>Στήλες που φαίνονται</h4>${COLS.map(([id, label, w]) => `<label><input class="ck" type="checkbox" data-col="${id}" ${T.hidden.has(id) ? '' : 'checked'} ${w ? '' : 'disabled'}>${label}</label>`).join('')}<hr><button data-act="cols-reset">Επαναφορά στηλών και πλατών</button>`, e.currentTarget));
+pop.addEventListener('change', (e) => { const c = e.target.dataset.col; if (c) { e.target.checked ? T.hidden.delete(c) : T.hidden.add(c); users(); } });
+pop.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-act]')?.dataset.act, br = e.target.closest('[data-brole]')?.dataset.brole, u = find(pop.dataset.e);
+  if (!a && !br) return; closePop();
+  if (br) say(`Ο ρόλος ${T.sel.size} χρηστών έγινε ${br}`, setRole([...T.sel], br));
+  if (a === 'cols-reset') { T.hidden.clear(); T.w = {}; users(); }
+  if (a === 'edit') openForm(u);
+  if (a === 'reset') say(`Στάλθηκε link νέου κωδικού στο ${u[1]}`);
+  if (a === 'otp') say(`Στάλθηκε νέος κωδικός επιβεβαίωσης στο ${u[1]}`);
+  if (a === 'off') say(`Απενεργοποιήθηκε: ${u[0]}`, setStatus([u[1]], 'off'));
+  if (a === 'on') say(`Ενεργοποιήθηκε: ${u[0]}`, setStatus([u[1]], 'ok'));
+});
+// Αλλαγή πλάτους: η λαβή είναι στο αριστερό άκρο της στήλης, το περίσσιο το δίνει ή το παίρνει η στήλη «Χρήστης»
+$('#thead').addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('[data-rz]'); if (!h) return;
+  e.preventDefault(); const th = h.parentElement, x0 = e.clientX, w0 = th.offsetWidth, id = h.dataset.rz; h.classList.add('on'); h.setPointerCapture(e.pointerId);
+  const mv = (ev) => { T.w[id] = Math.max(96, Math.min(360, w0 - (ev.clientX - x0))); th.style.width = T.w[id] + 'px'; };
+  h.addEventListener('pointermove', mv);
+  h.addEventListener('pointerup', () => { h.removeEventListener('pointermove', mv); h.classList.remove('on'); }, { once: true });
+});
+// Κάθε φόρμα ανοίγει σε παράθυρο πάνω από τη σελίδα
+const dlg = $('#dlg'), uf = $('#uf'); let editing = null;
+function openForm(u) {
+  editing = u || null; uf.reset();
+  $('#dt').textContent = u ? 'Επεξεργασία χρήστη' : 'Νέος χρήστης';
+  $('#dp').textContent = u ? 'Η αλλαγή ρόλου ισχύει μέσα σε 1 λεπτό' : 'Θα λάβει email για να ορίσει τον κωδικό του';
+  $('#inv').hidden = !!u;
+  if (u) { uf.name.value = u[0]; uf.email.value = u[1]; uf.role.value = u[2]; }
+  dlg.showModal();
+}
+$('#new').addEventListener('click', () => openForm());
+$('#dx').addEventListener('click', () => dlg.close());
+uf.addEventListener('submit', () => {
+  const d = [uf.name.value.trim(), uf.email.value.trim().toLowerCase(), uf.role.value];
+  if (editing) { [editing[0], editing[1]] = d; if (editing[2] !== 'Ιδιοκτήτης') editing[2] = d[2]; say(`Αποθηκεύτηκε: ${d[0]}`); }
+  else { U.push([...d, 'Κωδικός + email', 'Ποτέ', 'wait', 1e9]); say(`Προστέθηκε: ${d[0]}. Του στείλαμε email`); }
+  users();
+});
+users();
+new ResizeObserver(() => T.open && users()).observe($('#tbl'));
+
+// Γράφημα συνδέσεων (από τον πίνακα LoginEvent του κομματιού auth)
+const D = [[14, 1], [17, 0], [3, 0], [2, 0], [19, 1], [16, 0], [18, 2], [15, 1], [17, 0], [4, 0], [1, 0], [21, 1], [18, 2], [9, 1]];
+(() => {
+  const max = Math.max(...D.map((d) => d[0] + d[1])), W = 560, H = 150, base = 124, bw = 26, gap = (W - 14 * bw) / 13;
+  let s = `<line x1="0" x2="${W}" y1="${base + .5}" y2="${base + .5}" stroke="rgb(31 31 31 / .12)"/>`;
+  D.forEach(([ok, bad], i) => {
+    const x = i * (bw + gap), k = 108 / max, ho = ok * k, hb = bad * k, day = 27 + i > 30 ? i - 3 : 27 + i;
+    s += `<g><title>${day} ${i < 4 ? 'Νοε' : 'Δεκ'}: ${ok} πέτυχαν, ${bad} απέτυχαν</title>
+      <rect x="${x}" y="${base - ho}" width="${bw}" height="${ho}" rx="3" fill="${i === 13 ? '#8A8A8A' : '#D1D1D1'}"/>
+      ${bad ? `<rect x="${x}" y="${base - ho - hb - 2}" width="${bw}" height="${hb}" rx="2" fill="#A4262C"/>` : ''}
+      ${i % 2 === 1 || i === 13 ? `<text x="${i === 13 ? x + bw : x + bw / 2}" y="${H - 8}" text-anchor="${i === 13 ? 'end' : 'middle'}">${i === 13 ? 'Σήμερα' : day}</text>` : ''}</g>`;
+  });
+  $('#bars').innerHTML = s;
+  const ok = D.reduce((a, d) => a + d[0], 0), bad = D.reduce((a, d) => a + d[1], 0);
+  $('#sum').textContent = `${bad} αποτυχίες σε ${ok + bad} προσπάθειες (${Math.round((bad / (ok + bad)) * 100)}%)`;
+})();
+
+// Ρόλοι × δικαιώματα
+const R = ['Ιδιοκτήτης', 'Διαχειριστής', 'Τεχνικός', 'Υπάλληλος'];
+const P = [
+  ['Αιτήματα', 'του έργου', [['Βλέπει αιτήματα', 'tickets.read', '1111'], ['Απαντά και κλείνει αιτήματα', 'tickets.write', '1110'], ['Αλλάζει κατηγορίες', 'tickets.categories', '1100']]],
+  ['Χρήστες', 'ίδιο παντού', [['Βλέπει χρήστες', 'users.read', '1100'], ['Προσθέτει και αλλάζει χρήστες', 'users.write', '1100'], ['Αλλάζει ρόλους και δικαιώματα', 'roles.write', '1000']]],
+  ['Σύστημα', 'ίδιο παντού', [['Βλέπει το ιστορικό συνδέσεων', 'audit.read', '1100'], ['Αλλάζει ρυθμίσεις', 'settings.write', '1000']]],
+];
+let changes = 0;
+function perms() {
+  $('#perms').innerHTML = P.map(([g, tag, items]) => `<tr class="g"><td colspan="5">${g}<span>${tag}</span></td></tr>` + items.map(([label, key, bits]) =>
+    `<tr><td>${label}<code>${key}</code></td>${R.map((r, i) => `<td class="rc" data-r="${i}"><input class="ck" type="checkbox" ${bits[i] === '1' ? 'checked' : ''} ${i === 0 ? 'disabled' : ''} aria-label="${r}: ${label}"></td>`).join('')}</tr>`).join('')).join('');
+  changes = 0; dirty(); pick();
+}
+const dirty = () => { $('#dirty').textContent = changes ? `${changes} ${changes === 1 ? 'αλλαγή' : 'αλλαγές'} δεν έχουν αποθηκευτεί` : 'Καμία αλλαγή · ο Ιδιοκτήτης έχει πάντα όλα τα δικαιώματα'; $('#dirty').className = changes ? '' : 'muted'; };
+const pick = () => $$('.matrix .rc').forEach((c) => c.classList.toggle('show', c.dataset.r === $('#rp').value));
+$('#rp').innerHTML = R.map((r, i) => `<option value="${i}">${r}</option>`).join(''); $('#rp').value = '1';
+$('#rp').addEventListener('change', pick);
+$('#perms').addEventListener('change', () => { changes++; dirty(); });
+$('#undo').addEventListener('click', perms);
+$('#save').addEventListener('click', () => { changes = 0; $('#dirty').textContent = 'Αποθηκεύτηκε · ισχύει σε 1 λεπτό'; });
+perms();
+
+// Σειρά με σύρσιμο (στο πραγματικό component: dnd-kit, με αφή και πληκτρολόγιο)
+let C = [['Βλάβη εξοπλισμού', '#A4262C', 14], ['Λογαριασμός και χρέωση', '#0078D4', 9], ['Νέα εγκατάσταση', '#107C10', 6], ['Ερώτηση χρήσης', '#8A4B00', 5], ['Άλλο', '#8A8A8A', 3]], prev = null, from = null;
+function order(moved) {
+  $('#sort').innerHTML = C.map(([n, c, k], i) => `<li draggable="true" data-i="${i}">
+    <span class="grip" aria-hidden="true"><svg class="i"><use href="#grip"/></svg></span><span class="pos num">${i + 1}</span>
+    <span class="dot" style="background:${c}"></span><span class="name">${n}</span><span class="n num">${k} ανοιχτά</span>
+    <button class="icon-btn" data-m="-1" aria-label="Πάνω: ${n}" ${i === 0 ? 'disabled' : ''}><svg class="i"><use href="#up"/></svg></button>
+    <button class="icon-btn" data-m="1" aria-label="Κάτω: ${n}" ${i === C.length - 1 ? 'disabled' : ''}><svg class="i"><use href="#down"/></svg></button></li>`).join('');
+  if (moved != null && window.gsap && !still) gsap.from($$('#sort li')[moved], { backgroundColor: '#EFF6FC', duration: .6, clearProps: 'all' });
+}
+function move(a, b) {
+  if (b < 0 || b >= C.length || a === b) return;
+  prev = [...C]; C.splice(b, 0, C.splice(a, 1)[0]); order(b);
+  say('Η σειρά αποθηκεύτηκε', () => { C = prev; order(); });
+}
+const S = $('#sort');
+S.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) { const i = +b.closest('li').dataset.i; move(i, i + +b.dataset.m); } });
+S.addEventListener('dragstart', (e) => { const li = e.target.closest('li'); from = +li.dataset.i; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+S.addEventListener('dragover', (e) => { e.preventDefault(); $$('li', S).forEach((l) => l.classList.remove('over')); e.target.closest('li')?.classList.add('over'); });
+S.addEventListener('drop', (e) => { e.preventDefault(); const li = e.target.closest('li'); if (li && from != null) move(from, +li.dataset.i); });
+S.addEventListener('dragend', () => { from = null; $$('li', S).forEach((l) => l.classList.remove('drag', 'over')); });
+order();
+enter($$('#users tbody tr'));
+</script>
+</body>
+</html>

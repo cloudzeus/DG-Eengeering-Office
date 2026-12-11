@@ -1,0 +1,3237 @@
+{
+  "generated": "2026-12-11",
+  "source": "reports/analysis (37 repos)",
+  "note": "status=candidate: keyword match in an analysis report, not verified as identical code. Verify the best source before reuse.",
+  "families": [
+    {
+      "id": "auth-rbac",
+      "group": "foundation",
+      "name": "Auth.js + RBAC + 2FA (σύνδεση, εγγραφή, ξέχασα τον κωδικό, Microsoft / Google / Facebook)",
+      "skill": "dg-auth-rbac",
+      "status": "tested",
+      "count": 28,
+      "repos": [
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "Microsoft Entra ID SSO (next-auth)",
+            "{\"name\":\"RBAC helpers\",\"path\":\"lib/rbac.ts\"}",
+            "next-auth v5: Credentials (bcryptjs, email+password) plus Microsoft Entra ID provider, Prisma adapter. RBAC roles SUPER_ADMIN, COMPANY_ADMIN, DEPARTMENT_MANAGER, EMPLOYEE, AUDITOR, DPO (lib/rbac.ts) plus folder-level per"
+          ]
+        },
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "{\"name\":\"Edge-safe Auth.js + Entra ID pattern\",\"what\":\"Split edge-safe auth.config.ts (JWT, no Prisma/bcrypt, used by middleware) + full auth.ts with Prisma adapter, bcrypt credentials and Entra ID SSO restricted to pre-",
+            "{\"name\":\"RBAC authorization module\",\"what\":\"Pure functions enforcing role + company/department scoping over File/Folder, with explicit null-department handling\",\"where\":\"/Volumes/EXTERNALSSD/filesStamos/lib/rbac.ts\"}",
+            "Auth.js/NextAuth v5 (JWT strategy, 30-day). Two providers: Credentials (email + bcryptjs-hashed password, isActive users) and Microsoft Entra ID SSO (sign-in restricted to pre-imported users, links microsoftId on first l"
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "{\"what\":\"Better Auth setup + RBAC + tenancy\",\"path\":\"lib/auth.ts, lib/rbac.ts, lib/tenant.ts, lib/tenant-db.ts\"}",
+            "Better Auth (email+password, no public signup, reset via Mailgun, Microsoft Entra ID SSO planned/configured via MICROSOFT_* env), PlatformRole SUPER_ADMIN/ADMIN/USER + tenant roles, editable RolePermission table (lib/rba"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "src/lib/rbac.ts, rbac-server.ts, permissions.ts, prisma/sync-permissions.ts (permission-based RBAC)",
+            "Auth.js v5 Credentials (email+password via verifyCredentials, bcryptjs), JWT session, role/permissions refreshed from DB every 60s, proxy.ts middleware, permission-based RBAC with custom roles, token-based portal access "
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "Microsoft Entra ID (next-auth + admin entra-users sync)",
+            "next-auth v5: Credentials (bcryptjs, isActive check) + optional Microsoft Entra ID; Prisma adapter; roles via UserRole enum; approved-domain email gating; public consent/sign flows use signed tokens; API keys model for p"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "lib/rbac.ts",
+            "better-auth (Prisma adapter, nextCookies) with User/Session/Account/Verification; Tenant/Membership/RolePermission RBAC (lib/rbac.ts); API keys for /api/v1; CRON_SECRET for internal cron; super admin seeded via script."
+          ]
+        },
+        {
+          "repo": "dgsoftcyprus",
+          "sha": "5b287d1",
+          "evidence": [
+            "lib/rbac.ts, lib/auth-guards.ts, auth.ts, proxy.ts (locale + auth middleware)",
+            "Auth.js v5 Credentials (email + bcrypt), JWT sessions, PrismaAdapter; Role enum SUPER_ADMIN/ADMIN/MANAGER/USER with rank helpers (lib/rbac.ts, lib/auth-guards.ts); proxy.ts guards /dashboard /admin /account"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "{\"path\":\"lib/rbac/, lib/auth/otp.ts\",\"what\":\"RBAC + OTP 2FA\"}",
+            "Back-office: Auth.js v5 Credentials with 2FA (password -> 6-digit email OTP challenge -> session), JWT 12h, roles/permissions embedded in session, RBAC in lib/rbac, SSO (Entra/Google) planned. Customer accounts, partner/"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "{\"what\":\"Session auth/RBAC\",\"path\":\"web/lib/auth.ts\"}",
+            "Custom: httpOnly cookie gs_session, sha256 token hash stored in Session table, 14-day expiry, own password module, password reset, RBAC (OrgRole, permissions, plan/module gating, platform roles), support impersonation se"
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "{\"name\":\"Auth και RBAC μοντέλο\",\"what\":\"Better Auth με argon2 hashing, ρόλους, ban fields και σύνδεση χρηστών με SoftOne.\",\"where\":\"prisma/schema.prisma (User, Session, Account, UserRole), docs/rbac.md\"}",
+            "Πιθανότατα Better Auth (package name better-auth-ref-v2). Το schema User/Session/Account περιέχει emailVerified, banned, banReason και banExpires, πεδία συμβατά με το admin plugin. Το password hashing γίνεται με @node-rs"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "lib/rbac.ts, lib/permissions.ts, lib/audit.ts, lib/backup.ts",
+            "Custom email+password and OTP routes issuing own JWT session cookie (lib/session.ts, bcryptjs, jsonwebtoken); Auth.js used only for Microsoft Entra ID OAuth; roles SUPER_ADMIN/ADMIN/EMPLOYEE/COLLABORATOR/SUPPLIER/CUSTOME"
+          ]
+        },
+        {
+          "repo": "kimoncrm",
+          "sha": "abcf9de",
+          "evidence": [
+            "{\"name\":\"Auth.js Prisma models + RBAC\",\"what\":\"Μοντέλα Account/Session/VerificationToken και User με UserRole (ADMIN/MANAGER/USER/B2B), λογαριασμούς Microsoft/Google και τμήματα/θέσεις/υποκαταστήματα.\",\"where\":\"prisma/sc",
+            "Auth.js / NextAuth v5 (beta) με Prisma adapter. Τα μοντέλα Account, Session και VerificationToken βρίσκονται στο schema. Υποστηρίζεται login με credentials (bcryptjs, User.passwordHash) και OAuth από Microsoft (microsoft"
+          ]
+        },
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "{\"name\":\"NextAuth v5 dual-secret resolver\",\"what\":\"resolveAuthSecret() returns [primary, legacy] so rotating AUTH_SECRET keeps old session cookies decryptable (avoids 'no matching decryption secret'). Reusable in any nex",
+            "NextAuth v5 (beta) Credentials provider with bcryptjs password hashing; users in MySQL User table. proxy.ts middleware guards /dashboard and redirects to /login. Custom dual-secret resolver (AUTH_SECRET + legacy NEXTAUTH"
+          ]
+        },
+        {
+          "repo": "peoplecounting",
+          "sha": "0b0abfb",
+          "evidence": [
+            "prisma/schema.prisma (Company/Branch/Device/PeopleCountEvent/BranchWorkingHours/RBAC)",
+            "NextAuth credentials + bcrypt + JWT sessions, role/permission tables (RBAC); middleware src/proxy.ts; public API via X-API-Key (per-company apiKey or global key); webhook HMAC signature"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "{\"name\":\"RBAC / permissions helpers\",\"path\":\"lib/rbac.ts\"}",
+            "Hybrid: custom email+password and OTP routes issuing own JWT session cookie (lib/session.ts, jsonwebtoken, bcryptjs); Auth.js @auth/core + PrismaAdapter used ONLY for Microsoft Entra ID OAuth. Roles SUPER_ADMIN/ADMIN/EMP"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "RBAC (lib/rbac, Role/RolePermission)",
+            "NextAuth v5 beta, Credentials provider with bcryptjs, JWT sessions 30d, Prisma adapter; roles SUPER_ADMIN..PROPERTY_VIEWER/COLLABORATOR; OTP system (lib/otp.ts); user status ACTIVE gate"
+          ]
+        },
+        {
+          "repo": "smartbutton",
+          "sha": "05fe8e6",
+          "evidence": [
+            "{\"name\":\"DB-driven RBAC dynamic menu/permissions\",\"what\":\"MenuGroup/MenuItem/RolePermission schema + seeds + use-permissions hook giving per-role per-page CRUD gating with a self-describing sidebar.\",\"where\":\"/Volumes/EX",
+            "Auth.js/NextAuth v5 Credentials provider (email+password, bcryptjs), JWT session strategy, PrismaAdapter. Three roles (ADMIN/MANAGER/EMPLOYEE) drive a DB-backed per-menu/per-item permission matrix (canView/Create/Edit/De"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "{\"name\":\"Edge-safe Auth.js v5 split config + RBAC middleware\",\"what\":\"auth.config.ts (edge, no Prisma/bcrypt) consumed by middleware for role-based route gating, paired with Node auth.ts (Credentials+bcrypt+PrismaAdapter",
+            "Auth.js v5 (next-auth 5 beta), JWT session strategy, PrismaAdapter. Credentials provider (bcryptjs, zod-validated, 8-char min) + optional Microsoft Entra ID. Edge middleware (proxy.ts -> auth.config.ts authorized callbac"
+          ]
+        },
+        {
+          "repo": "wooMakis",
+          "sha": "f589566",
+          "evidence": [
+            "{\"name\":\"RBAC with live-refreshing JWT\",\"what\":\"Declarative permission catalog + role defaults, DB-backed Role/Permission join, NextAuth JWT that re-reads permissions every 60s and nulls the token when the user is deacti",
+            "NextAuth 5 (beta) Credentials provider, JWT session strategy. Staff users in User model, bcryptjs password hashes. RBAC via Role/Permission/RolePermission (20 permission keys, seeded roles SUPER_ADMIN/CATALOG_MANAGER/VIE"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Auth.js (next-auth v5 beta) with Azure AD (Microsoft) provider plus Credentials (email/password, bcrypt); Prisma adapter; portal gate in lib/portal/route-gate.ts; ticket ingest via per-source API key (lib/tickets/source-"
+          ]
+        },
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "Auth.js v5 Credentials (bcrypt), JWT sessions 30d, roles ADMIN/MANAGER/EMPLOYEE/CLIENT, proxy.ts middleware, password reset, portal access status; cron endpoints guarded by CRON_SECRET. LPR webhook auth is documented as "
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "NextAuth v5 Credentials provider + PrismaAdapter, bcryptjs password check, JWT sessions, role on session, sign-in page /admin/login; proxy.ts applies auth to /admin/* only"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "Auth.js v5 credentials + bcryptjs, JWT; role-based permissions (RolePermission model, src/lib/permissions.ts); proxy.ts protects non-api routes; cron routes via CRON_SECRET; webhook via HMAC."
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "Admin: next-auth v5 Credentials (argon2 via @node-rs/argon2, 5-attempt/15-min lockout via LoginAttempt) plus HDCtool SSO (ES256 token, one-time jti, modes off/both/only, emergency emails); AdminRoleCapabilities RBAC and "
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "Auth.js v5 credentials with Prisma adapter, bcryptjs; roles via UserRole enum with tenantId in JWT/session; no middleware.ts found; cron endpoints guarded by CRON_SECRET"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "Auth.js v5 JWT sessions for /admin (RBAC roles/capabilities, argon2 hashing, login-attempt table, audit log); separate Customer identity + CustomerSession models for storefront; admin SSO via HDCtool (JTI replay table); "
+          ]
+        },
+        {
+          "repo": "kollerisNext",
+          "sha": "241bb05",
+          "evidence": [
+            "next-auth v4 with Credentials provider + JWT session strategy. Credentials verified by internal /api/user/login against the MongoDB User model using bcrypt.compare; a custom signed JWT (jsonwebtoken) is also minted. Role"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "Auth.js v5 (next-auth 5 beta) with Prisma adapter + Credentials provider (bcryptjs password hashing). Role-based access control via RolePermission/RBAC matrix. SoftOne ERP auth is two-step login→authenticate; sessions ca"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "AUTH_SECRET",
+        "AUTH_URL",
+        "AUTH_REGISTRATION",
+        "AUTH_DEFAULT_ROLE",
+        "ADMIN_TRUSTED_IPS",
+        "AUTH_MICROSOFT_ENTRA_ID_ID",
+        "AUTH_MICROSOFT_ENTRA_ID_SECRET",
+        "AUTH_MICROSOFT_ENTRA_ID_ISSUER",
+        "AUTH_GOOGLE_ID",
+        "AUTH_GOOGLE_SECRET",
+        "AUTH_FACEBOOK_ID",
+        "AUTH_FACEBOOK_SECRET",
+        "SEED_ADMIN_EMAIL",
+        "SEED_ADMIN_PASSWORD"
+      ],
+      "requires": [
+        "dg-design-system"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Email του πρώτου διαχειριστή της εφαρμογής",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "Αν θέλετε είσοδο με Microsoft 365: έγκριση της εφαρμογής από τον διαχειριστή του Microsoft 365 σας",
+          "where": "Ο διαχειριστής σας, μαζί μας σε μια σύντομη κλήση"
+        }
+      ],
+      "offer": null,
+      "customerName": "Είσοδος και ρόλοι χρηστών",
+      "ready": true
+    },
+    {
+      "id": "better-auth",
+      "group": "foundation",
+      "name": "better-auth",
+      "skill": null,
+      "status": "candidate",
+      "count": 4,
+      "repos": [
+        {
+          "repo": "myBoilerPlate",
+          "sha": "db58eb7",
+          "evidence": [
+            "{\"name\":\"better-auth magic-link + email/password setup\",\"what\":\"Complete lib/auth.ts wiring betterAuth with prismaAdapter, magicLink plugin (find-or-create user, Resend email send, verification-token persistence, session",
+            "{\"name\":\"Prisma auth schema (better-auth compatible)\",\"what\":\"User/Account/Session/Verification models matching better-auth, extended with Company, Department, UserType/CompanyType enums and org fields (vat, tax office, ",
+            "better-auth with Prisma adapter. Two methods: email/password (emailAndPassword.enabled, autoSignIn:false) and passwordless magic link (magicLink plugin sending via Resend). Custom authMethod tag tracked on User + session"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "better-auth (Prisma adapter, nextCookies) with User/Session/Account/Verification; Tenant/Membership/RolePermission RBAC (lib/rbac.ts); API keys for /api/v1; CRON_SECRET for internal cron; super admin seeded via script."
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "Πιθανότατα Better Auth (package name better-auth-ref-v2). Το schema User/Session/Account περιέχει emailVerified, banned, banReason και banExpires, πεδία συμβατά με το admin plugin. Το password hashing γίνεται με @node-rs"
+          ]
+        },
+        {
+          "repo": "kimoncrm",
+          "sha": "abcf9de",
+          "evidence": [
+            "Auth.js / NextAuth v5 (beta) με Prisma adapter. Τα μοντέλα Account, Session και VerificationToken βρίσκονται στο schema. Υποστηρίζεται login με credentials (bcryptjs, User.passwordHash) και OAuth από Microsoft (microsoft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entra",
+      "group": "foundation",
+      "name": "Microsoft Entra / Azure AD login",
+      "skill": null,
+      "status": "candidate",
+      "count": 9,
+      "repos": [
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "Microsoft Entra ID (SSO login provider)",
+            "{\"name\":\"Edge-safe Auth.js + Entra ID pattern\",\"what\":\"Split edge-safe auth.config.ts (JWT, no Prisma/bcrypt, used by middleware) + full auth.ts with Prisma adapter, bcrypt credentials and Entra ID SSO restricted to pre-",
+            "Auth.js/NextAuth v5 (JWT strategy, 30-day). Two providers: Credentials (email + bcryptjs-hashed password, isActive users) and Microsoft Entra ID SSO (sign-in restricted to pre-imported users, links microsoftId on first l"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "Microsoft Entra ID OAuth",
+            "{\"name\":\"Hybrid auth: custom JWT session + Entra ID, OTP, password\",\"path\":\"lib/auth.ts\"}",
+            "Hybrid: custom email+password and OTP routes issuing own JWT session cookie (lib/session.ts, jsonwebtoken, bcryptjs); Auth.js @auth/core + PrismaAdapter used ONLY for Microsoft Entra ID OAuth. Roles SUPER_ADMIN/ADMIN/EMP"
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "Microsoft Entra ID (Better Auth social provider)",
+            "Better Auth (email+password, no public signup, reset via Mailgun, Microsoft Entra ID SSO planned/configured via MICROSOFT_* env), PlatformRole SUPER_ADMIN/ADMIN/USER + tenant roles, editable RolePermission table (lib/rba"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Azure AD login",
+            "Auth.js (next-auth v5 beta) with Azure AD (Microsoft) provider plus Credentials (email/password, bcrypt); Prisma adapter; portal gate in lib/portal/route-gate.ts; ticket ingest via per-source API key (lib/tickets/source-"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "Microsoft Entra ID (next-auth + admin entra-users sync)",
+            "next-auth v5: Credentials (bcryptjs, isActive check) + optional Microsoft Entra ID; Prisma adapter; roles via UserRole enum; approved-domain email gating; public consent/sign flows use signed tokens; API keys model for p"
+          ]
+        },
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "Microsoft Entra ID SSO (next-auth)",
+            "next-auth v5: Credentials (bcryptjs, email+password) plus Microsoft Entra ID provider, Prisma adapter. RBAC roles SUPER_ADMIN, COMPANY_ADMIN, DEPARTMENT_MANAGER, EMPLOYEE, AUDITOR, DPO (lib/rbac.ts) plus folder-level per"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "Microsoft Entra / Graph shared mailbox",
+            "Custom email+password and OTP routes issuing own JWT session cookie (lib/session.ts, bcryptjs, jsonwebtoken); Auth.js used only for Microsoft Entra ID OAuth; roles SUPER_ADMIN/ADMIN/EMPLOYEE/COLLABORATOR/SUPPLIER/CUSTOME"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "Microsoft Entra ID (OAuth sign-in, conditional)",
+            "Auth.js v5 (next-auth 5 beta), JWT session strategy, PrismaAdapter. Credentials provider (bcryptjs, zod-validated, 8-char min) + optional Microsoft Entra ID. Edge middleware (proxy.ts -> auth.config.ts authorized callbac"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Back-office: Auth.js v5 Credentials with 2FA (password -> 6-digit email OTP challenge -> session), JWT 12h, roles/permissions embedded in session, RBAC in lib/rbac, SSO (Entra/Google) planned. Customer accounts, partner/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dg-design-system",
+      "group": "foundation",
+      "name": "DG design system (admin UI)",
+      "skill": "dg-design-system",
+      "status": "candidate",
+      "count": 5,
+      "repos": [
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "{\"name\":\"Local design system (button, card, modal, input, badge, avatar)\",\"path\":\"lib/design-system/\"}"
+          ]
+        },
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "{\"name\":\"DGsoft Design System (Fluent 2 + DG brand)\",\"what\":\"Self-contained component library (Button, Badge/Tag/StatusBadge, Input/Textarea, Card/StatCard, Modal, Avatar, row-actions) with cn() helper and barrel export\""
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "{\"name\":\"Design system και shadcn setup\",\"what\":\"Master design guidelines και ρύθμιση shadcn/ui πάνω σε Radix και Tailwind 4, με agent skills για shadcn.\",\"where\":\"design-system/MASTER.md, components.json, .claude/skills"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "lib/design-system/"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "{\"name\":\"Own design system preset (tailwind + components)\",\"path\":\"lib/design-system\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailgun",
+      "group": "services",
+      "name": "Mailgun email: αποστολή με ιστορικό ανά παραλήπτη, φραγμός πριν το live, webhook παράδοσης, οθόνη Email στο admin",
+      "skill": "dg-mailgun",
+      "status": "tested",
+      "count": 21,
+      "repos": [
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "Mailgun (email, tracking, suppressions)",
+            "{\"what\":\"Mailgun email + templates + tracking\",\"path\":\"lib/email.ts, lib/mailgun.ts, lib/email-templates.ts\"}",
+            "Better Auth (email+password, no public signup, reset via Mailgun, Microsoft Entra ID SSO planned/configured via MICROSOFT_* env), PlatformRole SUPER_ADMIN/ADMIN/USER + tenant roles, editable RolePermission table (lib/rba"
+          ]
+        },
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "Mailgun (email send + webhook events open/click/bounce)",
+            "{\"name\":\"Mailgun send + event correlation\",\"path\":\"lib/email.ts\"}",
+            "next-auth v5: Credentials (bcryptjs, email+password) plus Microsoft Entra ID provider, Prisma adapter. RBAC roles SUPER_ADMIN, COMPANY_ADMIN, DEPARTMENT_MANAGER, EMPLOYEE, AUDITOR, DPO (lib/rbac.ts) plus folder-level per"
+          ]
+        },
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "Mailgun (settings in DB, signed webhook, analytics, newsletter)",
+            "src/lib/mailgun.ts + newsletter.ts + GDPR (gdpr.ts, ConsentLog, DataSubjectRequest)"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "Mailgun (email + webhooks + tracking/suppression)",
+            "lib/mailgun.ts + email-tracking.ts"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "Mailgun (EU REST) for email/newsletters",
+            "lib/mailgun.ts and lib/mailgun-reporting.ts"
+          ]
+        },
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "Mailgun (transactional email with open/click tracking webhooks)",
+            "{\"name\":\"Mailgun email with tracking\",\"what\":\"Mailgun send that persists one EmailMessage row per recipient and correlates webhook delivered/opened/clicked/bounced events back to app objects (EmailEvent)\",\"where\":\"/Volum"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "Mailgun (transactional + newsletter stats)",
+            "src/lib/mail/* (Mailgun client and order emails)"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "Mailgun",
+            "lib/mailgun.ts, lib/sms.ts, lib/bunny.ts"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "Mailgun (transactional email templates)",
+            "src/lib/mail/* + emails/ (template build + Mailgun upload)"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "Mailgun HTTP API (transactional email)",
+            "{\"name\":\"BunnyCDN S3 storage + Mailgun HTTP clients\",\"what\":\"Reusable env-gated BunnyCDN (S3-compatible) upload client and Mailgun transactional-email client with attachment support.\",\"where\":\"/Volumes/EXTERNALSSD/smartm"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Mailgun (email + tracking)"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "Mailgun (webhook + stats) and SMTP mailer (src/lib/mailer.ts, mailgun-stats.ts)"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "Mailgun EU (mail.ts)"
+          ]
+        },
+        {
+          "repo": "dgsoftcyprus",
+          "sha": "5b287d1",
+          "evidence": [
+            "Mailgun (lib/mailgun.ts, quote emails)"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "Mailgun"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Mailgun webhook + nodemailer"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Mailgun (email)"
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "Mailgun/nodemailer"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "Mailgun (lib/mailgun.ts)"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "Mailgun (lib/mailgun.ts)"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "Mailgun EU (email)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "MAILGUN_API_KEY",
+        "MAILGUN_DOMAIN",
+        "MAILGUN_REGION",
+        "MAILGUN_WEBHOOK_SIGNING_KEY",
+        "MAIL_FROM",
+        "MAIL_FROM_NAME",
+        "MAIL_LIVE",
+        "MAIL_ALLOW"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Πρόσβαση στις ρυθμίσεις DNS του domain σας, ή επαφή με όποιον τις διαχειρίζεται",
+          "where": "Από τον πάροχο του domain σας"
+        },
+        {
+          "what": "Διεύθυνση και όνομα αποστολέα για τα email της εφαρμογής",
+          "where": "Από εσάς"
+        }
+      ],
+      "offer": null,
+      "customerName": "Email της εφαρμογής",
+      "ready": true
+    },
+    {
+      "id": "bunny-cdn",
+      "group": "services",
+      "name": "Bunny CDN / storage",
+      "skill": "dg-media",
+      "status": "tested",
+      "count": 25,
+      "repos": [
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "Bunny CDN Storage (file bytes + signed download URLs + DB backup upload)",
+            "{\"name\":\"Bunny CDN storage client\",\"what\":\"Upload/delete/signed-URL client with undici long-upload Agent (no body timeout for multi-GB backups) and transient-error retry set\",\"where\":\"/Volumes/EXTERNALSSD/filesStamos/lib",
+            "{\"name\":\"In-process node-cron scheduler via instrumentation\",\"what\":\"Boot-time cron (Node runtime only, HMR-guarded global) running daily DB dump→Bunny+Synology→prune; pattern for Next.js background jobs without external",
+            "{\"name\":\"PostgreSQL backup-to-cloud/NAS runner\",\"what\":\"pg_dump via DIRECT_URL + gzip, upload to Bunny + Synology, DbBackup status rows per destination\",\"where\":\"/Volumes/EXTERNALSSD/filesStamos/lib/db-backup.ts, scripts"
+          ]
+        },
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "Bunny CDN Storage (upload/delete/signed URLs via token auth)",
+            "mysqldump to gzip to Bunny/Synology DB backups",
+            "{\"name\":\"Bunny storage client with retries and signed URLs\",\"path\":\"lib/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "Bunny Storage + CDN (signed URLs, settings stored encrypted in DB)",
+            "{\"what\":\"Bunny storage adapter\",\"path\":\"lib/storage/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Bunny CDN storage",
+            "GitHub Actions DB backup to Bunny"
+          ]
+        },
+        {
+          "repo": "cloudzeus/boilerplatecms",
+          "sha": "8ec04fb",
+          "evidence": [
+            "Bunny CDN storage zone + pull zone (custom adapter)",
+            "{\"name\":\"BunnyStorageAdapter / bunnyStorage()\",\"path\":\"src/adapter-bunny-storage.ts\",\"note\":\"Custom @payloadcms/plugin-cloud-storage adapter for Bunny CDN (upload PUT, delete, generateURL, staticHandler). Reusable for an"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "BunnyCDN storage/S3/pull zone (src/lib/bunny-storage.ts)",
+            "src/lib/bunny-storage.ts, media-store.ts, image-processing.ts"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "Bunny CDN storage",
+            "src/lib/deepseek.ts, gemini.ts, bunny.ts, mail.ts"
+          ]
+        },
+        {
+          "repo": "dgsoftcyprus",
+          "sha": "5b287d1",
+          "evidence": [
+            "Bunny CDN storage (lib/bunny.ts)",
+            "lib/bunny.ts (Bunny storage upload)"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Bunny CDN storage",
+            "{\"what\":\"Bunny storage\",\"path\":\"web/lib/storage/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "Bunny CDN storage",
+            "src/lib/media/bunny.ts and claid.ts"
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "Bunny CDN: αποθήκευση εικόνων (PostImage.bunnyUrl)",
+            "{\"name\":\"Πολυγλωσσικό CMS/Blog με FAQ για SEO/GEO\",\"what\":\"Μοντέλα Post, PostTranslation (el/en/it), PostImage (Bunny CDN), FAQ JSON για FAQPage schema και video URL.\",\"where\":\"prisma/schema.prisma (Post, PostTranslation"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "Bunny CDN S3 storage",
+            "lib/mailgun.ts, lib/sms.ts, lib/bunny.ts"
+          ]
+        },
+        {
+          "repo": "kollerisNext",
+          "sha": "241bb05",
+          "evidence": [
+            "Bunny CDN (storage zone 'kolleris', kolleris.b-cdn.net) for product images",
+            "{\"name\":\"Bunny CDN upload client\",\"what\":\"Upload/delete helpers for Bunny storage (PUT to storage.bunnycdn.com, zone 'kolleris'), with Greek error messages and buffer reading from browser File objects.\",\"where\":\"src/util"
+          ]
+        },
+        {
+          "repo": "myBoilerPlate",
+          "sha": "db58eb7",
+          "evidence": [
+            "BunnyCDN storage (file/avatar upload + delete, lib/bunny-cdn.ts)",
+            "{\"name\":\"BunnyCDN upload helper\",\"what\":\"uploadToBunnyCDN (XHR PUT with progress callback), deleteFromBunnyCDN, getCdnUrl against Bunny storage + pull zone. Reusable across projects that store files on Bunny.\",\"where\":\"l"
+          ]
+        },
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "Bunny CDN storage (media library: list/upload images via Storage API)",
+            "{\"name\":\"Bunny CDN storage client\",\"what\":\"listImages/upload helpers against Bunny Storage API, mapping stored objects to public CDN URLs; generic media-library backend.\",\"where\":\"lib/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "Bunny CDN storage S3 (lib/bunny.ts)",
+            "{\"name\":\"Bunny S3 storage + media library\",\"path\":\"lib/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "{\"name\":\"BunnyCDN S3 storage + Mailgun HTTP clients\",\"what\":\"Reusable env-gated BunnyCDN (S3-compatible) upload client and Mailgun transactional-email client with attachment support.\",\"where\":\"/Volumes/EXTERNALSSD/smartm",
+            "Gemini 2.5 Flash via @google/generative-ai in app/actions.ts: two server actions analyze an uploaded (or Bunny-CDN-cached) image and return a JSON array of furniture items with cm dimensions, m3 volume and normalized box"
+          ]
+        },
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "src/lib/bunny-cdn.ts"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "Bunny CDN storage"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "Bunny CDN storage"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Bunny CDN"
+          ]
+        },
+        {
+          "repo": "megaparkingsite",
+          "sha": "cd95640",
+          "evidence": [
+            "Bunny CDN (kolleris.b-cdn.net/megaparking) for images"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "Bunny CDN (lib/bunnycdn.ts)"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "Bunny CDN Storage API"
+          ]
+        },
+        {
+          "repo": "wooMakis",
+          "sha": "f589566",
+          "evidence": [
+            "{\"name\":\"BunnyCDN Storage raw-HTTP client\",\"what\":\"Upload/exists/cdnUrl via plain fetch with AccessKey header, path-traversal guard (assertSafeKey), no S3 dependency. Paired with sharp derivative pipeline and SHA-256 con"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "BUNNY_STORAGE_ZONE",
+        "BUNNY_STORAGE_PASSWORD",
+        "BUNNY_STORAGE_REGION",
+        "BUNNY_CDN_URL",
+        "BUNNY_BASE_PATH",
+        "BUNNY_API_KEY",
+        "BUNNY_OPTIMIZER"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "media-gallery",
+      "group": "services",
+      "name": "Βιβλιοθήκη αρχείων με Bunny CDN: ανέβασμα με πρόοδο, εικόνες σε WebP με μικρογραφία, φάκελοι, μαζικές ενέργειες, πεδίο επιλογής για φόρμες, οθόνη «Αρχεία και εικόνες» στο admin",
+      "skill": "dg-media",
+      "status": "tested",
+      "count": 2,
+      "repos": [
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "Bunny CDN storage (media library: list/upload images via Storage API)"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "{\"name\":\"Bunny S3 storage + media library\",\"path\":\"lib/bunny.ts\"}"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "BUNNY_STORAGE_ZONE",
+        "BUNNY_STORAGE_PASSWORD",
+        "BUNNY_STORAGE_REGION",
+        "BUNNY_CDN_URL",
+        "BUNNY_BASE_PATH",
+        "BUNNY_API_KEY",
+        "BUNNY_OPTIMIZER"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "newsletter",
+      "group": "services",
+      "name": "Newsletter: σχεδιασμός email με ζώνες και ζωντανή προεπισκόπηση, συνδρομητές με επιβεβαίωση, δοκιμή πριν την αποστολή, αποστολή ή προγραμματισμός με πρόοδο, αποτελέσματα (άνοιξαν, πάτησαν, διαγράφηκαν)",
+      "skill": "dg-newsletter",
+      "status": "tested",
+      "count": 4,
+      "repos": [
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "Mailgun (settings in DB, signed webhook, analytics, newsletter)",
+            "src/lib/mailgun.ts + newsletter.ts + GDPR (gdpr.ts, ConsentLog, DataSubjectRequest)"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "Mailgun (transactional + newsletter stats)",
+            "newsletter ai-copy"
+          ]
+        },
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "{\"name\":\"TipTap + dnd-kit email/newsletter HTML builder\",\"what\":\"Block-based editor storing JSON content and generating email HTML (html-generator/html-parser/types).\",\"where\":\"lib/editor/*, components/*\"}",
+            "OpenAI gpt-4o-mini for hero/text newsletter content (app/actions/generate-hero-content.ts, generate-text-content.ts)"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "components/newsletter/* (wizard, visual-designer, media picker, recipient filters) + lib/newsletter-blocks.ts"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "APP_URL",
+        "NEWSLETTER_ADDRESS",
+        "NEWSLETTER_COLOR",
+        "NEWSLETTER_LOGO_URL",
+        "CRON_SECRET",
+        "MAIL_LIVE",
+        "MAIL_ALLOW"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun",
+        "dg-media"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Ταχυδρομική διεύθυνση της επιχείρησης (μπαίνει υποχρεωτικά στο τέλος κάθε newsletter)",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "Λογότυπο και βασικό χρώμα της επιχείρησης",
+          "where": "Από εσάς"
+        }
+      ],
+      "offer": null,
+      "customerName": "Newsletter",
+      "ready": true
+    },
+    {
+      "id": "sms",
+      "group": "services",
+      "name": "SMS",
+      "skill": null,
+      "status": "candidate",
+      "count": 4,
+      "repos": [
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "SMS provider (SMS_API_KEY)",
+            "lib/mailgun.ts, lib/sms.ts, lib/bunny.ts"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "SMS (stub only, no provider)"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "SMS provider (lib/sms.ts)"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "Yuboto Octapush OMNI (SMS)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "group": "services",
+      "name": "S3 / MinIO storage",
+      "skill": null,
+      "status": "candidate",
+      "count": 6,
+      "repos": [
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "BunnyCDN Storage (S3-compatible via @aws-sdk/client-s3)",
+            "AWS S3 (@aws-sdk present; env scaffolded)",
+            "{\"name\":\"BunnyCDN S3 storage + Mailgun HTTP clients\",\"what\":\"Reusable env-gated BunnyCDN (S3-compatible) upload client and Mailgun transactional-email client with attachment support.\",\"where\":\"/Volumes/EXTERNALSSD/smartm"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "Bunny CDN storage S3 (lib/bunny.ts)",
+            "{\"name\":\"Bunny S3 storage + media library\",\"path\":\"lib/bunny.ts\"}"
+          ]
+        },
+        {
+          "repo": "wooMakis",
+          "sha": "f589566",
+          "evidence": [
+            "BunnyCDN Storage — raw HTTP PUT/GET/DELETE with AccessKey header (no S3 SDK); pull-zone woomakis.b-cdn.net",
+            "{\"name\":\"BunnyCDN Storage raw-HTTP client\",\"what\":\"Upload/exists/cdnUrl via plain fetch with AccessKey header, path-traversal guard (assertSafeKey), no S3 dependency. Paired with sharp derivative pipeline and SHA-256 con"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "BunnyCDN storage/S3/pull zone (src/lib/bunny-storage.ts)"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "Bunny CDN S3 storage"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "AWS S3 client"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "softone",
+      "group": "erp",
+      "name": "SoftOne ERP: client για τα επίσημα Web Services (σύνδεση σε δύο βήματα, μία σύνδεση τη μέρα, Windows-1253, μόνο ανάγνωση) και συγχρονισμοί προς τοπικούς πίνακες με οθόνη κατάστασης, πρόοδο, διακοπή, ιστορικό και γραμμές με πρόβλημα",
+      "skill": "dg-softone",
+      "status": "tested",
+      "count": 24,
+      "repos": [
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "SoftOne ERP Web Services (oncloud.gr /s1services)",
+            "{\"name\":\"SoftOne Windows-1253 decode helpers\",\"what\":\"decodeS1Response(res) (arrayBuffer→iconv win1253→JSON.parse), plus decodeBuffer/decodeFieldValue/decodeRecord for per-field re-decoding. Exactly the house encoding ru",
+            "{\"name\":\"SoftoneAPIClient (core S1 client)\",\"what\":\"Two-step login→authenticate, file-cached session with TTL+refresh buffer, re-auth on -101/-100, plus discovery (getObjects/getObjectTables/getTableFields) and paged dat",
+            "{\"name\":\"SoftOne conflict resolver\",\"what\":\"Compares SoftOne UPDDATE/INSDATE vs local updatedAt via date-fns; strategies SOFTONE_WINS | LOCAL_WINS | MANUAL_REVIEW.\",\"where\":\"packages/softone-sync/lib/conflict-resolver.ts",
+            "{\"name\":\"Prisma-backed adaptive rate limiter\",\"what\":\"Per-connection per-minute/per-hour throttle with backoff, persisted in RateLimitTracker; reusable for any throttled API.\",\"where\":\"packages/softone-sync/lib/rate-limi",
+            "{\"name\":\"Sync job processor with DLQ + checkpointing\",\"what\":\"PENDING→IN_PROGRESS→COMPLETED/FAILED→DLQ state machine, resume-on-failure checkpoints, injected alert callbacks to stay decoupled from the dashboard.\",\"where\"",
+            "{\"name\":\"Connector interface + implementations\",\"what\":\"A common Connector contract (testConnection/discoverObjects/discoverTables/discoverFields/fetchRecords/writeRecord) with SoftOne, Shopify, Magento, Viva, AEEDE impl",
+            "{\"name\":\"Logged DB-driven S1 client\",\"what\":\"s1(service, params) that reads the active SoftOne Connection row from DB, caches session in-memory per baseUrl, and logs every request/response (password/secret/token redacted",
+            "{\"name\":\"AEEDE Greek VAT lookup helper\",\"what\":\"Server-side afm2info lookup (no auth) returning Greek company data — small reusable utility.\",\"where\":\"packages/softone-admin-dashboard/lib/aeede.ts\"}",
+            "Auth.js v5 (next-auth 5 beta) with Prisma adapter + Credentials provider (bcryptjs password hashing). Role-based access control via RolePermission/RBAC matrix. SoftOne ERP auth is two-step login→authenticate; sessions ca"
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "SoftOne ERP: συγχρονισμός χρηστών και ειδών (mtrl), sync bool01, audit form labels, SQL scripts 143/144 fiscal period, αποθήκη 1000 (docs/softone, README_SOFTONE_INTEGRATION.md, SOFTONE_SYNC_MIGRATION_GUIDE.md)",
+            "{\"name\":\"SoftOne ERP integration (docs και SQL)\",\"what\":\"Τεκμηρίωση συγχρονισμού, παραμετροποιημένα SQL 143/144 για fiscal period, catalog SQL scripts και mapping αποθηκών. Χρήσιμο για κάθε πελάτη SoftOne.\",\"where\":\"docs",
+            "{\"name\":\"SoftOne sync και audit scripts\",\"what\":\"Sync πεδίων bool01 προς SoftOne, audit των labels στις φόρμες SoftOne, backfill stub codes για mtrl.\",\"where\":\"scripts/sync-bool01-to-softone.ts, scripts/audit-softone-for",
+            "{\"name\":\"Auth και RBAC μοντέλο\",\"what\":\"Better Auth με argon2 hashing, ρόλους, ban fields και σύνδεση χρηστών με SoftOne.\",\"where\":\"prisma/schema.prisma (User, Session, Account, UserRole), docs/rbac.md\"}",
+            "Πιθανότατα Better Auth (package name better-auth-ref-v2). Το schema User/Session/Account περιέχει emailVerified, banned, banReason και banExpires, πεδία συμβατά με το admin plugin. Το password hashing γίνεται με @node-rs"
+          ]
+        },
+        {
+          "repo": "kollerisPimConnector",
+          "sha": "1f1cbeb",
+          "evidence": [
+            "SoftOne ERP (Soft1) via custom JS web-service endpoints, not official S1 services: product feed via API_URL (env) and cost via hardcoded https://kolleris.oncloud.gr/s1services/JS/mbmv.utilities/getProductCost",
+            "{\"name\":\"SoftOne windows-1253 fetch+decode pattern\",\"what\":\"axios POST with responseType:'arraybuffer' then iconv-lite decode('windows-1253') before JSON.parse — the correct Greek-encoding handling the house mandates. Re",
+            "{\"name\":\"Change-detecting MongoDB upsert-by-key sync loop\",\"what\":\"Idempotent product sync: findOne by business key (MTRL), diff each field, only $set changed fields, preserve manually-edited NAME/DESCRIPTION while alway",
+            "SoftOne: single-step username/password POST (process.env.API_USERNAME/API_PASSWORD) against a custom /s1services/JS/... endpoint — NOT the house two-step login->authenticate flow and NOT an official S1 service. MongoDB: "
+          ]
+        },
+        {
+          "repo": "wooconnect",
+          "sha": "5d0de37",
+          "evidence": [
+            "SoftOne ERP (kolleris.oncloud.gr) — custom JS endpoint /s1services/JS/mbmv.mtrl/mtrlGetPimInfo, POST with username/password body, win1253-encoded JSON response",
+            "{\"name\":\"win1253 SoftOne response decoder\",\"what\":\"axios arraybuffer + iconv.decode(data,'win1253'), strip BOM, trim, then per-field trim and strip U+FFFD replacement chars before JSON.parse — robust pattern for parsing ",
+            "{\"name\":\"ERP->Woo price/stock diff-and-update\",\"what\":\"SKU<->CODE matching, price-tier fallback (PRICER01/02/05), change-only PUT of regular_price+stock_quantity, missing-product report. The core connector logic worth ge",
+            "WooCommerce: HTTP Basic (consumer_key:consumer_secret base64) — HARDCODED in woo.js. SoftOne: plain username/password ('Service'/'Service') in POST body, also HARDCODED — NOT the official two-step login->authenticate flo"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "SoftOne Web Services (lib/softone.ts, two-step auth, win1253, daily clientID cached encrypted in DB)",
+            "lib/softone.ts (S1 client w/ cached encrypted session)",
+            "lib/scheduler.ts + softone-sync.ts"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "SoftOne Web Services (https://{registeredName}.oncloud.gr/s1services)",
+            "src/lib/softone.ts: s1() client with raw node:https POST, gzip magic-byte check, iconv win1253 decode, DB-cached daily clientID, auto re-auth on -100/-101, s1GetTable helper (zips model/data into keyed rows)",
+            "src/lib/softone-order.ts, softone-item-create.ts, softone-stock.ts, softone-web-fields.ts: ITEM/SALDOC mapping patterns"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "SoftOne ERP Web Services (oncloud.gr/s1services, two-step login/authenticate, win1253 decode; credentials from DB settings; read mirror + write sync)",
+            "lib/softone.ts (two-step auth, win1253, gzip client)",
+            "lib/softone-mirror/* and lib/softone-sync/* (mirror + outbox)"
+          ]
+        },
+        {
+          "repo": "kollerisNext",
+          "sha": "241bb05",
+          "evidence": [
+            "SoftOne (Soft1) ERP — via CUSTOM /JS/mbmv.* endpoints (NOT official WS services)",
+            "{\"name\":\"translateDataIconv (win1253 decoder)\",\"what\":\"Decodes a fetch Response arrayBuffer from Windows-1253 to UTF-8 and JSON.parses it — the standard SoftOne/Greek-encoding fix. Matches the house pattern.\",\"where\":\"sr",
+            "{\"name\":\"Mongoose model set for product/trade back-office\",\"what\":\"A fairly complete set of schemas (products, suppliers, clients, categories/groups/subgroups, manufacturers, markes, VAT, units, countries, intrastat, IMP"
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "SoftOne ERP (lib/softone*.ts: customer sync TRDR, billing SALDOC, lookups, presets)",
+            "{\"what\":\"SoftOne client/sync/billing\",\"path\":\"lib/softone.ts, lib/softone-sync.ts, lib/softone-billing.ts\"}"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "SoftOne ERP (contacts, items sync, lookup)",
+            "lib/softone.ts, softone-contacts.ts, softone-items-sync.ts, softone-lookup.ts"
+          ]
+        },
+        {
+          "repo": "b2beuronics",
+          "sha": "7d9e84f",
+          "evidence": [
+            "SoftOne WS (member ERP, login->authenticate, win1253, read-only)",
+            "lib/connectors/softone-ws.ts (official 2-step SoftOne client, win1253)"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "SoftOne oncloud (src/lib/softone.ts, s1-sync.ts, s1-options.ts, sync-engines.ts; iconv win1253; session persisted in DB S1Session). Gated behind FEATURE_SOFTONE flag, currently out of spec scope per design doc",
+            "src/lib/softone.ts + s1-sync.ts + sync-engines.ts (SoftOne client with DB-persisted session and serialized auth)"
+          ]
+        },
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "SoftOne ERP (softone-api.ts, encrypted creds, integrations/cron sync, INSTLINES, invoices)",
+            "src/lib/softone-api.ts + encryption.ts (AES key-rotation)"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "SoftOne ERP web services (lib/softone.ts, win1253 decoding, login/authenticate)",
+            "lib/softone.ts (SoftOne client; note: check session caching/two-step auth vs house rules)"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "SoftOne ERP (lib/softone, mirror tables s1Item)",
+            "{\"path\":\"lib/softone/\",\"what\":\"SoftOne ERP integration (cp1253 decoding, doc chain, item/category writes)\"}"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "SoftOne ERP (accounting export adapter, login->authenticate, iconv win1253)",
+            "{\"what\":\"SoftOne client/export adapter (login->authenticate, win1253)\",\"path\":\"web/lib/accounting/softone.ts\"}"
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "SoftOne ERP (customer + invoice sync, cron)",
+            "src/lib/softone.ts + softone-sync.ts"
+          ]
+        },
+        {
+          "repo": "kimoncrm",
+          "sha": "abcf9de",
+          "evidence": [
+            "SoftOne ERP (full και delta sync, streaming με κωδικοσελίδα ANSI-1253, iconv-lite)",
+            "{\"name\":\"SoftOne ERP sync (full/delta)\",\"what\":\"Scripts συγχρονισμού με το SoftOne ERP, με streaming δεδομένων σε ANSI-1253 (Windows-1253) και αποκωδικοποίηση μέσω iconv-lite. Αποτελεί adapter που μεταφέρεται σε κάθε pro"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "SoftOne ERP (lib/softone.ts, lib/softone-sync, SoftoneOutbox)",
+            "{\"name\":\"SoftOne client + sync + outbox\",\"path\":\"lib/softone.ts\"}"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "SoftOne (lib/softone, SoftoneSettings/SyncLog models, iconv-lite)",
+            "lib/softone client"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "AADE / vat.wwa.gr afm2info (Greek VAT/AFM registry lookup, with mod-11 check + TRDR/SoftOne field mapping noted)",
+            "{\"name\":\"AADE AFM lookup client\",\"what\":\"Typed client for vat.wwa.gr/afm2info with Greek mod-11 AFM check-digit validation, xsi:nil coercion, timeout/abort handling, and documented TRDR/SoftOne field mapping. Directly re"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "SoftOne ERP (indirect via HDCtool; admin ERP register dialog)"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "SoftOne ERP (indirect only, via HDCtool; company 1001, SALDOC/ITELINES, FINDOC stored on order) - no direct s1services calls in src"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "S1_SERIAL",
+        "S1_URL",
+        "S1_USERNAME",
+        "S1_PASSWORD",
+        "S1_APP_ID",
+        "S1_COMPANY",
+        "S1_BRANCH",
+        "S1_MODULE",
+        "S1_REFID",
+        "S1_ALLOW_WRITES",
+        "S1_TIMEOUT_MS",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Σειριακός αριθμός ή διεύθυνση της εγκατάστασης SoftOne",
+          "where": "Από τον συνεργάτη που υποστηρίζει το SoftOne σας"
+        },
+        {
+          "what": "Χρήστης και κωδικός ειδικά για Web Services, με τα ελάχιστα δικαιώματα",
+          "where": "Από τον συνεργάτη που υποστηρίζει το SoftOne σας"
+        },
+        {
+          "what": "AppID των Web Services",
+          "where": "Από τον συνεργάτη που υποστηρίζει το SoftOne σας"
+        },
+        {
+          "what": "Κωδικοί εταιρείας, υποκαταστήματος, module και refid",
+          "where": "Από τον συνεργάτη που υποστηρίζει το SoftOne σας"
+        }
+      ],
+      "offer": null,
+      "customerName": "Σύνδεση με το SoftOne",
+      "ready": true
+    },
+    {
+      "id": "woocommerce",
+      "group": "erp",
+      "name": "WooCommerce",
+      "skill": "woocommerce",
+      "status": "candidate",
+      "count": 5,
+      "repos": [
+        {
+          "repo": "wooMakis",
+          "sha": "f589566",
+          "evidence": [
+            "WooCommerce REST API v3 (wc/v3) — Basic auth (consumer key:secret base64); paginated GET mirror with mandatory _fields whitelist (full object 500s on source); gated PUT/POST push-back; order creation; customer lookup by ",
+            "WooCommerce webhooks — HMAC-SHA256 signed receiver with inbox+worker drain",
+            "{\"name\":\"WooCommerce webhook signature verifier\",\"what\":\"HMAC-SHA256 over RAW request bytes keyed with the webhook DELIVERY secret (not consumer secret), base64, constant-time compare (timingSafeEqual with length pre-che",
+            "{\"name\":\"Gated WooCommerce write module\",\"what\":\"Three independent gates (WOO_ALLOW_WRITES, WOO_DRY_RUN, confirmed:true) before any mutation; plan/execute split; read-back verification (verifyFields) with Woo-aware loose"
+          ]
+        },
+        {
+          "repo": "wooconnect",
+          "sha": "5d0de37",
+          "evidence": [
+            "WooCommerce REST API v3 (ecommerce.kolleris.com/wp-json/wc/v3) — Basic Auth with consumer key/secret; GET products (paginated via x-wp-totalpages), PUT products/{id}",
+            "{\"name\":\"WooCommerce paginated fetch-all\",\"what\":\"Reads x-wp-totalpages header from page 1, loops remaining pages with inter-request delay, tolerates per-page errors (continue), concatenates — a reusable full-catalog pul",
+            "WooCommerce: HTTP Basic (consumer_key:consumer_secret base64) — HARDCODED in woo.js. SoftOne: plain username/password ('Service'/'Service') in POST body, also HARDCODED — NOT the official two-step login->authenticate flo"
+          ]
+        },
+        {
+          "repo": "b2beuronics",
+          "sha": "7d9e84f",
+          "evidence": [
+            "WooCommerce (member eshop connector)",
+            "lib/connectors/woocommerce.ts"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "WooCommerce REST (/wp-json/wc/v3, Basic Auth consumer key/secret) + Woo Store API (/wc/store/v1 for shipping quotes) + webhooks",
+            "src/lib/woocommerce-webhook.ts + src/app/api/webhooks/woocommerce/route.ts: raw-body HMAC verify, timing-safe compare, deliveryId idempotency, ping short-circuit, WebhookEvent log, after() dispatch"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketplaces",
+      "group": "erp",
+      "name": "Skroutz / BestPrice feeds",
+      "skill": null,
+      "status": "candidate",
+      "count": 2,
+      "repos": [
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "Skroutz: XML feed, push τιμών ανά brand, push διαθεσιμότητας, webhook (SKROUTZ_WEBHOOK_SETUP.md, scripts/skroutz-*)",
+            "{\"name\":\"Skroutz integration toolkit\",\"what\":\"Αναπαραγωγή XML feed, push τιμών ανά brand, push διαθεσιμότητας, repack zip, επαλήθευση τιμών XML και ρύθμιση webhook.\",\"where\":\"scripts/skroutz-regenerate-feed.ts, scripts/s"
+          ]
+        },
+        {
+          "repo": "kollerisPimConnector",
+          "sha": "1f1cbeb",
+          "evidence": [
+            "Skroutz (indirect: isSkroutz flag propagated to catalog for marketplace feed)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geocoding",
+      "group": "services",
+      "name": "Geocoding (geocode.maps.co)",
+      "skill": "geocoding",
+      "status": "tested",
+      "count": 12,
+      "repos": [
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "geocode.maps.co (OSM forward/reverse geocoding)",
+            "MapTiler SDK (maps)"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "MapTiler/geocode"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "Google Maps / MapTiler / geocode"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "MapTiler / geocoding"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Geocoding"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "MapTiler (map tiles / address suggest)"
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "geocoding"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "MapTiler / geocoding"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "Claid (image API key), MapTiler, Google Maps / geocoding, address suggest"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "MapTiler + geocoding"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "MapTiler / Google location geocoding"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "geocode.maps.co (geocoding)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "GEOCODE_MAPS_API_KEY"
+      ],
+      "requires": [],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "afm2info",
+      "group": "tax",
+      "name": "Έλεγχος ΑΦΜ σε μία οθόνη: ελληνικό ΑΦΜ από ΑΑΔΕ (afm2info) και ΓΕΜΗ, ξένο ΑΦΜ από VIES με ιστορικό και αριθμό ελέγχου, πεδίο φόρμας που γεμίζει τα στοιχεία, και κανόνας για τιμολόγιο χωρίς ΦΠΑ",
+      "skill": "dg-afm",
+      "status": "tested",
+      "count": 4,
+      "repos": [
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "vat.wwa.gr/afm2info (Greek ΑΦΜ -> company info + KAD activity codes lookup / enrichment)",
+            "{\"name\":\"Greek ΑΦΜ (VAT) -> company + KAD enrichment\",\"what\":\"POST to vat.wwa.gr/afm2info to resolve a Greek VAT number into company name/address/tax office/KAD activity codes; used for single lookup and bulk enrichment."
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "AADE / vat.wwa.gr afm2info (Greek VAT/AFM registry lookup, with mod-11 check + TRDR/SoftOne field mapping noted)",
+            "{\"name\":\"AADE AFM lookup client\",\"what\":\"Typed client for vat.wwa.gr/afm2info with Greek mod-11 AFM check-digit validation, xsi:nil coercion, timeout/abort handling, and documented TRDR/SoftOne field mapping. Directly re"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "AEEDE Greek VAT lookup (vat.wwa.gr/afm2info)",
+            "{\"name\":\"AEEDE Greek VAT lookup helper\",\"what\":\"Server-side afm2info lookup (no auth) returning Greek company data — small reusable utility.\",\"where\":\"packages/softone-admin-dashboard/lib/aeede.ts\"}"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "vat.wwa.gr afm2info (Greek VAT/company lookup)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "GEMI_API_KEY",
+        "COMPANY_OWN_VAT",
+        "HMRC_CLIENT_ID",
+        "HMRC_CLIENT_SECRET",
+        "HMRC_ENV",
+        "HMRC_REQUESTER_VRN"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "vies"
+      ],
+      "fromCustomer": [
+        {
+          "what": "ΑΦΜ της επιχείρησής σας (δηλώνεται ως αιτών στους ελέγχους ΑΦΜ εξωτερικού)",
+          "where": "Από εσάς"
+        }
+      ],
+      "offer": {
+        "when": "αφμ|πελάτ|προμηθευτ|τιμολόγ|b2b|χονδρικ",
+        "text": "Με τον ΑΦΜ συμπληρώνονται αυτόματα επωνυμία, διεύθυνση, ΔΟΥ και δραστηριότητα από τα επίσημα μητρώα, και ελέγχονται οι ΑΦΜ εξωτερικού στο VIES"
+      },
+      "customerName": "Έλεγχος ΑΦΜ",
+      "ready": true
+    },
+    {
+      "id": "vies",
+      "group": "tax",
+      "name": "VIES (έλεγχος ξένων ΑΦΜ)",
+      "skill": "dg-afm",
+      "status": "tested",
+      "count": 5,
+      "repos": [
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "HDCtool (hdctool.wwa.gr) /api/public/*: catalog sync, order intake, courier quote/operations, PIM writes, VIES (eu-sales), Milwaukee admin jobs; auth by HDCTOOL_API_KEY or admin email+password (legacy)",
+            "VIES VAT check (via HDCtool, EU_SALES_ENABLED)",
+            "src/lib/eu-sales/* (VIES-aware EU B2B VAT flow)"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "VIES, HMRC, Brønnøysund, UID-Register VAT checks (lib/vat-check)",
+            "{\"what\":\"VAT check module (VIES/HMRC/BRREG/UID)\",\"path\":\"web/lib/vat-check/\"}"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "VIES / HMRC / taxid.dev (lib/vat-check, lib/foreign-vat-check.ts)",
+            "{\"name\":\"VIES/HMRC foreign VAT check\",\"path\":\"lib/vat-check\"}"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "VIES / HMRC / taxid.dev VAT check"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "{\"name\":\"AADE AFM lookup client\",\"what\":\"Typed client for vat.wwa.gr/afm2info with Greek mod-11 AFM check-digit validation, xsi:nil coercion, timeout/abort handling, and documented TRDR/SoftOne field mapping. Directly re"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "GEMI_API_KEY",
+        "COMPANY_OWN_VAT",
+        "HMRC_CLIENT_ID",
+        "HMRC_CLIENT_SECRET",
+        "HMRC_ENV",
+        "HMRC_REQUESTER_VRN"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "vies"
+      ],
+      "fromCustomer": [
+        {
+          "what": "ΑΦΜ της επιχείρησής σας (δηλώνεται ως αιτών στους ελέγχους ΑΦΜ εξωτερικού)",
+          "where": "Από εσάς"
+        }
+      ],
+      "offer": {
+        "when": "αφμ|πελάτ|προμηθευτ|τιμολόγ|b2b|χονδρικ",
+        "text": "Με τον ΑΦΜ συμπληρώνονται αυτόματα επωνυμία, διεύθυνση, ΔΟΥ και δραστηριότητα από τα επίσημα μητρώα, και ελέγχονται οι ΑΦΜ εξωτερικού στο VIES"
+      },
+      "customerName": "Έλεγχος ΑΦΜ",
+      "ready": true
+    },
+    {
+      "id": "aade-mydata",
+      "group": "tax",
+      "name": "Παραστατικά στην ΑΑΔΕ (myDATA) και Ψηφιακό Πελατολόγιο: αποστολή τιμολογίων, αποδείξεων και πιστωτικών, ΜΑΡΚ και QR, ακύρωση, τιμολόγια προμηθευτών· εγγραφές οχημάτων για πάρκινγκ, πλυντήρια, συνεργεία, ενοικιάσεις",
+      "skill": "dg-mydata",
+      "status": "tested",
+      "count": 10,
+      "repos": [
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "AADE myDATA Digital Client Log (DCL) XML API, submit switch default off, dev base URL",
+            "AADE AFM/VAT lookup (/api/afm)",
+            "src/lib/dcl/* (AADE DCL XML client, VAT report)"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "AADE / vat.wwa.gr afm2info (Greek VAT/AFM registry lookup, with mod-11 check + TRDR/SoftOne field mapping noted)",
+            "Viva Wallet + myDATA (env scaffolded, NOT implemented in code)",
+            "{\"name\":\"AADE AFM lookup client\",\"what\":\"Typed client for vat.wwa.gr/afm2info with Greek mod-11 AFM check-digit validation, xsi:nil coercion, timeout/abort handling, and documented TRDR/SoftOne field mapping. Directly re"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "AADE myDATA (mydatapi.aade.gr send/transmitted docs)",
+            "{\"what\":\"myDATA AADE provider + income/expense/incoming matching\",\"path\":\"web/lib/mydata-aade.ts\"}"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "AADE lookup (src/lib/aade.ts)"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        },
+        {
+          "repo": "cloudzeus/dgwoocommSoftOne",
+          "sha": "be23a93",
+          "evidence": [
+            "AADE lookup (src/app/api/aade)"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "AADE VAT/AFM lookup"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "AADE (parse/KAD codes)"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "AADE lookup / myDATA classes"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "AADE/myDATA (app/api/aade)"
+          ]
+        }
+      ],
+      "version": "0.13.0",
+      "env": [
+        "MYDATA_ENV",
+        "MYDATA_USER_ID",
+        "MYDATA_SUBSCRIPTION_KEY",
+        "MYDATA_VAT",
+        "MYDATA_PRODUCTION_SEND",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Όνομα χρήστη και κλειδί (subscription key) του myDATA REST API",
+          "where": "Από το myAADE, στην ενότητα myDATA, «Εγγραφή στο myDATA REST API», με τους κωδικούς Taxisnet της επιχείρησης"
+        },
+        {
+          "what": "ΑΦΜ της επιχείρησης και αριθμός εγκατάστασης, αν εκδίδετε από υποκατάστημα",
+          "where": "Από το λογιστήριό σας"
+        }
+      ],
+      "offer": {
+        "when": "πάρκινγκ|parking|πλυντήρι|συνεργεί|ενοικίαση αυτοκ|ενοικιάσεις οχημ|τιμολόγ|απόδειξ|παραστατικ",
+        "text": "Τα παραστατικά διαβιβάζονται αυτόματα στην ΑΑΔΕ (myDATA) με ΜΑΡΚ και QR. Για πάρκινγκ, πλυντήρια, συνεργεία και ενοικιάσεις οχημάτων καλύπτεται και το υποχρεωτικό Ψηφιακό Πελατολόγιο της ΑΑΔΕ"
+      },
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "viva",
+      "group": "payments",
+      "name": "Πληρωμές με Viva: σύνδεσμος πληρωμής προς τον πελάτη, επιβεβαίωση απευθείας από το Viva, επιστροφές με επιβεβαίωση, έλεγχος όσων θέλουν απόφαση, και προαιρετικά απόδειξη στην ΑΑΔΕ (myDATA) από την ίδια την εφαρμογή",
+      "skill": "dg-payments",
+      "status": "tested",
+      "count": 12,
+      "repos": [
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "Viva Wallet Smart Checkout + webhooks",
+            "src/lib/payment/viva.ts and viva-webhook.ts (Viva Smart Checkout)",
+            "Admin: next-auth v5 Credentials (argon2 via @node-rs/argon2, 5-attempt/15-min lockout via LoginAttempt) plus HDCtool SSO (ES256 token, one-time jti, modes off/both/only, emergency emails); AdminRoleCapabilities RBAC and "
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "Viva Payments Smart Checkout (src/lib/viva.ts, api/webhooks/viva; dual demo/live env stored in settings)",
+            "src/lib/viva.ts (Viva Smart Checkout with demo/live settings)"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Viva Payments",
+            "{\"path\":\"lib/payments/\",\"what\":\"Viva, Klarna, bank deposit with core + tests\"}"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Viva Payments (checkout, cloud terminal, fiscalisation signing, settlements)",
+            "{\"what\":\"Viva checkout/cloud terminal/fiscal signing\",\"path\":\"web/lib/viva/\"}"
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "Viva Wallet (payments + webhook)",
+            "src/lib/viva.ts + billing.ts"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "Viva payments (OAuth2 + webhook, demo/prod)",
+            "lib/viva.ts, viva-core.ts, viva-payments.ts, app/api/payments/viva"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "Viva Wallet (payments + webhook)",
+            "src/lib/payment/viva*.ts (Viva Wallet + webhook + sweep)"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "Viva payments (lib/viva.ts)",
+            "lib/viva.ts"
+          ]
+        },
+        {
+          "repo": "softboilerplate",
+          "sha": "e62c69a",
+          "evidence": [
+            "Viva Payments (connector)",
+            "{\"name\":\"Connector interface + implementations\",\"what\":\"A common Connector contract (testConnection/discoverObjects/discoverTables/discoverFields/fetchRecords/writeRecord) with SoftOne, Shopify, Magento, Viva, AEEDE impl"
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "Viva payments (inherited)"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "Viva payments (planned/payments model)"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "Viva Wallet + myDATA (env scaffolded, NOT implemented in code)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "VIVA_ENV",
+        "VIVA_CLIENT_ID",
+        "VIVA_CLIENT_SECRET",
+        "VIVA_MERCHANT_ID",
+        "VIVA_API_KEY",
+        "VIVA_SOURCE_CODE",
+        "VIVA_ORDER_MINUTES",
+        "VIVA_FISCAL",
+        "VIVA_FISCAL_VAT",
+        "VIVA_FISCAL_SERIES",
+        "VIVA_FISCAL_AA_START",
+        "VIVA_FISCAL_NATURE",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Merchant ID και API Key της Viva",
+          "where": "Λογαριασμός Viva, Ρυθμίσεις, Πρόσβαση API"
+        },
+        {
+          "what": "Client ID και Client Secret του Smart Checkout",
+          "where": "Λογαριασμός Viva, Ρυθμίσεις, Πρόσβαση API"
+        },
+        {
+          "what": "Κωδικός πηγής πληρωμών (source code) για την εφαρμογή",
+          "where": "Λογαριασμός Viva, Πωλήσεις, Online πληρωμές, Ιστοσελίδες/Εφαρμογές"
+        }
+      ],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "klarna",
+      "group": "payments",
+      "name": "Klarna",
+      "skill": null,
+      "status": "candidate",
+      "count": 1,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Klarna",
+            "{\"path\":\"lib/payments/\",\"what\":\"Viva, Klarna, bank deposit with core + tests\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "group": "payments",
+      "name": "IRIS",
+      "skill": null,
+      "status": "candidate",
+      "count": 1,
+      "repos": [
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elta",
+      "group": "couriers",
+      "name": "ΕΛΤΑ Courier",
+      "skill": "dg-couriers",
+      "status": "tested",
+      "count": 2,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Couriers: ELTA, Geniki Taxydromiki, ASAP, BoxNow",
+            "{\"path\":\"lib/couriers/\",\"what\":\"ELTA, Geniki, ASAP, BoxNow shipment clients\"}"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "env": [
+        "SHIP_SENDER_NAME",
+        "SHIP_SENDER_STREET",
+        "SHIP_SENDER_CITY",
+        "SHIP_SENDER_ZIP",
+        "SHIP_SENDER_PHONE",
+        "SHIP_SENDER_EMAIL",
+        "ACS_API_KEY",
+        "ACS_COMPANY_ID",
+        "ACS_COMPANY_PASSWORD",
+        "ACS_USER_ID",
+        "ACS_USER_PASSWORD",
+        "ACS_BILLING_CODE",
+        "ACS_PRINT_TYPE",
+        "BOXNOW_ENV",
+        "BOXNOW_CLIENT_ID",
+        "BOXNOW_CLIENT_SECRET",
+        "BOXNOW_ORIGIN_ID",
+        "ELTA_ENV",
+        "ELTA_PELATIS",
+        "ELTA_USER",
+        "ELTA_PASS",
+        "GENIKI_ENV",
+        "GENIKI_USER",
+        "GENIKI_PASS",
+        "GENIKI_APP_KEY",
+        "GENIKI_LABEL",
+        "ASAP_CLIENT_ID",
+        "ASAP_CLIENT_SECRET",
+        "ASAP_COURIER_ID",
+        "ASAP_DELIVERY",
+        "ASAP_WEBHOOK_KEY",
+        "WOLT_ENV",
+        "WOLT_MERCHANT_KEY",
+        "WOLT_MERCHANT_ID",
+        "WOLT_VENUE_ID",
+        "WOLT_WEBHOOK_SECRET",
+        "WOLT_PREP_MINUTES",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Στοιχεία αποστολέα: επωνυμία, διεύθυνση, ΤΚ, τηλέφωνο, email",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "ACS: API key, Company ID με κωδικό, User ID με κωδικό, κωδικός χρέωσης",
+          "where": "Από τον πωλητή σας στην ACS",
+          "for": "acs"
+        },
+        {
+          "what": "Box Now: Client ID, Client Secret και κωδικός αποθήκης παραλαβής",
+          "where": "Από το Box Now partner portal",
+          "for": "boxnow"
+        },
+        {
+          "what": "ΕΛΤΑ Courier: κωδικός πελάτη, χρήστης και κωδικός web service",
+          "where": "Από τον εμπορικό σας εκπρόσωπο στα ΕΛΤΑ Courier",
+          "for": "elta"
+        },
+        {
+          "what": "Γενική Ταχυδρομική: χρήστης, κωδικός και application key",
+          "where": "Από τον πωλητή σας στη Γενική Ταχυδρομική",
+          "for": "geniki"
+        },
+        {
+          "what": "Wolt Drive: merchant key, merchant ID και venue ID",
+          "where": "Από τον account manager σας στη Wolt",
+          "for": "wolt-drive"
+        }
+      ],
+      "offer": null,
+      "customerName": "Αποστολές με courier",
+      "ready": true
+    },
+    {
+      "id": "acs",
+      "group": "couriers",
+      "name": "Αποστολές με courier: ένα voucher, μία ετικέτα και μία οθόνη παρακολούθησης για ACS, BOX NOW, ΕΛΤΑ, Γενική, ASAP και Wolt Drive, με κλείσιμο ημέρας, ακύρωση, email στον πελάτη και σελίδα «πού είναι το δέμα μου»",
+      "skill": "dg-couriers",
+      "status": "tested",
+      "count": 3,
+      "repos": [
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "ACS courier (via HDCtool)",
+            "src/lib/courier/acs.ts (ACS dispatch desk via gateway)"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "ACS Courier (vouchers, tariff, pickup)",
+            "src/lib/courier/acs.ts and src/lib/shipping/* (ACS/DHL quotes, international)"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "env": [
+        "SHIP_SENDER_NAME",
+        "SHIP_SENDER_STREET",
+        "SHIP_SENDER_CITY",
+        "SHIP_SENDER_ZIP",
+        "SHIP_SENDER_PHONE",
+        "SHIP_SENDER_EMAIL",
+        "ACS_API_KEY",
+        "ACS_COMPANY_ID",
+        "ACS_COMPANY_PASSWORD",
+        "ACS_USER_ID",
+        "ACS_USER_PASSWORD",
+        "ACS_BILLING_CODE",
+        "ACS_PRINT_TYPE",
+        "BOXNOW_ENV",
+        "BOXNOW_CLIENT_ID",
+        "BOXNOW_CLIENT_SECRET",
+        "BOXNOW_ORIGIN_ID",
+        "ELTA_ENV",
+        "ELTA_PELATIS",
+        "ELTA_USER",
+        "ELTA_PASS",
+        "GENIKI_ENV",
+        "GENIKI_USER",
+        "GENIKI_PASS",
+        "GENIKI_APP_KEY",
+        "GENIKI_LABEL",
+        "ASAP_CLIENT_ID",
+        "ASAP_CLIENT_SECRET",
+        "ASAP_COURIER_ID",
+        "ASAP_DELIVERY",
+        "ASAP_WEBHOOK_KEY",
+        "WOLT_ENV",
+        "WOLT_MERCHANT_KEY",
+        "WOLT_MERCHANT_ID",
+        "WOLT_VENUE_ID",
+        "WOLT_WEBHOOK_SECRET",
+        "WOLT_PREP_MINUTES",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Στοιχεία αποστολέα: επωνυμία, διεύθυνση, ΤΚ, τηλέφωνο, email",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "ACS: API key, Company ID με κωδικό, User ID με κωδικό, κωδικός χρέωσης",
+          "where": "Από τον πωλητή σας στην ACS",
+          "for": "acs"
+        },
+        {
+          "what": "Box Now: Client ID, Client Secret και κωδικός αποθήκης παραλαβής",
+          "where": "Από το Box Now partner portal",
+          "for": "boxnow"
+        },
+        {
+          "what": "ΕΛΤΑ Courier: κωδικός πελάτη, χρήστης και κωδικός web service",
+          "where": "Από τον εμπορικό σας εκπρόσωπο στα ΕΛΤΑ Courier",
+          "for": "elta"
+        },
+        {
+          "what": "Γενική Ταχυδρομική: χρήστης, κωδικός και application key",
+          "where": "Από τον πωλητή σας στη Γενική Ταχυδρομική",
+          "for": "geniki"
+        },
+        {
+          "what": "Wolt Drive: merchant key, merchant ID και venue ID",
+          "where": "Από τον account manager σας στη Wolt",
+          "for": "wolt-drive"
+        }
+      ],
+      "offer": null,
+      "customerName": "Αποστολές με courier",
+      "ready": true
+    },
+    {
+      "id": "dhl",
+      "group": "couriers",
+      "name": "DHL Express",
+      "skill": "dhl-express",
+      "status": "candidate",
+      "count": 3,
+      "repos": [
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "DHL Express: αποστολές και τιμολόγια (docs/dhl-express.md, prisma/sql/2026-11-07_dhl_invoices.sql)",
+            "{\"name\":\"DHL Express adapter\",\"what\":\"Ενσωμάτωση αποστολών και τιμολογίων DHL Express.\",\"where\":\"docs/dhl-express.md, prisma/sql/2026-11-07_dhl_invoices.sql\"}"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "DHL Express (quotes, international shipping)",
+            "src/lib/courier/acs.ts and src/lib/shipping/* (ACS/DHL quotes, international)"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "DHL Express EU (via HDCtool, feature-flagged INTERNATIONAL_SHIPPING_ENABLED)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geniki",
+      "group": "couriers",
+      "name": "Γενική Ταχυδρομική",
+      "skill": "dg-couriers",
+      "status": "tested",
+      "count": 2,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Couriers: ELTA, Geniki Taxydromiki, ASAP, BoxNow",
+            "{\"path\":\"lib/couriers/\",\"what\":\"ELTA, Geniki, ASAP, BoxNow shipment clients\"}"
+          ]
+        },
+        {
+          "repo": "demo-euronics",
+          "sha": "e4f00d0",
+          "evidence": [
+            "None live. Planned only (docs/dynamic-components.md): SoftOne ERP (MTRL, SALDOC, TRDR, MTRSTORE), courier tracking ACS/Geniki, Meilisearch for search, CMS, AADE VAT lookup UI mock, Apple/Google Pay/IRIS express payment U"
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "env": [
+        "SHIP_SENDER_NAME",
+        "SHIP_SENDER_STREET",
+        "SHIP_SENDER_CITY",
+        "SHIP_SENDER_ZIP",
+        "SHIP_SENDER_PHONE",
+        "SHIP_SENDER_EMAIL",
+        "ACS_API_KEY",
+        "ACS_COMPANY_ID",
+        "ACS_COMPANY_PASSWORD",
+        "ACS_USER_ID",
+        "ACS_USER_PASSWORD",
+        "ACS_BILLING_CODE",
+        "ACS_PRINT_TYPE",
+        "BOXNOW_ENV",
+        "BOXNOW_CLIENT_ID",
+        "BOXNOW_CLIENT_SECRET",
+        "BOXNOW_ORIGIN_ID",
+        "ELTA_ENV",
+        "ELTA_PELATIS",
+        "ELTA_USER",
+        "ELTA_PASS",
+        "GENIKI_ENV",
+        "GENIKI_USER",
+        "GENIKI_PASS",
+        "GENIKI_APP_KEY",
+        "GENIKI_LABEL",
+        "ASAP_CLIENT_ID",
+        "ASAP_CLIENT_SECRET",
+        "ASAP_COURIER_ID",
+        "ASAP_DELIVERY",
+        "ASAP_WEBHOOK_KEY",
+        "WOLT_ENV",
+        "WOLT_MERCHANT_KEY",
+        "WOLT_MERCHANT_ID",
+        "WOLT_VENUE_ID",
+        "WOLT_WEBHOOK_SECRET",
+        "WOLT_PREP_MINUTES",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Στοιχεία αποστολέα: επωνυμία, διεύθυνση, ΤΚ, τηλέφωνο, email",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "ACS: API key, Company ID με κωδικό, User ID με κωδικό, κωδικός χρέωσης",
+          "where": "Από τον πωλητή σας στην ACS",
+          "for": "acs"
+        },
+        {
+          "what": "Box Now: Client ID, Client Secret και κωδικός αποθήκης παραλαβής",
+          "where": "Από το Box Now partner portal",
+          "for": "boxnow"
+        },
+        {
+          "what": "ΕΛΤΑ Courier: κωδικός πελάτη, χρήστης και κωδικός web service",
+          "where": "Από τον εμπορικό σας εκπρόσωπο στα ΕΛΤΑ Courier",
+          "for": "elta"
+        },
+        {
+          "what": "Γενική Ταχυδρομική: χρήστης, κωδικός και application key",
+          "where": "Από τον πωλητή σας στη Γενική Ταχυδρομική",
+          "for": "geniki"
+        },
+        {
+          "what": "Wolt Drive: merchant key, merchant ID και venue ID",
+          "where": "Από τον account manager σας στη Wolt",
+          "for": "wolt-drive"
+        }
+      ],
+      "offer": null,
+      "customerName": "Αποστολές με courier",
+      "ready": true
+    },
+    {
+      "id": "boxnow",
+      "group": "couriers",
+      "name": "Box Now",
+      "skill": "dg-couriers",
+      "status": "tested",
+      "count": 1,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Couriers: ELTA, Geniki Taxydromiki, ASAP, BoxNow",
+            "{\"path\":\"lib/couriers/\",\"what\":\"ELTA, Geniki, ASAP, BoxNow shipment clients\"}"
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "env": [
+        "SHIP_SENDER_NAME",
+        "SHIP_SENDER_STREET",
+        "SHIP_SENDER_CITY",
+        "SHIP_SENDER_ZIP",
+        "SHIP_SENDER_PHONE",
+        "SHIP_SENDER_EMAIL",
+        "ACS_API_KEY",
+        "ACS_COMPANY_ID",
+        "ACS_COMPANY_PASSWORD",
+        "ACS_USER_ID",
+        "ACS_USER_PASSWORD",
+        "ACS_BILLING_CODE",
+        "ACS_PRINT_TYPE",
+        "BOXNOW_ENV",
+        "BOXNOW_CLIENT_ID",
+        "BOXNOW_CLIENT_SECRET",
+        "BOXNOW_ORIGIN_ID",
+        "ELTA_ENV",
+        "ELTA_PELATIS",
+        "ELTA_USER",
+        "ELTA_PASS",
+        "GENIKI_ENV",
+        "GENIKI_USER",
+        "GENIKI_PASS",
+        "GENIKI_APP_KEY",
+        "GENIKI_LABEL",
+        "ASAP_CLIENT_ID",
+        "ASAP_CLIENT_SECRET",
+        "ASAP_COURIER_ID",
+        "ASAP_DELIVERY",
+        "ASAP_WEBHOOK_KEY",
+        "WOLT_ENV",
+        "WOLT_MERCHANT_KEY",
+        "WOLT_MERCHANT_ID",
+        "WOLT_VENUE_ID",
+        "WOLT_WEBHOOK_SECRET",
+        "WOLT_PREP_MINUTES",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Στοιχεία αποστολέα: επωνυμία, διεύθυνση, ΤΚ, τηλέφωνο, email",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "ACS: API key, Company ID με κωδικό, User ID με κωδικό, κωδικός χρέωσης",
+          "where": "Από τον πωλητή σας στην ACS",
+          "for": "acs"
+        },
+        {
+          "what": "Box Now: Client ID, Client Secret και κωδικός αποθήκης παραλαβής",
+          "where": "Από το Box Now partner portal",
+          "for": "boxnow"
+        },
+        {
+          "what": "ΕΛΤΑ Courier: κωδικός πελάτη, χρήστης και κωδικός web service",
+          "where": "Από τον εμπορικό σας εκπρόσωπο στα ΕΛΤΑ Courier",
+          "for": "elta"
+        },
+        {
+          "what": "Γενική Ταχυδρομική: χρήστης, κωδικός και application key",
+          "where": "Από τον πωλητή σας στη Γενική Ταχυδρομική",
+          "for": "geniki"
+        },
+        {
+          "what": "Wolt Drive: merchant key, merchant ID και venue ID",
+          "where": "Από τον account manager σας στη Wolt",
+          "for": "wolt-drive"
+        }
+      ],
+      "offer": null,
+      "customerName": "Αποστολές με courier",
+      "ready": true
+    },
+    {
+      "id": "wolt-marketplace",
+      "group": "marketplaces",
+      "name": "Wolt και efood σε ένα σημείο (middleware): παραγγελίες από τις δύο πλατφόρμες σε κοινό σχήμα, μάζεμα, αποδοχή, ακύρωση, επιστροφές, απόθεμα και τιμές προς τις πλατφόρμες, άνοιγμα και κλείσιμο καταστήματος, ενιαίο API και ειδοποιήσεις προς τα δικά σου συστήματα",
+      "skill": "dg-channels",
+      "status": "tested",
+      "count": 1,
+      "repos": [
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Wolt / eFood (IntegrationKind enum)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "WOLT_MP_ENV",
+        "WOLT_MP_CLIENT_ID",
+        "WOLT_MP_CLIENT_SECRET",
+        "WOLT_MP_WEBHOOK_SECRET",
+        "EFOOD_ENV",
+        "EFOOD_CLIENT_ID",
+        "EFOOD_CLIENT_SECRET",
+        "EFOOD_CHAIN_ID",
+        "EFOOD_WEBHOOK_SECRET",
+        "CRON_SECRET",
+        "APP_URL",
+        "CHANNELS_KEEP_DAYS"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Wolt: Client ID, Client Secret και ο κωδικός του καταστήματος, αν πουλάτε στη Wolt",
+          "where": "Από τον account manager σας στη Wolt"
+        },
+        {
+          "what": "efood: Client ID, Client Secret και κωδικός αλυσίδας, αν πουλάτε στο efood",
+          "where": "Από τον account manager σας στο efood"
+        }
+      ],
+      "offer": null,
+      "customerName": "Παραγγελίες από Wolt και efood",
+      "ready": true
+    },
+    {
+      "id": "wolt-drive",
+      "group": "couriers",
+      "name": "Wolt Drive (παράδοση σε μία ώρα)",
+      "skill": "dg-couriers",
+      "status": "tested",
+      "count": 1,
+      "repos": [
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "Wolt / eFood (IntegrationKind enum)"
+          ]
+        }
+      ],
+      "version": "1.1.0",
+      "env": [
+        "SHIP_SENDER_NAME",
+        "SHIP_SENDER_STREET",
+        "SHIP_SENDER_CITY",
+        "SHIP_SENDER_ZIP",
+        "SHIP_SENDER_PHONE",
+        "SHIP_SENDER_EMAIL",
+        "ACS_API_KEY",
+        "ACS_COMPANY_ID",
+        "ACS_COMPANY_PASSWORD",
+        "ACS_USER_ID",
+        "ACS_USER_PASSWORD",
+        "ACS_BILLING_CODE",
+        "ACS_PRINT_TYPE",
+        "BOXNOW_ENV",
+        "BOXNOW_CLIENT_ID",
+        "BOXNOW_CLIENT_SECRET",
+        "BOXNOW_ORIGIN_ID",
+        "ELTA_ENV",
+        "ELTA_PELATIS",
+        "ELTA_USER",
+        "ELTA_PASS",
+        "GENIKI_ENV",
+        "GENIKI_USER",
+        "GENIKI_PASS",
+        "GENIKI_APP_KEY",
+        "GENIKI_LABEL",
+        "ASAP_CLIENT_ID",
+        "ASAP_CLIENT_SECRET",
+        "ASAP_COURIER_ID",
+        "ASAP_DELIVERY",
+        "ASAP_WEBHOOK_KEY",
+        "WOLT_ENV",
+        "WOLT_MERCHANT_KEY",
+        "WOLT_MERCHANT_ID",
+        "WOLT_VENUE_ID",
+        "WOLT_WEBHOOK_SECRET",
+        "WOLT_PREP_MINUTES",
+        "APP_URL",
+        "APP_NAME",
+        "CRON_SECRET"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac",
+        "dg-mailgun"
+      ],
+      "fromCustomer": [
+        {
+          "what": "Στοιχεία αποστολέα: επωνυμία, διεύθυνση, ΤΚ, τηλέφωνο, email",
+          "where": "Από εσάς"
+        },
+        {
+          "what": "ACS: API key, Company ID με κωδικό, User ID με κωδικό, κωδικός χρέωσης",
+          "where": "Από τον πωλητή σας στην ACS",
+          "for": "acs"
+        },
+        {
+          "what": "Box Now: Client ID, Client Secret και κωδικός αποθήκης παραλαβής",
+          "where": "Από το Box Now partner portal",
+          "for": "boxnow"
+        },
+        {
+          "what": "ΕΛΤΑ Courier: κωδικός πελάτη, χρήστης και κωδικός web service",
+          "where": "Από τον εμπορικό σας εκπρόσωπο στα ΕΛΤΑ Courier",
+          "for": "elta"
+        },
+        {
+          "what": "Γενική Ταχυδρομική: χρήστης, κωδικός και application key",
+          "where": "Από τον πωλητή σας στη Γενική Ταχυδρομική",
+          "for": "geniki"
+        },
+        {
+          "what": "Wolt Drive: merchant key, merchant ID και venue ID",
+          "where": "Από τον account manager σας στη Wolt",
+          "for": "wolt-drive"
+        }
+      ],
+      "offer": null,
+      "customerName": "Αποστολές με courier",
+      "ready": true
+    },
+    {
+      "id": "ms-graph",
+      "group": "microsoft",
+      "name": "Microsoft Graph (mail, SharePoint, Teams)",
+      "skill": null,
+      "status": "candidate",
+      "count": 6,
+      "repos": [
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "Microsoft Graph (app-only client credentials for user import; delegated OAuth per-user for OneDrive)",
+            "{\"name\":\"Microsoft Graph app-only client\",\"what\":\"Client-credentials token fetch with in-memory caching for Graph calls (user import / OneDrive)\",\"where\":\"/Volumes/EXTERNALSSD/filesStamos/lib/graph.ts\"}"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Microsoft Graph (mail send/read delegated+application, Teams meetings, calendar sync, Teams task sync)"
+          ]
+        },
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "Microsoft Graph (app-only, O365 user import)"
+          ]
+        },
+        {
+          "repo": "dgsmart",
+          "sha": "4be5f63",
+          "evidence": [
+            "Microsoft Graph sendMail from shared mailbox (client-credentials via @azure/identity)"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "Microsoft Graph (Teams online meetings, calendar availability, shared mailbox)"
+          ]
+        },
+        {
+          "repo": "kimoncrm",
+          "sha": "abcf9de",
+          "evidence": [
+            "Microsoft Graph (Email, Calendar, OneDrive) μέσω @azure/msal-node"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-providers",
+      "group": "ai",
+      "name": "AI providers (Claude / OpenAI / OpenRouter / DeepSeek / Gemini)",
+      "skill": "dg-agent",
+      "status": "tested",
+      "count": 21,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "OpenRouter",
+            "Anthropic API",
+            "{\"path\":\"lib/ai/openrouter.ts + lib/ai/anthropic.ts + lib/ai/pricing.ts\",\"what\":\"dual-provider chat client with budget guard and billing ledger\"}",
+            "{\"path\":\"lib/voice/\",\"what\":\"Greek TTS/STT with ElevenLabs/OpenRouter and cache\"}",
+            "Provider abstraction: lib/ai/openrouter.ts chat() (OpenAI-compatible via OpenRouter; usage/cost accounting, daily budget guard, markup billing in AiUsage ledger, routing auto|task, fallback models) switchable to Anthropi",
+            "RAG: pgvector index (model VectorDoc kinds product/category/guide/service/faq/advisor-memory; hash-based stale detection, filter by meta then cosine) in lib/vector; embeddings via OpenRouter openai/text-embedding-3-small",
+            "Voice: TTS via OpenRouter gpt-audio(-mini) or ElevenLabs (eleven_v3 / flash, audio tags), STT via OpenRouter Whisper large v3 or ElevenLabs, ffmpeg post-processing, cached phrases, Greek spoken-form normalisation (lib/vo"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "Azure OpenAI",
+            "DeepSeek",
+            "Gemini",
+            "OpenAI (env)",
+            "lib/llm/ provider abstraction (azure-openai/deepseek) + pseudonymize.ts",
+            "LLM abstraction lib/llm (providers: azure-openai, deepseek) for email analysis, meeting MoM extraction, ticket triage, proposal analysis, project-report AI"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "DeepSeek API (translations/AI)",
+            "OpenRouter (src/lib/openrouter.ts)",
+            "Google Gemini (src/lib/gemini.ts) incl. vision",
+            "DeepSeek (translation, content)",
+            "OpenRouter",
+            "Gemini (vision/OCR, document classification)"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "DeepSeek",
+            "OpenRouter",
+            "OpenAI",
+            "Gemini",
+            "DeepSeek chat (lib/deepseek.ts)",
+            "OpenRouter assistant agent with tools + pgvector RAG (lib/assistant)"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "DeepSeek chat API",
+            "Google Gemini (OCR/extraction, lite/pro models)",
+            "src/lib/deepseek.ts, gemini.ts, bunny.ts, mail.ts",
+            "DeepSeek (api.deepseek.com) for generation: policy, DPA, DPIA, action plan, risk assess, consent legal-basis/translate/dpia-check",
+            "Google Gemini for OCR/extraction/reasoning in compliance intake with quality gate and pro escalation"
+          ]
+        },
+        {
+          "repo": "kimoncrm",
+          "sha": "abcf9de",
+          "evidence": [
+            "{\"name\":\"RAG knowledge base ingestion\",\"what\":\"Pipeline που φορτώνει έγγραφα σε knowledge base με OpenAI embeddings για RAG.\",\"where\":\"scripts/ingest-kb.ts\"}",
+            "DeepSeek ως κύριο LLM για παραγωγή περιεχομένου (πιθανώς μέσω του OpenAI-compatible SDK)",
+            "OpenAI SDK (openai ^6.1.0) για embeddings και RAG",
+            "Anthropic SDK (@anthropic-ai/sdk ^0.68.0)",
+            "Ανάπτυξη με βοήθεια AI: .cursorrules και κενό CLAUDE.md"
+          ]
+        },
+        {
+          "repo": "dgsmartbi",
+          "sha": "daf046f",
+          "evidence": [
+            "OpenRouter (metered LLM)",
+            "lib/openrouter.ts + ai-tokens.ts (metered LLM)",
+            "OpenRouter via lib/openrouter.ts (key encrypted in AiSettings, per-tenant usage/token ledger + markup, AiTokenRequest)"
+          ]
+        },
+        {
+          "repo": "dgsoftWwebSite",
+          "sha": "e26abd9",
+          "evidence": [
+            "OpenRouter LLM gateway",
+            "lib/openrouter.ts (task+tier routed LLM client)",
+            "OpenRouter unified client lib/openrouter.ts with task types (translate, copywriting, extraction, vision, documentAnalysis) and cost tiers (low/balanced/high), cheapest-first model fallback chain, Greek-quality vetted mod"
+          ]
+        },
+        {
+          "repo": "dgsoftcyprus",
+          "sha": "5b287d1",
+          "evidence": [
+            "DeepSeek API (lib/deepseek.ts)",
+            "lib/deepseek.ts (resilient LLM client)",
+            "DeepSeek chat completions with retry/timeout, DGSOFT_PROFILE prompt context: SEO/GEO audits, competitor analysis, AI blog-post generation from scraped URLs (lib/deepseek.ts, lib/scrape.ts, components/admin/ai-content-pan"
+          ]
+        },
+        {
+          "repo": "filesStamos",
+          "sha": "bf2c321",
+          "evidence": [
+            "DeepSeek API (OpenAI-compatible chat completions for document classification/PII)",
+            "{\"name\":\"DeepSeek classification client\",\"what\":\"OpenAI-compatible document classifier returning category/sensitivity/GDPR-risk/tags; degrades to null when no key\",\"where\":\"/Volumes/EXTERNALSSD/filesStamos/lib/deepseek.t",
+            "DeepSeek (deepseek-chat) for per-file classification: category, sensitivity, GDPR risk level, tags — called after upload; stores request/response payloads in FileClassificationJob; text snippet (first 2KB) sent only for "
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "OpenRouter (chat, vision OCR, embeddings)",
+            "{\"what\":\"OpenRouter client with scrub() PII filter and budget\",\"path\":\"web/lib/ai/openrouter.ts\"}",
+            "OpenRouter chat for support-desk agent drafting (human approves; PII scrub before sending; monthly budget guard)"
+          ]
+        },
+        {
+          "repo": "hdc-front",
+          "sha": "111d4eb",
+          "evidence": [
+            "DeepSeek API (copy + translation)",
+            "src/lib/ai/deepseek.ts",
+            "DeepSeek (src/lib/ai/deepseek.ts) for marketing copy and translation with char budgets, human-picked options only"
+          ]
+        },
+        {
+          "repo": "kollerisFrontEnd",
+          "sha": "ef80191",
+          "evidence": [
+            "DeepSeek and OpenRouter (copy generation/translation)",
+            "DeepSeek (marketing copy + translation, src/lib/ai/deepseek.ts)",
+            "OpenRouter (translation, src/lib/ai/openrouter.ts)"
+          ]
+        },
+        {
+          "repo": "newsletter",
+          "sha": "5d28825",
+          "evidence": [
+            "OpenAI API (content + HTML template generation)",
+            "OpenAI gpt-4o-mini for hero/text newsletter content (app/actions/generate-hero-content.ts, generate-text-content.ts)",
+            "OpenAI gpt-4o for AI email-template generation via raw fetch to api.openai.com (app/api/ai/generate-template/route.ts)"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "DeepSeek, Google Gemini (AI Studio), OpenRouter, DeepInfra, OpenAI keys",
+            "{\"name\":\"Provider-agnostic vision LLM layer (Gemini/OpenRouter)\",\"path\":\"lib/ai/vision-provider.ts\"}",
+            "Vision/LLM invoice extraction via OpenAI-compatible endpoints: Google AI Studio Gemini (native PDF), OpenRouter (google/gemini-*), DeepSeek (lib/deepseek.ts), model fallback (lib/ocr/model-fallback.ts)"
+          ]
+        },
+        {
+          "repo": "smartmove",
+          "sha": "b6f3879",
+          "evidence": [
+            "Google Gemini 2.5 Flash (vision — furniture volume estimation)",
+            "{\"name\":\"Gemini vision image->structured-JSON pattern\",\"what\":\"Server-action pattern: upload image (or proxy via CDN), call Gemini Flash with a strict 'return only JSON array' prompt, parse to typed items with bounding b",
+            "Gemini 2.5 Flash via @google/generative-ai in app/actions.ts: two server actions analyze an uploaded (or Bunny-CDN-cached) image and return a JSON array of furniture items with cm dimensions, m3 volume and normalized box"
+          ]
+        },
+        {
+          "repo": "wooMakis",
+          "sha": "f589566",
+          "evidence": [
+            "DeepSeek chat-completions API — product/term/legal-document translation (el<->en)",
+            "{\"name\":\"DeepSeek translation client\",\"what\":\"Minimal typed chat-completions client (bearer env key, timeout, error type) plus three domain prompts returning validated JSON for product copy, taxonomy terms, and structure",
+            "DeepSeek (deepseek-chat) via src/lib/deepseek.ts — three structured-JSON translation prompts: product fields, taxonomy terms (category/brand), and long legal/content documents; low temperature, markdown-fence stripping, "
+          ]
+        },
+        {
+          "repo": "DG-Complete",
+          "sha": "7e4d39b",
+          "evidence": [
+            "OpenRouter (DOM analysis)",
+            "OpenRouter (lib/openrouter.ts, model catalog w/ prices, app/admin/settings/ai) for DOM analysis, locators, field detection"
+          ]
+        },
+        {
+          "repo": "dgfiles",
+          "sha": "f3e4439",
+          "evidence": [
+            "DeepSeek API (document classification)",
+            "DeepSeek deepseek-chat for document classification (category, sensitivity, GDPR risk, tags) in lib/deepseek.ts and lib/classification.ts"
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "DeepSeek (lib/ai/deepseek.ts)",
+            "DeepSeek client + agent/tools/assistant in lib/ai"
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "{\"name\":\"Design system και shadcn setup\",\"what\":\"Master design guidelines και ρύθμιση shadcn/ui πάνω σε Radix και Tailwind 4, με agent skills για shadcn.\",\"where\":\"design-system/MASTER.md, components.json, .claude/skills"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_BASE_URL",
+        "ANTHROPIC_API_KEY",
+        "AGENT_OPENROUTER_MODEL_CHEAP",
+        "AGENT_OPENROUTER_MODEL_BALANCED",
+        "AGENT_OPENROUTER_MODEL_STRONG"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "ai-agent",
+      "group": "ai",
+      "name": "AI agent / assistant (tools + RAG, μέσα στην εφαρμογή)",
+      "skill": "dg-agent",
+      "status": "tested",
+      "count": 3,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "{\"path\":\"lib/advisor/\",\"what\":\"sales-advisor engine, ranking, spec criteria, memory\"}",
+            "Advisor 'Ermis' (lib/advisor/engine.ts): LLM understands conversation, tool-style research over the real catalog (Prisma + spec criteria + rank), rule-based answer first then advisorCompose rewrites in Greek; LLM does no",
+            "RAG: pgvector index (model VectorDoc kinds product/category/guide/service/faq/advisor-memory; hash-based stale detection, filter by meta then cosine) in lib/vector; embeddings via OpenRouter openai/text-embedding-3-small",
+            "Other LLM tasks: spec extraction for foreign catalog import (api/admin/catalog/foreign-import/spec-ai), campaign drafting (ErmisDraft), email/copy generation, advisor guide/clarify/expert build scripts (npm run advisor:*"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "lib/assistant/* (pgvector RAG agent)",
+            "OpenRouter assistant agent with tools + pgvector RAG (lib/assistant)",
+            "RFP agent (lib/rfp-agent*.ts)"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "Thanos AI assistant (chat + TTS, lessons, answer cache)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_BASE_URL",
+        "ANTHROPIC_API_KEY",
+        "AGENT_OPENROUTER_MODEL_CHEAP",
+        "AGENT_OPENROUTER_MODEL_BALANCED",
+        "AGENT_OPENROUTER_MODEL_STRONG"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "ai-usage",
+      "group": "ai",
+      "name": "AI usage / κόστος / budget guard (AiUsage)",
+      "skill": "dg-agent",
+      "status": "tested",
+      "count": 6,
+      "repos": [
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "{\"path\":\"lib/ai/openrouter.ts + lib/ai/anthropic.ts + lib/ai/pricing.ts\",\"what\":\"dual-provider chat client with budget guard and billing ledger\"}",
+            "Provider abstraction: lib/ai/openrouter.ts chat() (OpenAI-compatible via OpenRouter; usage/cost accounting, daily budget guard, markup billing in AiUsage ledger, routing auto|task, fallback models) switchable to Anthropi"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "{\"name\":\"AI usage/cost tracking\",\"path\":\"lib/ai/usage.ts\"}",
+            "AI usage + pricing + FX tracking (lib/ai/usage.ts, pricing.ts, fx.ts; AiUsage model; admin/ai-usage with CSV export)"
+          ]
+        },
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "AI usage and cost tracking (AiUsage, ApiUsage, src/lib/ai/*)"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "OpenRouter chat for support-desk agent drafting (human approves; PII scrub before sending; monthly budget guard)"
+          ]
+        },
+        {
+          "repo": "hdckolleris",
+          "sha": "ba41e54",
+          "evidence": [
+            "Marketing AI: προτάσεις posts (MarketingPostProposal) και καταγραφή AI usage/billing (migration marketing_billing_ai_usage)"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "AI usage/cost tracking (AiUsage model, lib/ai/usage.ts, fx.ts, pricing.ts)"
+          ]
+        }
+      ],
+      "version": "1.0.0",
+      "env": [
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_BASE_URL",
+        "ANTHROPIC_API_KEY",
+        "AGENT_OPENROUTER_MODEL_CHEAP",
+        "AGENT_OPENROUTER_MODEL_BALANCED",
+        "AGENT_OPENROUTER_MODEL_STRONG"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "ocr",
+      "group": "ai",
+      "name": "Ανάγνωση εγγράφων (OCR): τιμολόγιο ή απόδειξη από φωτογραφία ή PDF σε δομημένα στοιχεία, με ελέγχους συνέπειας και έγκριση από άνθρωπο",
+      "skill": "dg-ocr",
+      "status": "tested",
+      "count": 8,
+      "repos": [
+        {
+          "repo": "damask",
+          "sha": "72b6fee",
+          "evidence": [
+            "src/lib/ingestion/ (universal ingestion core: sources, map, validate, commit, OCR)",
+            "Gemini (vision/OCR, document classification)",
+            "Universal ingestion/OCR + smart document classification with learned examples"
+          ]
+        },
+        {
+          "repo": "dg-gdpr",
+          "sha": "8b05c98",
+          "evidence": [
+            "Google Gemini (OCR/extraction, lite/pro models)",
+            "src/lib/intake/* (OCR->extraction->company match->quality gate->gap reasoning pipeline)",
+            "Google Gemini for OCR/extraction/reasoning in compliance intake with quality gate and pro escalation"
+          ]
+        },
+        {
+          "repo": "gellatocentral",
+          "sha": "6296d02",
+          "evidence": [
+            "OpenRouter (chat, vision OCR, embeddings)",
+            "{\"what\":\"Invoice OCR via vision model\",\"path\":\"web/lib/ai/ocr-scan.ts\"}",
+            "Vision OCR of purchase invoices (pay-per-use UsageEvent)"
+          ]
+        },
+        {
+          "repo": "jordan",
+          "sha": "ba564ca",
+          "evidence": [
+            "lib/ocr/, lib/templates/ (extraction templates)",
+            "Vision/OCR provider abstraction (lib/ai/vision-provider.ts)",
+            "OCR extraction templates"
+          ]
+        },
+        {
+          "repo": "postgres-boilerplate",
+          "sha": "0b954e4",
+          "evidence": [
+            "{\"name\":\"OCR extraction template designer + pipeline\",\"path\":\"lib/templates\"}",
+            "Vision/LLM invoice extraction via OpenAI-compatible endpoints: Google AI Studio Gemini (native PDF), OpenRouter (google/gemini-*), DeepSeek (lib/deepseek.ts), model fallback (lib/ocr/model-fallback.ts)"
+          ]
+        },
+        {
+          "repo": "DGproject",
+          "sha": "211b0ec",
+          "evidence": [
+            "OCR lib/ocr"
+          ]
+        },
+        {
+          "repo": "electornet-ai",
+          "sha": "b3b27cd",
+          "evidence": [
+            "Vision: alt-text/image description, snap & find product identification (tesseract.js OCR, lib/snap), background removal via local ONNX model (onnxruntime-node, lib/media/bg-model.ts)."
+          ]
+        },
+        {
+          "repo": "cloudzeus/propertymanagement",
+          "sha": "088d59d",
+          "evidence": [
+            "OCR (lib/ocr)"
+          ]
+        }
+      ],
+      "version": "0.12.1",
+      "env": [
+        "OCR_MODEL",
+        "OPENROUTER_API_KEY"
+      ],
+      "requires": [
+        "dg-agent",
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": {
+        "when": "φωτογραφί|σκανάρ|σάρωσ|τιμολόγια προμηθευτ|αποδείξεις|παραστατικά προμηθευτ|ocr|λογαριασμ",
+        "text": "Από φωτογραφία ή PDF ενός τιμολογίου, απόδειξης ή λογαριασμού διαβάζονται αυτόματα προμηθευτής, ποσά, ΦΠΑ και είδη, με έλεγχο ότι τα ποσά συμφωνούν"
+      },
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "video-remotion",
+      "group": "media",
+      "name": "Video production (Remotion / motion-studio)",
+      "skill": "motion-video",
+      "status": "candidate",
+      "count": 0,
+      "repos": []
+    },
+    {
+      "id": "milesight",
+      "group": "iot",
+      "name": "Milesight (LoRaWAN / κάμερες, webhooks)",
+      "skill": null,
+      "status": "candidate",
+      "count": 4,
+      "repos": [
+        {
+          "repo": "peoplecounting",
+          "sha": "0b0abfb",
+          "evidence": [
+            "Milesight Development Platform API (OAuth client id/secret, device search)",
+            "Milesight webhook (HMAC sha256)",
+            "src/lib/milesight-api.ts (Milesight OAuth + device client)",
+            "src/app/api/webhooks/milesight/route.ts (webhook receiver with DeviceLog persistence)"
+          ]
+        },
+        {
+          "repo": "iotSaas",
+          "sha": "432e711",
+          "evidence": [
+            "Milesight Development Platform Open API (OAuth2 client_credentials) + webhooks",
+            "src/lib/milesight.ts + milesight-apps.ts (Milesight OAuth client, multi-app webhook signature)",
+            "src/app/api/milesight/webhook/route.ts (uplink ingestion)"
+          ]
+        },
+        {
+          "repo": "dgparking",
+          "sha": "568d601",
+          "evidence": [
+            "Milesight LPR cameras via HTTP POST webhook (LprCamera, recognition/counting/list/attributes/violation events)",
+            "src/app/api/webhooks/lpr/route.ts (Milesight LPR webhook ingestion)"
+          ]
+        },
+        {
+          "repo": "smartbutton",
+          "sha": "05fe8e6",
+          "evidence": [
+            "Milesight IoT platform - OAuth client-credentials REST API (device sync, battery/online status) + push webhook for LoRaWAN smart-button events",
+            "{\"name\":\"Milesight LoRaWAN API client + webhook ingest\",\"what\":\"Client-credentials token caching, device sync, and a webhook handler that robustly extracts device SN from several payload shapes and maps device->extension"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin-shell",
+      "group": "foundation",
+      "count": 0,
+      "repos": [],
+      "name": "Admin shell: πλαίσιο back office, ο ένας πίνακας δεδομένων, φόρμες σε modal, σειρά με σύρσιμο, πρόοδος εργασιών server, οθόνες Χρήστες και Ρόλοι",
+      "skill": "dg-admin-shell",
+      "status": "tested",
+      "version": "1.0.0",
+      "env": [],
+      "requires": [
+        "dg-auth-rbac",
+        "dg-design-system"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "agent",
+      "group": "ai",
+      "count": 0,
+      "repos": [],
+      "name": "Βοηθός AI μέσα στην εφαρμογή: συνομιλία με εργαλεία δεμένα σε δικαιώματα, έγκριση χρήστη πριν από κάθε αλλαγή, όρια κόστους ημέρας και μήνα, οθόνη κόστους και χρήσης, γνώση από κείμενα (pgvector), πάροχος OpenRouter ή Claude απευθείας",
+      "skill": "dg-agent",
+      "status": "tested",
+      "version": "1.0.0",
+      "env": [
+        "OPENROUTER_API_KEY",
+        "OPENROUTER_BASE_URL",
+        "ANTHROPIC_API_KEY",
+        "AGENT_OPENROUTER_MODEL_CHEAP",
+        "AGENT_OPENROUTER_MODEL_BALANCED",
+        "AGENT_OPENROUTER_MODEL_STRONG"
+      ],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "data-exchange",
+      "group": "foundation",
+      "count": 0,
+      "repos": [],
+      "name": "Εισαγωγή και εξαγωγή Excel για κάθε οντότητα: αντιστοίχιση στηλών και τιμών που θυμάται, έλεγχος πριν γραφτεί οτιδήποτε, εκτέλεση με πρόοδο",
+      "skill": "dg-data-exchange",
+      "status": "tested",
+      "version": "1.0.0",
+      "env": [],
+      "requires": [
+        "dg-admin-shell",
+        "dg-auth-rbac"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "opencar",
+      "group": "vehicles",
+      "count": 0,
+      "repos": [],
+      "name": "Στοιχεία οχήματος από την πινακίδα (opencar.data.gov.gr): μάρκα, μοντέλο, κατηγορία, χρώμα, ασφάλιση, ΚΤΕΟ, κατάσταση κυκλοφορίας",
+      "skill": "dg-opencar",
+      "status": "core-tested",
+      "version": "0.1.0",
+      "env": [],
+      "requires": [],
+      "fromCustomer": [],
+      "offer": {
+        "when": "πινακίδ|οχήμα|όχημα|αυτοκίνητ|lpr|anpr|πάρκινγκ|parking|συνεργεί|πλυντήρι|ενοικίαση αυτοκ|στόλο",
+        "text": "Με μόνη την πινακίδα φέρνουμε αυτόματα από το δημόσιο μητρώο οχημάτων (opencar.data.gov.gr) μάρκα, μοντέλο, κατηγορία, χρώμα, αν το όχημα είναι ασφαλισμένο και πότε λήγει το ΚΤΕΟ, χωρίς πληκτρολόγηση και χωρίς κόστος ανά αναζήτηση"
+      },
+      "customerName": null,
+      "ready": true
+    },
+    {
+      "id": "workflow",
+      "group": "foundation",
+      "count": 0,
+      "repos": [],
+      "name": "Ροές εργασίας με React Flow: βήματα με μετρητή και κατάσταση, ενέργειες σε κάθε βήμα, μία στήλη στο κινητό",
+      "skill": "dg-workflow",
+      "status": "tested",
+      "version": "1.0.0",
+      "env": [],
+      "requires": [
+        "dg-admin-shell"
+      ],
+      "fromCustomer": [],
+      "offer": null,
+      "customerName": null,
+      "ready": true
+    }
+  ],
+  "designSystems": [
+    {
+      "name": "dg-design-system",
+      "use": "ΠΑΝΤΑ για admin / εσωτερικές οθόνες",
+      "description": "Apply the DGsoft Design System (Fluent 2 + DG brand) when building or styling UI in any DGsoft / DGsmart / DG-GDPR / A-Sisyphus / dgwoocommerce Next.js app. Trigger when the user asks to \"use DG design system\", \"apply DG brand\", \"/dg-design-system\", \"install dg design system in this project\", \"style",
+      "components": [
+        "avatar",
+        "badge",
+        "button",
+        "input"
+      ],
+      "tokens": true,
+      "path": "/Users/kozyris/.claude/skills/dg-design-system"
+    },
+    {
+      "name": "nova-design-system",
+      "use": "ΜΟΝΟ για υλικό NOVA",
+      "description": "Use for any NOVA / NOVA Business presentation, proposal, slide, document or web page (incl. NOVA·CCM·DGSMART joint work) to apply NOVA's brand: colours, Manrope type, slide components, logos.",
+      "components": [],
+      "tokens": false,
+      "path": "/Users/kozyris/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/nova-design-system/skills/nova-design-system"
+    },
+    {
+      "name": "vengeance-ui",
+      "use": "έτοιμα components πάνω σε shadcn/ui για κάθε DGSoft έργο (public, landing, sections)",
+      "description": "Default extended component library (Vengeance UI) for every DGSoft Next.js/React project, on top of shadcn/ui. Use whenever building or redesigning UI, landing pages, heroes, carousels, galleries, navbars, sections or animated elements.",
+      "components": [],
+      "tokens": false,
+      "path": "/Users/kozyris/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/vengeance-ui/skills/vengeance-ui"
+    },
+    {
+      "name": "wwa-design-system",
+      "use": "ΜΟΝΟ για το public site της WWA",
+      "description": "Design system του ΔΗΜΟΣΙΟΥ site της World Wide Associates (WWA, wwa-espa.com) — σύμβουλοι ΕΣΠΑ. Για κάθε public σελίδα, component, mockup, email ή Claude Design canvas της WWA (Next.js 16 + shadcn + GSAP ή HTML). ΔΕΝ ισχύει για το διαχειριστικό (admin) της WWA, που έχει δικό του UI/UX.",
+      "components": [],
+      "tokens": false,
+      "path": "/Users/kozyris/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/wwa-design-system/skills/wwa-design-system"
+    }
+  ]
+}

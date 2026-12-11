@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T11:31:30.662Z",
- "count": 369,
+ "generated": "2026-12-11T05:14:23.931Z",
+ "count": 386,
  "skills": [
   {
    "name": "adobe",
@@ -376,7 +376,7 @@
   },
   {
    "name": "dg-proposal-builder",
-   "desc": "Παράγει επαγγελματικές DG-branded προτάσεις λογισμικού σε Word (.docx) με σταθερό τεχνολογικό stack (Next.js 16.2+, Prisma ORM, MySQL, Tailwind CSS 4.1). Use when the user provides a description (text, .md, or .docx) of a software project and asks to \"δημιουργ",
+   "desc": "Παράγει επαγγελματικές DG-branded προτάσεις λογισμικού σε Word (.docx) με σταθερό τεχνολογικό stack (Next.js 16.2+, Prisma ORM, PostgreSQL μέσω PgBouncer, Tailwind CSS 4.1). Use when the user provides a description (text, .md, or .docx) of a software project a",
    "category": "design",
    "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/dg-proposal-builder/skills/dg-proposal-builder/SKILL.md"
   },
@@ -937,6 +937,108 @@
    "desc": "Design system του ΔΗΜΟΣΙΟΥ site της World Wide Associates (WWA, wwa-espa.com) — σύμβουλοι ΕΣΠΑ. Για κάθε public σελίδα, component, mockup, email ή Claude Design canvas της WWA (Next.js 16 + shadcn + GSAP ή HTML). ΔΕΝ ισχύει για το διαχειριστικό (admin) της WWA",
    "category": "design",
    "source": "~/.claude/plugins/synced/bc1ad4e8-692d-4015-8af0-849e751f0c11_33f65fcc-cdf2-46c3-b9e8-d2016f8c0f81/wwa-design-system/skills/wwa-design-system/SKILL.md"
+  },
+  {
+   "name": "dg-admin-shell",
+   "desc": "Το σταθερό back office κάθε DG εφαρμογής — πλαίσιο με πλαϊνό μενού (κάτω μπάρα στο κινητό), ο ΕΝΑΣ πίνακας δεδομένων (αναζήτηση, ταξινόμηση, αλλαγή πλάτους, επιλογή στηλών, σελίδες, checkbox + μαζικές ενέργειες, μενού γραμμής, accordion, κάρτες στο κινητό), φό",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-admin-shell/SKILL.md"
+  },
+  {
+   "name": "dg-afm",
+   "desc": "Έλεγχος ΑΦΜ για DG εφαρμογές σε μία οθόνη — ελληνικό ΑΦΜ από ΑΑΔΕ (vat.wwa.gr/afm2info) και ΓΕΜΗ (opendata-api.businessportal.gr), ξένο ΑΦΜ από VIES/HMRC/Νορβηγία/Ελβετία με ιστορικό και αριθμό ελέγχου. Χρήση όταν ζητηθεί afm2info, ΑΦΜ, ΑΑΔΕ στοιχεία επιχείρησ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-afm/SKILL.md"
+  },
+  {
+   "name": "dg-agent",
+   "desc": "Βοηθός AI μέσα σε DG εφαρμογή — συνομιλία στο admin με εργαλεία δεμένα σε δικαιώματα, έγκριση του χρήστη πριν από κάθε αλλαγή, όρια κόστους ημέρας/μήνα, οθόνη κόστους και χρήσης, γνώση από κείμενα (pgvector) και δύο παρόχους (OpenRouter, Claude απευθείας). Χρή",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-agent/SKILL.md"
+  },
+  {
+   "name": "dg-auth-rbac",
+   "desc": "Το σταθερό κομμάτι σύνδεσης και δικαιωμάτων κάθε DG εφαρμογής — Auth.js v5 με 2FA (κωδικός + 6ψήφιος κωδικός στο email), εγγραφή, «ξέχασα τον κωδικό», σύνδεση με Microsoft / Google / Facebook, και RBAC με ρόλους στη βάση και δικαιώματα στον κώδικα (PostgreSQL ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-auth-rbac/SKILL.md"
+  },
+  {
+   "name": "dg-channels",
+   "desc": "Wolt Marketplace και efood σε ένα σημείο για DG εφαρμογές (middleware). Παραγγελίες από τις δύο πλατφόρμες σε κοινό σχήμα, μάζεμα/αποδοχή/ακύρωση/επιστροφές, απόθεμα και τιμές προς τις πλατφόρμες, κλείσιμο καταστήματος, ενιαίο REST API με κλειδιά και υπογεγραμ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-channels/SKILL.md"
+  },
+  {
+   "name": "dg-couriers",
+   "desc": "Αποστολές με courier για DG εφαρμογές — μία οθόνη για ACS, BOX NOW, ΕΛΤΑ Courier, Γενική Ταχυδρομική, ASAP και Wolt Drive. Έκδοση voucher, ετικέτα PDF, ακύρωση, κλείσιμο ημέρας (ACS, Γενική), παρακολούθηση με cron και webhook, email στον πελάτη σε κάθε αλλαγή,",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-couriers/SKILL.md"
+  },
+  {
+   "name": "dg-data-exchange",
+   "desc": "Εισαγωγή και εξαγωγή Excel/CSV για ΟΠΟΙΑΔΗΠΟΤΕ οντότητα ή πίνακα μιας DG εφαρμογής, με τη λογική αντιστοίχισης του euronics — ο χρήστης ανεβάζει το αρχείο όπως το έχει, οι στήλες προτείνονται σε πεδία (ίδιο όνομα, συνώνυμο, μνήμη από την προηγούμενη φορά), οι ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-data-exchange/SKILL.md"
+  },
+  {
+   "name": "dg-mailgun",
+   "desc": "Αποστολή email μέσω Mailgun σε DG εφαρμογές — μία συνάρτηση `sendMail` για όλο το έργο, ιστορικό ανά παραλήπτη (EmailLog), φραγμός που πριν το live στέλνει μόνο σε χρήστες της εφαρμογής, webhook με έλεγχο υπογραφής που γυρίζει «παραδόθηκε / άνοιξε / απέτυχε», ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-mailgun/SKILL.md"
+  },
+  {
+   "name": "dg-media",
+   "desc": "Βιβλιοθήκη αρχείων (media gallery) με Bunny CDN για DG εφαρμογές — ανέβασμα με πρόοδο ανά αρχείο, εικόνες σε WebP με μικρογραφία (sharp), φάκελοι, μαζική μετακίνηση και διαγραφή, αντικατάσταση αρχείου, έλεγχος «εικόνες χωρίς περιγραφή», πεδίο `MediaPicker` για",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-media/SKILL.md"
+  },
+  {
+   "name": "dg-mydata",
+   "desc": "Παραστατικά στην ΑΑΔΕ (myDATA) για DG εφαρμογές. Αποστολή τιμολογίων, αποδείξεων λιανικής και πιστωτικών (SendInvoices), ΜΑΡΚ και QR, ακύρωση (CancelInvoice), λήψη τιμολογίων προμηθευτών (RequestDocs), έλεγχος «πέρασε ή όχι» χωρίς διπλή αποστολή. Use when code",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-mydata/SKILL.md"
+  },
+  {
+   "name": "dg-newsletter",
+   "desc": "Newsletter για DG εφαρμογές — σχεδιασμός email με ζώνες (κεφαλίδα, κείμενο, εικόνα, κουμπί…) και ζωντανή προεπισκόπηση υπολογιστή/κινητού, συνδρομητές με διπλή επιβεβαίωση (double opt-in), υποχρεωτική δοκιμή πριν την αποστολή, αποστολή τώρα ή προγραμματισμένη ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-newsletter/SKILL.md"
+  },
+  {
+   "name": "dg-ocr",
+   "desc": "Ανάγνωση τιμολογίων και αποδείξεων από φωτογραφία ή PDF με μοντέλο όρασης, για DG εφαρμογές. Δίνει προμηθευτή, ΑΦΜ, αριθμό, ημερομηνία, ΜΑΡΚ, είδη και σύνολα, λέει τι δεν συμφωνεί, και περιμένει έγκριση ανθρώπου. Use when code reads documents with OCR / vision",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-ocr/SKILL.md"
+  },
+  {
+   "name": "dg-opencar",
+   "desc": "Στοιχεία οχήματος από ελληνική πινακίδα μέσω του δημόσιου opencar.data.gov.gr (μάρκα, μοντέλο, κατηγορία, χρώμα, ασφάλιση, ΚΤΕΟ, κατάσταση κυκλοφορίας). Use when μια DG εφαρμογή χρειάζεται «βρες το όχημα από την πινακίδα», έλεγχο ασφάλισης ή ΚΤΕΟ, ή να γεμίσει",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-opencar/SKILL.md"
+  },
+  {
+   "name": "dg-payments",
+   "desc": "Πληρωμές με Viva Smart Checkout για DG εφαρμογές — αίτημα πληρωμής με σύνδεσμο προς τον πελάτη, δημόσια σελίδα πληρωμής, επιβεβαίωση κάθε πληρωμής απευθείας από το Viva (ποτέ από το webhook ή το return URL), επιστροφές χρημάτων με επιβεβαίωση, εντοπισμός διπλή",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-payments/SKILL.md"
+  },
+  {
+   "name": "dg-softone",
+   "desc": "SoftOne ERP για DG εφαρμογές — client για τα επίσημα Web Services (login → authenticate, μία σύνδεση τη μέρα στη βάση, Windows-1253, εγγραφές κλειστές) και μηχανισμός συγχρονισμού προς τοπικούς πίνακες με οθόνη /admin/softone (κατάσταση, «Τρέξε τώρα» με πρόοδο",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-softone/SKILL.md"
+  },
+  {
+   "name": "dg-workflow",
+   "desc": "Παρουσίαση ροών εργασίας (workflows) με React Flow σε DG εφαρμογές — κάθε βήμα δείχνει πόσες εγγραφές έχει τώρα και αν πάει καλά, πατιέται και ανοίγει τις ενέργειές του (σύνδεσμοι ή server actions)· στο κινητό τα βήματα μπαίνουν σε μία στήλη. Use when a projec",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-workflow/SKILL.md"
+  },
+  {
+   "name": "geocoding",
+   "desc": "Geocoding για κάθε DG έργο με geocode.maps.co (δωρεάν, δεδομένα OpenStreetMap) — διεύθυνση → συντεταγμένες, συντεταγμένες → διεύθυνση, δομημένη αναζήτηση με fallback για διευθύνσεις ΑΑΔΕ/ERP. Use when the user mentions geocoding, geocode, γεωκωδικοποίηση, συντ",
+   "category": "dg-component",
+   "source": "~/.claude/skills/geocoding/SKILL.md"
   },
   {
    "name": "cloudflare",

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { listLocalFolders } from './folders';
-import { search, listDocs } from './rag.mjs';
+import { recall, listDocs } from './rag.mjs';
 import { callTool } from './dgproject-mcp.mjs';
 import { listEnvKeys } from './env-manager';
 
@@ -130,7 +130,7 @@ export async function getDossier(repo: string): Promise<Dossier | null> {
   }
 
   let memory: Dossier['memory'] = [];
-  try { memory = (await search(`${repo} ${f.pmsName || ''} ${analysis?.business_domain || ''}`.slice(0, 300), 8)).map((h: any) => ({ title: h.title, score: h.score, kind: h.kind })); } catch {}
+  try { memory = (await recall(`${repo} ${f.pmsName || ''} ${analysis?.business_domain || ''}`.slice(0, 300), { k: 8, log: false })).hits.map((h: any) => ({ title: h.title, score: h.score, kind: h.kind })); } catch {}
 
   let documents: Dossier['documents'] = [];
   try { documents = await listDocs(repo); } catch {}

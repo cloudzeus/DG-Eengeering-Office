@@ -16,7 +16,7 @@ interface AvatarProps {
 }
 
 const sizeMap = {
-  xs: { size: 'h-6 w-6', text: 'text-[10px]' },
+  xs: { size: 'h-6 w-6', text: 'text-[length:var(--fs-10)]' },
   sm: { size: 'h-8 w-8', text: 'text-xs' },
   md: { size: 'h-10 w-10', text: 'text-sm' },
   lg: { size: 'h-12 w-12', text: 'text-base' },

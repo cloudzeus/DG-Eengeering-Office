@@ -43,7 +43,7 @@ export default function ProjectDb({ repo, hasDbUrl, hasProdUrl }: { repo: string
       </div>
 
       {msg && <p className={`text-caption ${msg.startsWith('✓') ? 'text-success-500' : 'text-danger-500'}`}>{msg}</p>}
-      {out && <pre className="text-[10.5px] whitespace-pre-wrap bg-neutral-6 border border-neutral-16 rounded p-2 max-h-40 overflow-auto">{out}</pre>}
+      {out && <pre className="text-[length:var(--fs-10-5)] whitespace-pre-wrap bg-neutral-6 border border-neutral-16 rounded p-2 max-h-40 overflow-auto">{out}</pre>}
     </div>
   );
 }

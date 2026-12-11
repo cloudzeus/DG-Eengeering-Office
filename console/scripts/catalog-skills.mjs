@@ -49,15 +49,22 @@ for (const root of ROOTS) {
     if (!desc || desc.length < 10) continue;
     const key = name.toLowerCase();
     if (seen.has(key)) continue; // prefer first (skills/ before plugins)
-    seen.set(key, { name, desc, category: catOf(name, desc), source: f.replace(HOME, '~') });
+    // Τα δικά μας components (έχουν component.json) μπαίνουν με όλη την περιγραφή και την αρχή του SKILL.md: από αυτά διαλέγει ο σχεδιασμός νέου έργου.
+    let full = null;
+    try {
+      const c = JSON.parse(fs.readFileSync(path.join(path.dirname(f), 'component.json'), 'utf8'));
+      const md = fs.readFileSync(f, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '').replace(/\n{3,}/g, '\n\n').trim();
+      full = `Έτοιμο component DG: ${name} (έκδοση ${c.version}, κατάσταση ${c.status}${c.ui ? ', με οθόνες' : ', χωρίς οθόνες'}). ${c.name}. ${(fm.description || '').replace(/\s+/g, ' ').trim()} Χρειάζεται: ${(c.requires || []).join(', ') || 'τίποτα'}. Πίνακες: ${(c.prisma || []).join(', ') || 'κανένας'}. Ρυθμίσεις: ${(c.env || []).join(', ') || 'καμία'}.\n\n${md}`.slice(0, 3500);
+    } catch { /* απλό skill */ }
+    seen.set(key, { name, desc, category: full ? 'dg-component' : catOf(name, desc), source: f.replace(HOME, '~'), full });
   }
 }
 const skills = [...seen.values()].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
-fs.writeFileSync(path.join(path.resolve(process.cwd(), '..'), 'registry/skills.json'), JSON.stringify({ generated: new Date().toISOString(), count: skills.length, skills }, null, 1));
+fs.writeFileSync(path.join(path.resolve(process.cwd(), '..'), 'registry/skills.json'), JSON.stringify({ generated: new Date().toISOString(), count: skills.length, skills: skills.map(({ full, ...r }) => r) }, null, 1));
 console.log(`cataloged ${skills.length} skills`);
 
 let n = 0;
-for (const s of skills) { await upsertChunk({ kind: 'skill', sourceRef: `skill:${s.name}`, title: `skill: ${s.name}`, body: `[${s.category}] ${s.name} — ${s.desc}` }); n++; }
+for (const s of skills) { await upsertChunk({ kind: 'skill', sourceRef: `skill:${s.name}`, title: `skill: ${s.name}`, body: s.full ?? `[${s.category}] ${s.name} — ${s.desc}` }); n++; }
 console.log(`ingested ${n} skills into memory`);
 const byCat = {};
 for (const s of skills) byCat[s.category] = (byCat[s.category] || 0) + 1;

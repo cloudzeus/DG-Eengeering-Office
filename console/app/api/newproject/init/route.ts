@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   let b: any; try { b = await req.json(); } catch { return Response.json({ error: 'bad json' }, { status: 400 }); }
   if (!b.name?.trim() || !b.description?.trim()) return Response.json({ error: 'name + description required' }, { status: 400 });
   try {
-    const project = await callTool('create_project', { name: b.name.slice(0, 200), description: (b.description || '').slice(0, 2000), status: 'active', is_internal: false });
+    const project = b.pmsId ? { id: b.pmsId, name: b.name } : await callTool('create_project', { name: b.name.slice(0, 200), description: (b.description || '').slice(0, 2000), status: 'active', is_internal: false });
     const pmsId = project?.id;
     if (!pmsId) return Response.json({ error: 'δεν δημιουργήθηκε project' }, { status: 500 });
 

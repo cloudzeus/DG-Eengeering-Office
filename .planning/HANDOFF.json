@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T07:01:11.578Z",
+  "timestamp": "2026-12-11T05:16:21.080Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -18,9 +18,381 @@
   "uncommitted_files": [
     {
       "status": "M",
+      "path": ".claude/hooks/session-start-context.sh"
+    },
+    {
+      "status": "M",
+      "path": ".claude/settings.json"
+    },
+    {
+      "status": "M",
+      "path": ".claude/skills/office-learn/SKILL.md"
+    },
+    {
+      "status": "M",
+      "path": ".gitignore"
+    },
+    {
+      "status": "M",
       "path": ".planning/HANDOFF.json"
+    },
+    {
+      "status": "M",
+      "path": "console/app/api/db/create/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/app/api/db/migrate/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/app/api/newproject/init/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/app/api/pm/task/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/app/api/project/approve/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/CapabilitiesView.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/FolderBrowser.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/LiveStatus.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/NewProjectFlow.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/PMBoard.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/components/ProjectDb.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/globals.css"
+    },
+    {
+      "status": "M",
+      "path": "console/app/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/pm/[repo]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/app/project/[repo]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/analyst.d.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/analyst.mjs"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/design-system/components/avatar.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/design-system/components/badge.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/design-system/components/input.tsx"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/project.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/rag.d.ts"
+    },
+    {
+      "status": "M",
+      "path": "console/lib/rag.mjs"
+    },
+    {
+      "status": "M",
+      "path": "console/package.json"
+    },
+    {
+      "status": "M",
+      "path": "console/prisma/schema.prisma"
+    },
+    {
+      "status": "M",
+      "path": "console/scripts/catalog-skills.mjs"
+    },
+    {
+      "status": "M",
+      "path": "console/scripts/ingest-memory.mjs"
+    },
+    {
+      "status": "M",
+      "path": "console/tailwind.config.ts"
+    },
+    {
+      "status": "M",
+      "path": "memory/corporate/engineering-profile.md"
+    },
+    {
+      "status": "M",
+      "path": "memory/engineering/postgres-exceptions.md"
+    },
+    {
+      "status": "M",
+      "path": "memory/engineering/standard-stack.md"
+    },
+    {
+      "status": "M",
+      "path": "registry/skills.json"
+    },
+    {
+      "status": "M",
+      "path": "state/audit.log.jsonl"
+    },
+    {
+      "status": "M",
+      "path": "state/roadmap.md"
+    },
+    {
+      "status": "??",
+      "path": ".claude/hooks/ingest-skills-if-stale.sh"
+    },
+    {
+      "status": "??",
+      "path": ".claude/launch.json"
+    },
+    {
+      "status": "??",
+      "path": ".claude/skills/office-component/"
+    },
+    {
+      "status": "??",
+      "path": "console/app/api/newproject/create/"
+    },
+    {
+      "status": "??",
+      "path": "console/app/learn/"
+    },
+    {
+      "status": "??",
+      "path": "console/app/pm/[repo]/actions.ts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/customer-needs.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/customer-needs.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/extract.ts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/lessons-core.d.mts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/lessons-core.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/lessons-core.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/lessons.d.mts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/lessons.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/memory-learn.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/memory-learn.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/memory-read-core.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/memory-read-core.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/pms-qa-core.d.mts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/pms-qa-core.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/pms-qa-core.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/pms-qa.d.mts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/pms-qa.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/reuse-report.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/scaffold.d.ts"
+    },
+    {
+      "status": "??",
+      "path": "console/lib/scaffold.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/public/admin-shell-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/agent-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/channels-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/components-project-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/couriers-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/flow-import-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/media-gallery-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/memory-learn-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/memory-monitor-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/mydata-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/newproject-flow-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/newsletter-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/ocr-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/office-ia-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/payments-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/public/softone-sync-mockup.html"
+    },
+    {
+      "status": "??",
+      "path": "console/scripts/log-memory-read.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/scripts/memory-tidy.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/scripts/propose-lesson.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/scripts/test-scaffold.mjs"
+    },
+    {
+      "status": "??",
+      "path": "console/tsconfig.tsbuildinfo"
+    },
+    {
+      "status": "??",
+      "path": "\"memory/experience/lesson-mydata-\\316\\274\\316\\265\\317\\204\\316\\261-\\316\\261\\317\\200\\316\\277-\\317\\207\\316\\261\\316\\274\\316\\265\\316\\275\\316\\267-\\316\\261\\317\\200\\316\\261\\316\\275\\317\\204\\316\\267\\317\\203\\316\\267-\\317\\200\\317\\201\\317\\211\\317\\204\\316\\261-\\316\\265\\316\\273\\316\\265\\316\\263\\317\\207\\316\\277\\317\\202-\\317\\200\\316\\277\\317\\204\\316\\265-\\316\\264\\316\\265\\317\\205\\317\\204\\316\\265\\317\\201\\316\\267-\\316\\261.md\""
+    },
+    {
+      "status": "??",
+      "path": "\"memory/experience/lesson-prisma-cli-\\316\\264\\316\\265\\316\\275-\\316\\264\\316\\271\\316\\261\\316\\262\\316\\261\\316\\266\\316\\265\\316\\271-\\317\\204\\316\\277-env-local.md\""
+    },
+    {
+      "status": "??",
+      "path": "\"memory/experience/lesson-\\316\\261\\317\\201\\317\\207\\316\\265\\316\\271\\316\\261-core-ts-\\316\\263\\316\\271\\316\\261-node-test-\\316\\274\\316\\277\\316\\275\\316\\277-typescript-\\317\\200\\316\\277\\317\\205-\\316\\261\\317\\200\\316\\273\\317\\211\\317\\202-\\316\\261\\317\\206\\316\\261\\316\\271\\317\\201.md\""
+    },
+    {
+      "status": "??",
+      "path": "\"memory/experience/lesson-\\316\\274\\316\\265\\317\\204\\316\\261-\\316\\261\\317\\200\\316\\277-prisma-generate-\\316\\265\\317\\200\\316\\261\\316\\275\\316\\265\\316\\272\\316\\272\\316\\271\\316\\275\\316\\267\\317\\203\\316\\267-\\317\\204\\316\\277\\317\\205-dev-server.md\""
+    },
+    {
+      "status": "??",
+      "path": "\"memory/experience/lesson-\\316\\275\\316\\265\\316\\261-\\316\\265\\317\\201\\316\\263\\316\\261-\\317\\200\\316\\261\\316\\275\\317\\204\\316\\261-postgresql-\\316\\274\\316\\265\\317\\203\\317\\211-pgbouncer.md\""
+    },
+    {
+      "status": "??",
+      "path": "registry/components/house-rules.md"
+    },
+    {
+      "status": "??",
+      "path": "registry/components/integrations-catalog.json"
+    },
+    {
+      "status": "??",
+      "path": "scripts/indexing/build-integrations-catalog.mjs"
     }
   ],
   "next_action": null,
-  "context_notes": "Recent commits:\n65f2c09 office: record DGproject AI-triage fix + MCP ticket/question tools (verified)\n2e997e2 link electornet-ai (euronics-redesign) <-> PMS 'MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE'\n0af2a2a Add PMS project <-> working folder <-> repo binding\n82ef84f DGproject MCP: operator email set + verified live (list_projects)\n28eed66 DGproject MCP fix: repoint global config to launcher + record memory/audit"
+  "context_notes": "Recent commits:\n7a38d38 fix: agent plans use the project's REAL stack/DB, not a hardcoded MySQL stub\n4e7a75b project: live 'is an agent running?' indicator at the top of the dashboard\n609bf73 project: secure .env params + local Postgres create + prod migration\ncd817f6 console: skills/design-systems/capabilities as memory + Capabilities view + flow wiring\n1d9062f console: 'Σήμερα' operating cockpit as home + 'Νέο έργο' flow with ui/ux mockup"
 }

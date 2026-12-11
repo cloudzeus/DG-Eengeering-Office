@@ -35,7 +35,7 @@ export default function CapabilitiesView({ skills }: { skills: Skill[] }) {
       <div className="grid sm:grid-cols-2 gap-2">
         {filtered.map((s, i) => (
           <div key={i} className="bg-neutral-0 border border-neutral-16 rounded-lg p-3">
-            <div className="flex items-center gap-2"><span className="text-body-sm font-semibold">{s.name}</span><span className="text-[10px] text-neutral-60 ml-auto">{LABELS[s.category]?.replace(/^\S+\s/, '') || s.category}</span></div>
+            <div className="flex items-center gap-2"><span className="text-body-sm font-semibold">{s.name}</span><span className="text-[length:var(--fs-10)] text-neutral-60 ml-auto">{LABELS[s.category]?.replace(/^\S+\s/, '') || s.category}</span></div>
             <div className="text-caption text-neutral-60 line-clamp-3">{s.desc}</div>
           </div>
         ))}

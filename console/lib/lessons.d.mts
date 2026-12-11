@@ -1,0 +1,12 @@
+export type Proposal = { kind?: 'lesson' | 'merge' | 'retire'; question: string; title: string; statement: string; why: string; evidence: string; validation: 'tested' | 'source' | 'assumption'; ifYes: string; ifNo: string; scope?: string | null; sourceTask: string; supersedesRef?: string; supersedesTitle?: string; similar?: unknown };
+export type Similar = { sourceRef: string; title: string; score?: number; helped?: number; notHelped?: number; role?: string; body: string };
+export type Lesson = Required<Omit<Proposal, 'similar' | 'supersedesRef' | 'supersedesTitle' | 'scope'>> & { id: string; scope: string | null; similar: Similar[] | null; supersedesRef: string | null; supersedesTitle: string | null; status: string; note: string | null; createdAt: Date; decidedAt: Date | null };
+export function propose(p: Proposal): Promise<{ id: string; existing: boolean; status: string }>;
+export function decide(id: string, status: string, note?: string): Promise<{ id: string; status: string; file: string | null; label: string }>;
+export function undo(id: string): Promise<boolean>;
+export function reindexLessons(): Promise<number>;
+export function pending(): Promise<Lesson[]>;
+export function pendingCount(): Promise<number>;
+export function decided(take?: number): Promise<Lesson[]>;
+export function lessonCounts(): Promise<{ status: string; _count: number }[]>;
+export function tidy(o?: { sameAbove?: number; neverAfter?: number }): Promise<{ id: string; existing: boolean; status: string }[]>;

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DG Office — IA & UI mockup</title>
+<style>
+:root{
+--dg-red-500:#E31E2A;--dg-red-600:#C8121D;
+--b-500:#0078D4;--b-600:#106EBE;--b-50:#EFF6FC;--b-100:#DEECF9;
+--n0:#fff;--n4:#FAFAFA;--n6:#F5F4F3;--n8:#F3F2F1;--n10:#EDEBE9;--n20:#D1D1D1;
+--n40:#8A8A8A;--n50:#707070;--n60:#5C5C5C;--n70:#424242;--n90:#1F1F1F;
+--ok:#107C10;--ok-50:#DFF6DD;--warn:#CA5D00;--warn-50:#FFF4CE;--err:#A4262C;--err-50:#FED9CC;
+--sh2:0 1px 2px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.06);
+--sh8:0 4px 8px rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.10);
+--r:6px;--r-lg:10px;
+/* density 8 — dense/dashboard */
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;
+--font:'Segoe UI Variable','Segoe UI',Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--n8);color:var(--n90);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+svg{display:block;flex:none}
+.muted{color:var(--n60)}
+.cap{font-size:12px;color:var(--n60)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--n50)}
+
+/* ---- picker ---- */
+.picker{position:sticky;top:0;z-index:50;display:flex;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);background:var(--n90);color:#fff;font-size:12px}
+.picker b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#bdbdbd;margin-right:var(--s2)}
+.picker button{background:transparent;border:1px solid #4a4a4a;color:#e8e8e8;border-radius:999px;padding:4px 12px;font-size:12px}
+.picker button[aria-selected="true"]{background:#fff;color:var(--n90);border-color:#fff;font-weight:600}
+.screen{display:none}.screen.on{display:block}
+
+/* ---- shell ---- */
+.shell{display:grid;grid-template-columns:216px 1fr;min-height:calc(100vh - 37px)}
+.side{background:var(--n6);border-right:1px solid var(--n10);padding:var(--s3) var(--s2);display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:var(--s2);padding:var(--s2);margin-bottom:var(--s3)}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:var(--dg-red-500);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.nav{display:flex;align-items:center;gap:10px;padding:7px var(--s2);border-radius:var(--r);color:var(--n70);min-height:34px}
+.nav:hover{background:var(--n10)}
+.nav[aria-current="page"]{background:var(--n0);box-shadow:var(--sh2);color:var(--n90);font-weight:600}
+.nav[aria-current="page"] .ic{color:var(--b-600)}
+.nav .ic{color:var(--n50)}
+.nav .badge{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--dg-red-500);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.nav .badge.q{background:var(--n20);color:var(--n70)}
+.side hr{border:0;border-top:1px solid var(--n10);margin:var(--s3) var(--s1)}
+.pin{display:flex;align-items:center;gap:var(--s2);padding:5px var(--s2);border-radius:var(--r);font-size:13px;color:var(--n70)}
+.pin:hover{background:var(--n10)}
+.pin .dot{width:7px;height:7px;border-radius:50%;background:var(--n20)}
+.pin .dot.live{background:var(--ok);box-shadow:0 0 0 3px var(--ok-50)}
+.pin .dot.wait{background:var(--warn);box-shadow:0 0 0 3px var(--warn-50)}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);height:48px;background:rgba(250,250,250,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--n10);position:sticky;top:37px;z-index:20}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--n60);min-width:0}
+.crumb b{color:var(--n90)}
+.search{margin-left:auto;display:flex;align-items:center;gap:var(--s2);width:300px;height:30px;padding:0 var(--s2);background:var(--n0);border:1px solid var(--n20);border-radius:var(--r);color:var(--n50);font-size:13px}
+.search kbd{margin-left:auto;font:inherit;font-size:11px;background:var(--n8);border:1px solid var(--n20);border-radius:4px;padding:1px 5px;color:var(--n60)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 var(--s3);border-radius:var(--r);border:1px solid var(--n20);background:var(--n0);color:var(--n90);font-size:13px;font-weight:600}
+.btn:hover{background:var(--n8)}
+.btn-p{background:var(--b-500);border-color:var(--b-500);color:#fff}.btn-p:hover{background:var(--b-600)}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.body{padding:var(--s4);overflow:auto}
+.wrap{max-width:1180px;margin:0 auto}
+
+.card{background:var(--n0);border:1px solid var(--n10);border-radius:var(--r-lg);box-shadow:var(--sh2)}
+.card.pad{padding:var(--s4)}
+h2.sec{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--n50);margin:var(--s6) 0 var(--s2)}
+h2.sec:first-child{margin-top:0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--n8);color:var(--n70);border:1px solid transparent}
+.chip.ok{background:var(--ok-50);color:#0b5c0b}.chip.warn{background:var(--warn-50);color:#8a3f00}
+.chip.err{background:var(--err-50);color:var(--err)}.chip.info{background:var(--b-50);color:var(--b-700,#005A9E)}
+.chip.out{background:var(--n0);border-color:var(--n20);color:var(--n60)}
+.chip button,button.chip{cursor:pointer}
+.ag{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:700;flex:none}
+.bar{height:6px;border-radius:999px;background:var(--n10);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--b-500)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--n50);font-weight:600;padding:var(--s2) var(--s3);border-bottom:1px solid var(--n10);position:sticky;top:0;background:var(--n0)}
+td{padding:9px var(--s3);border-bottom:1px solid var(--n6);vertical-align:middle}
+tr:hover td{background:var(--n4)}
+.row-t{font-weight:600}
+.facets{display:flex;flex-direction:column;gap:var(--s4)}
+.facet label{display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--n70);padding:3px 0}
+.facet label span.n{margin-left:auto;font-size:12px;color:var(--n50)}
+.tabs{display:flex;gap:2px;padding:0 var(--s4);background:var(--n4);border-bottom:1px solid var(--n10);position:sticky;top:85px;z-index:19}
+.tab{padding:9px var(--s3);font-size:13px;color:var(--n60);border-bottom:2px solid transparent}
+.tab[aria-selected="true"]{color:var(--n90);font-weight:600;border-bottom-color:var(--dg-red-500)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s4);align-items:start}
+.gate{border:1px solid var(--warn);background:var(--warn-50);border-radius:var(--r-lg);padding:var(--s3) var(--s4)}
+.stack{display:flex;flex-direction:column;gap:var(--s2)}
+.item{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3);border:1px solid var(--n10);border-radius:var(--r);background:var(--n0)}
+.item:hover{border-color:var(--b-500)}
+.kpi{display:flex;gap:var(--s6);padding:var(--s3) var(--s4)}
+.kpi div b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+@media(max-width:1023px){.shell{grid-template-columns:56px 1fr}.side .t,.nav .badge,.pin .t{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="picker" role="tablist">
+  <b>Mockup</b>
+  <button role="tab" aria-selected="true"  data-s="s1">1 · Σήμερα</button>
+  <button role="tab" aria-selected="false" data-s="s2">2 · Έργα (χαρτοφυλάκιο)</button>
+  <button role="tab" aria-selected="false" data-s="s3">3 · Έργο → Σχέδιο &amp; ομάδα</button>
+  <button role="tab" aria-selected="false" data-s="s4">4 · Μνήμη &amp; επαλήθευση</button>
+  <span style="margin-left:auto;color:#9a9a9a">DG tokens · πυκνότητα 8/10 · χωρίς emoji ως εικονίδια</span>
+</div>
+
+<!-- ============ SCREEN 1 : ΣΗΜΕΡΑ ============ -->
+<section class="screen on" id="s1">
+<div class="shell">
+  <nav class="side" aria-label="Κύρια πλοήγηση">
+    <div class="brand"><span class="mark">DG</span><span class="t" style="font-weight:600">Office</span></div>
+    <a class="nav" aria-current="page" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span class="t">Σήμερα</span><span class="badge">3</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span class="t">Έργα</span><span class="badge q">157</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg><span class="t">Μνήμη</span><span class="badge">7</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg><span class="t">Ομάδα</span><span class="badge q">24</span></a>
+    <hr>
+    <div class="lbl" style="padding:0 var(--s2) var(--s1)"><span class="t">Καρφιτσωμένα</span></div>
+    <a class="pin" href="#"><span class="dot live"></span><span class="t">electornet-ai</span></a>
+    <a class="pin" href="#"><span class="dot wait"></span><span class="t">gellatocentral</span></a>
+    <a class="pin" href="#"><span class="dot"></span><span class="t">hdckolleris</span></a>
+    <a class="pin" href="#"><span class="dot"></span><span class="t">b2beuronics</span></a>
+    <hr>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="3"/></svg><span class="t">Φάκελοι</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M4 20h16"/></svg><span class="t">Δυνατότητες</span></a>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><b>Σήμερα</b><span>· Τρίτη 10 Δεκ</span></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Αναζήτηση σε έργα, μνήμη, εργασίες<kbd>⌘K</kbd></div>
+      <button class="btn btn-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Νέο έργο</button>
+    </header>
+    <div class="body"><div class="wrap">
+      <div class="card kpi" style="margin-bottom:var(--s4)">
+        <div><b class="num" style="color:var(--dg-red-600)">3</b><span class="cap">χρειάζονται εσένα</span></div>
+        <div><b class="num">5</b><span class="cap">τρέχουν τώρα</span></div>
+        <div><b class="num">2</b><span class="cap">έτοιμα για review</span></div>
+        <div style="margin-left:auto;text-align:right"><b class="num">7</b><span class="cap">εγγραφές μνήμης χωρίς επαλήθευση</span></div>
+      </div>
+
+      <h2 class="sec">Χρειάζονται εσένα τώρα</h2>
+      <div class="stack">
+        <div class="item" style="border-left:3px solid var(--warn)">
+          <span class="ag" style="background:#0078D4">PSA</span>
+          <div style="min-width:0;flex:1">
+            <div class="row-t">Έγκριση σχεδίου: 11 εργασίες για «Διασύνδεση WooCommerce — ΑΦΟΙ ΚΛΑΔΗ»</div>
+            <div class="cap">principal-software-architect · πρότεινε ανάλυση σε 11 tasks · 4 ειδικότητες</div>
+          </div>
+          <button class="btn">Δες το σχέδιο</button><button class="btn btn-ok">Έγκριση</button>
+        </div>
+        <div class="item" style="border-left:3px solid var(--err)">
+          <span class="ag" style="background:#A4262C">CYB</span>
+          <div style="min-width:0;flex:1">
+            <div class="row-t">Ερώτηση agent: να αλλάξω το .env σε production του gellatocentral;</div>
+            <div class="cap">cybersecurity-engineer · μπλοκαρισμένο 42′ · πύλη έγκρισης: production</div>
+          </div>
+          <button class="btn">Όχι</button><button class="btn btn-p">Απάντησε</button>
+        </div>
+        <div class="item" style="border-left:3px solid var(--b-500)">
+          <span class="ag" style="background:#5c5c5c">KNW</span>
+          <div style="min-width:0;flex:1">
+            <div class="row-t">7 νέες εγγραφές μνήμης περιμένουν επαλήθευση</div>
+            <div class="cap">knowledge-engineer · 2 σε σύγκρουση με υπάρχουσα γνώση (stack: MySQL vs Postgres)</div>
+          </div>
+          <button class="btn btn-p">Άνοιξε την ουρά</button>
+        </div>
+      </div>
+
+      <h2 class="sec">Τρέχουν — οι agents δουλεύουν</h2>
+      <div class="stack">
+        <div class="item">
+          <span class="ag" style="background:#0078D4">BE</span>
+          <div style="flex:1;min-width:0">
+            <div class="row-t">Webhook παραγγελιών → ουρά inbox</div>
+            <div class="cap">backend-engineer · electornet-ai · ~8′ απομένουν</div>
+            <div style="display:flex;gap:var(--s2);align-items:center;margin-top:6px"><div class="bar" style="flex:1"><i style="width:64%"></i></div><span class="cap num">64%</span></div>
+          </div>
+        </div>
+        <div class="item">
+          <span class="ag" style="background:#8A8A8A">UIUX</span>
+          <div style="flex:1;min-width:0">
+            <div class="row-t">Mockup οθόνης «Παραγγελίες» πριν την υλοποίηση</div>
+            <div class="cap">ui-ux-designer · gellatocentral · περιμένει έγκριση mockup</div>
+            <div style="display:flex;gap:var(--s2);align-items:center;margin-top:6px"><div class="bar" style="flex:1"><i style="width:90%;background:var(--warn)"></i></div><span class="cap num">90%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec">Έτοιμα για σένα</h2>
+      <div class="item">
+        <span class="ag" style="background:#107C10">QA</span>
+        <div style="flex:1"><div class="row-t">Ανεξάρτητο review: sync SoftOne → Woo (12/12 tests)</div><div class="cap">qa-testing-engineer · hdckolleris · reviewer ≠ author</div></div>
+        <button class="btn">Άνοιξε</button>
+      </div>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ SCREEN 2 : ΕΡΓΑ ============ -->
+<section class="screen" id="s2">
+<div class="shell">
+  <nav class="side" aria-label="Κύρια πλοήγηση">
+    <div class="brand"><span class="mark">DG</span><span class="t" style="font-weight:600">Office</span></div>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span class="t">Σήμερα</span><span class="badge">3</span></a>
+    <a class="nav" aria-current="page" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span class="t">Έργα</span><span class="badge q">157</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg><span class="t">Μνήμη</span><span class="badge">7</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg><span class="t">Ομάδα</span><span class="badge q">24</span></a>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><span>Έργα</span><span>›</span><b>Όλα τα έργα της εταιρίας</b></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Φιλτράρισε 157 έργα<kbd>⌘K</kbd></div>
+      <button class="btn">Σύγκριση</button><button class="btn btn-ok">＋ Νέο έργο</button>
+    </header>
+    <div class="body"><div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s4);max-width:1320px;margin:0 auto">
+      <aside class="facets">
+        <div class="facet"><div class="lbl">Κατάσταση</div>
+          <label><input type="checkbox" checked>Ενεργά<span class="n num">21</span></label>
+          <label><input type="checkbox">Σε σχεδίαση<span class="n num">4</span></label>
+          <label><input type="checkbox">Αρχειοθετημένα<span class="n num">38</span></label>
+        </div>
+        <div class="facet"><div class="lbl">Πελάτης</div>
+          <label><input type="checkbox">ΑΦΟΙ ΚΛΑΔΗ<span class="n num">3</span></label>
+          <label><input type="checkbox">Kolleris<span class="n num">6</span></label>
+          <label><input type="checkbox">Euronics<span class="n num">4</span></label>
+          <label><input type="checkbox">Εσωτερικό DG<span class="n num">31</span></label>
+        </div>
+        <div class="facet"><div class="lbl">Stack</div>
+          <label><input type="checkbox">Next.js<span class="n num">44</span></label>
+          <label><input type="checkbox">Postgres<span class="n num">12</span></label>
+          <label><input type="checkbox">MySQL<span class="n num">29</span></label>
+          <label><input type="checkbox">SoftOne<span class="n num">17</span></label>
+        </div>
+        <div class="facet"><div class="lbl">Κάλυψη</div>
+          <label><input type="checkbox">Χωρίς ανάλυση<span class="n num">121</span></label>
+          <label><input type="checkbox">Χωρίς PMS<span class="n num">68</span></label>
+          <label><input type="checkbox">Χωρίς μνήμη<span class="n num">133</span></label>
+        </div>
+      </aside>
+      <div>
+        <div style="display:flex;gap:var(--s2);align-items:center;margin-bottom:var(--s3);flex-wrap:wrap">
+          <span class="chip info">Ενεργά · 21</span>
+          <span class="chip out">ταξινόμηση: τελευταία κίνηση ▾</span>
+          <span class="cap" style="margin-left:auto">157 έργα · 36 αναλυμένα · 89 συνδεδεμένα με φάκελο</span>
+        </div>
+        <div class="card" style="overflow-x:auto"><div style="min-width:760px">
+        <table>
+          <thead><tr><th style="width:30%">Έργο</th><th>Πελάτης</th><th>Stack</th><th>PMS</th><th style="width:110px">Μνήμη</th><th>Ομάδα</th><th>Τελευταία κίνηση</th></tr></thead>
+          <tbody>
+            <tr><td><div class="row-t">electornet-ai</div><div class="cap">/PROJECTS/electornet-ai</div></td>
+              <td>Εσωτερικό DG</td><td><span class="chip">Next.js</span> <span class="chip">Postgres</span></td>
+              <td><span class="chip ok">συνδεδεμένο</span></td>
+              <td><div class="bar"><i style="width:78%"></i></div><span class="cap num">78%</span></td>
+              <td><div style="display:flex;gap:3px"><span class="ag" style="background:#0078D4">BE</span><span class="ag" style="background:#107C10">QA</span></div></td>
+              <td class="num">πριν 12′ <span class="chip ok" style="margin-left:4px">live</span></td></tr>
+            <tr><td><div class="row-t">Διασύνδεση WooCommerce</div><div class="cap">dgwoocommSoftOne</div></td>
+              <td>ΑΦΟΙ ΚΛΑΔΗ</td><td><span class="chip">Next.js</span> <span class="chip">SoftOne</span></td>
+              <td><span class="chip ok">συνδεδεμένο</span></td>
+              <td><div class="bar"><i style="width:55%"></i></div><span class="cap num">55%</span></td>
+              <td><div style="display:flex;gap:3px"><span class="ag" style="background:#CA5D00">INT</span><span class="ag" style="background:#107C10">S1</span></div></td>
+              <td class="num">πριν 2 ώρες <span class="chip warn" style="margin-left:4px">έγκριση</span></td></tr>
+            <tr><td><div class="row-t">gellatocentral</div><div class="cap">3 φάκελοι · web · mobile · docs</div></td>
+              <td>Gellato</td><td><span class="chip">Next.js</span> <span class="chip">MySQL</span></td>
+              <td><span class="chip ok">συνδεδεμένο</span></td>
+              <td><div class="bar"><i style="width:41%"></i></div><span class="cap num">41%</span></td>
+              <td><div style="display:flex;gap:3px"><span class="ag" style="background:#8A8A8A">UX</span></div></td>
+              <td class="num">πριν 6 ώρες</td></tr>
+            <tr><td><div class="row-t">hdckolleris</div><div class="cap">/PROJECTS/kolleris/hdc</div></td>
+              <td>Kolleris</td><td><span class="chip">Next.js</span> <span class="chip">SoftOne</span></td>
+              <td><span class="chip ok">συνδεδεμένο</span></td>
+              <td><div class="bar"><i style="width:66%"></i></div><span class="cap num">66%</span></td>
+              <td><div style="display:flex;gap:3px"><span class="ag" style="background:#107C10">QA</span></div></td>
+              <td class="num">πριν 3 μέρες</td></tr>
+            <tr><td><div class="row-t">b2beuronics</div><div class="cap">/PROJECTS/euronics/b2b</div></td>
+              <td>Euronics</td><td><span class="chip">Next.js</span> <span class="chip">MySQL</span></td>
+              <td><span class="chip warn">χωρίς PMS</span></td>
+              <td><div class="bar"><i style="width:22%;background:var(--warn)"></i></div><span class="cap num">22%</span></td>
+              <td class="cap">—</td>
+              <td class="num">πριν 4 μέρες</td></tr>
+            <tr><td><div class="row-t">filesStamos</div><div class="cap">χωρίς τοπικό φάκελο</div></td>
+              <td class="cap">—</td><td class="cap">άγνωστο</td>
+              <td><span class="chip warn">χωρίς PMS</span></td>
+              <td><div class="bar"><i style="width:0%"></i></div><span class="cap">καμία</span></td>
+              <td class="cap">—</td>
+              <td class="num">πριν 7 μέρες</td></tr>
+            <tr><td><div class="row-t">netsurvey</div><div class="cap">/PROJECTS/netsurvey</div></td>
+              <td>Εσωτερικό DG</td><td><span class="chip">Next.js</span></td>
+              <td><span class="chip warn">χωρίς PMS</span></td>
+              <td><div class="bar"><i style="width:8%;background:var(--warn)"></i></div><span class="cap num">8%</span></td>
+              <td class="cap">—</td>
+              <td class="num">χθες</td></tr>
+          </tbody>
+        </table>
+        </div></div>
+        <p class="cap" style="margin-top:var(--s3)">Η γραμμή «Μνήμη» δείχνει πόσο ξέρει το γραφείο για το έργο: ανάλυση + τεκμηριωμένες αποφάσεις + επαληθευμένες εγγραφές. Κάτω από 30% ⇒ οι agents θα μαντεύουν.</p>
+      </div>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ SCREEN 3 : ΕΡΓΟ ============ -->
+<section class="screen" id="s3">
+<div class="shell">
+  <nav class="side" aria-label="Κύρια πλοήγηση">
+    <div class="brand"><span class="mark">DG</span><span class="t" style="font-weight:600">Office</span></div>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span class="t">Σήμερα</span><span class="badge">3</span></a>
+    <a class="nav" aria-current="page" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span class="t">Έργα</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg><span class="t">Μνήμη</span><span class="badge">7</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg><span class="t">Ομάδα</span></a>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><a href="#">Έργα</a><span>›</span><a href="#">ΑΦΟΙ ΚΛΑΔΗ</a><span>›</span><b>Διασύνδεση WooCommerce</b><span class="chip ok" style="margin-left:6px">PMS</span><span class="chip">3 φάκελοι</span></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Αναζήτηση στο έργο<kbd>⌘K</kbd></div>
+      <button class="btn btn-p">Ανάθεση στην ομάδα</button>
+    </header>
+    <div class="tabs" role="tablist">
+      <a class="tab" href="#">Επισκόπηση</a>
+      <a class="tab" aria-selected="true" href="#">Σχέδιο</a>
+      <a class="tab" href="#">Εργασίες <span class="cap num">11</span></a>
+      <a class="tab" href="#">Μνήμη <span class="cap num">24</span></a>
+      <a class="tab" href="#">Φάκελοι &amp; κώδικας</a>
+      <a class="tab" href="#">Περιβάλλον &amp; DB</a>
+      <a class="tab" href="#">Ιστορικό</a>
+    </div>
+    <div class="body"><div class="wrap grid2">
+      <div>
+        <div class="gate" style="margin-bottom:var(--s4);display:flex;gap:var(--s3);align-items:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a3f00" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <div style="flex:1"><b>Περιμένει την έγκρισή σου.</b> <span class="muted">Ο orchestrator έσπασε το brief σε 11 εργασίες και πρότεινε 4 ειδικότητες. Κανένας agent δεν ξεκινά πριν πεις ναι.</span></div>
+          <button class="btn">Αλλαγές</button><button class="btn btn-ok">Έγκριση &amp; εκκίνηση</button>
+        </div>
+
+        <h2 class="sec">Το brief σου</h2>
+        <div class="card pad" style="margin-bottom:var(--s4)">
+          <p style="margin:0">«Θέλω οι παραγγελίες του WooCommerce να περνάνε αυτόματα στο SoftOne ως παραστατικά, με έλεγχο αποθέματος και ενημέρωση κατάστασης πίσω στο eshop.»</p>
+          <div class="cap" style="margin-top:var(--s2)">Χρησιμοποιήθηκε μνήμη: 6 εγγραφές (SoftOne two-step auth, win1253, webhook inbox pattern) · 2 υπάρχοντα components</div>
+        </div>
+
+        <h2 class="sec">Προτεινόμενες εργασίες &amp; ποιος τις αναλαμβάνει</h2>
+        <div class="stack">
+          <div class="item"><span class="ag" style="background:#0078D4">PSA</span><div style="flex:1">
+            <div class="row-t">1 · Αρχιτεκτονική ροής: Woo webhook → inbox → worker → SoftOne</div>
+            <div class="cap">principal-software-architect · ADR + spec · ~25′ · <span style="color:var(--ok)">βασίζεται σε 3 επαληθευμένες εγγραφές</span></div></div>
+            <span class="chip out">πρώτο</span></div>
+          <div class="item"><span class="ag" style="background:#CA5D00">INT</span><div style="flex:1">
+            <div class="row-t">2 · Receiver υπογραφής webhook (raw bytes, replay protection)</div>
+            <div class="cap">integration-engineer · εξαρτάται από #1 · ~40′</div></div></div>
+          <div class="item"><span class="ag" style="background:#107C10">S1</span><div style="flex:1">
+            <div class="row-t">3 · Χαρτογράφηση παραγγελίας → FINDOC/ITELINES</div>
+            <div class="cap">softone-engineer · read-only έως την έγκριση εγγραφής · ~35′</div></div>
+            <span class="chip warn">πύλη: ERP write</span></div>
+          <div class="item"><span class="ag" style="background:#5c5c5c">DB</span><div style="flex:1">
+            <div class="row-t">4 · Prisma schema: Inbox, Delivery, IdempotencyKey</div>
+            <div class="cap">database-engineer · MySQL 8 (από την ανάλυση του έργου, όχι default) · ~20′</div></div></div>
+          <div class="item" style="opacity:.6"><span class="ag" style="background:#107C10">QA</span><div style="flex:1">
+            <div class="row-t">11 · Ανεξάρτητο review + tests (reviewer ≠ author)</div>
+            <div class="cap">qa-testing-engineer · τελευταίο</div></div></div>
+          <button class="btn" style="align-self:flex-start">Δες και τις 11</button>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card pad">
+          <div class="lbl" style="margin-bottom:var(--s2)">Η ομάδα του έργου</div>
+          <div class="stack">
+            <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#0078D4">PSA</span><div style="flex:1"><div style="font-size:13px;font-weight:600">architect</div><div class="cap">σχέδιο &amp; ADR</div></div><span class="chip ok">ενεργός</span></div>
+            <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#CA5D00">INT</span><div style="flex:1"><div style="font-size:13px;font-weight:600">integration</div><div class="cap">webhooks, idempotency</div></div><span class="chip out">σε ουρά</span></div>
+            <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#107C10">S1</span><div style="flex:1"><div style="font-size:13px;font-weight:600">softone</div><div class="cap">ERP objects</div></div><span class="chip out">σε ουρά</span></div>
+            <div style="display:flex;gap:var(--s2);align-items:center"><span class="ag" style="background:#5c5c5c">DB</span><div style="flex:1"><div style="font-size:13px;font-weight:600">database</div><div class="cap">schema &amp; migrations</div></div><span class="chip out">σε ουρά</span></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--n10);margin:var(--s3) 0">
+          <div class="cap">Κόστος: 1 strong (architect) + 3 mid · μέγιστη ταυτόχρονη εκτέλεση 3</div>
+        </div>
+        <div class="card pad">
+          <div class="lbl" style="margin-bottom:var(--s2)">Τι ξέρει το γραφείο γι' αυτό</div>
+          <div class="stack">
+            <div style="display:flex;gap:var(--s2)"><span class="chip ok">verified</span><div style="font-size:13px;flex:1">SoftOne: πάντα two-step login→authenticate<div class="cap">πηγή: dgwoocommSoftOne@a1f2 · 10 Δεκ</div></div></div>
+            <div style="display:flex;gap:var(--s2)"><span class="chip ok">verified</span><div style="font-size:13px;flex:1">Απαντήσεις S1 σε win1253 — iconv<div class="cap">πηγή: CLAUDE.md · επιβεβαιωμένο live</div></div></div>
+            <div style="display:flex;gap:var(--s2)"><span class="chip warn">υπόθεση</span><div style="font-size:13px;flex:1">Το eshop τρέχει WooCommerce 8.x<div class="cap">από ανάλυση μοντέλου — δεν ελέγχθηκε</div></div></div>
+          </div>
+          <button class="btn" style="margin-top:var(--s3);width:100%">Άνοιξε τη μνήμη του έργου</button>
+        </div>
+      </aside>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ SCREEN 4 : ΜΝΗΜΗ ============ -->
+<section class="screen" id="s4">
+<div class="shell">
+  <nav class="side" aria-label="Κύρια πλοήγηση">
+    <div class="brand"><span class="mark">DG</span><span class="t" style="font-weight:600">Office</span></div>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span class="t">Σήμερα</span><span class="badge">3</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span class="t">Έργα</span></a>
+    <a class="nav" aria-current="page" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg><span class="t">Μνήμη</span><span class="badge">7</span></a>
+    <a class="nav" href="#"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg><span class="t">Ομάδα</span></a>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><b>Μνήμη</b><span>· 41 εγγραφές · 5 εμβέλειες</span></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Σημασιολογική αναζήτηση<kbd>⌘K</kbd></div>
+      <button class="btn">Εισαγωγή αρχείου</button><button class="btn btn-p">＋ Νέα γνώση</button>
+    </header>
+    <div class="tabs" role="tablist">
+      <a class="tab" aria-selected="true" href="#">Όλα <span class="cap num">41</span></a>
+      <a class="tab" href="#">Εταιρική <span class="cap num">9</span></a>
+      <a class="tab" href="#">Πελάτες <span class="cap num">7</span></a>
+      <a class="tab" href="#">Έργα <span class="cap num">18</span></a>
+      <a class="tab" href="#">Αποφάσεις <span class="cap num">4</span></a>
+      <a class="tab" href="#">Εμπειρία &amp; διαδικασίες <span class="cap num">3</span></a>
+    </div>
+    <div class="body"><div class="wrap grid2">
+      <div>
+        <div style="display:flex;gap:var(--s2);margin-bottom:var(--s3);flex-wrap:wrap;align-items:center">
+          <button class="chip ok">verified · 18</button>
+          <button class="chip info">επιβεβαιωμένο · 9</button>
+          <button class="chip warn">υπόθεση · 11</button>
+          <button class="chip err">σε σύγκρουση · 2</button>
+          <button class="chip out">παλιότερο από 90 μέρες · 6</button>
+        </div>
+
+        <div class="card" style="border-color:var(--err);background:var(--err-50);padding:var(--s3) var(--s4);margin-bottom:var(--s4);display:flex;gap:var(--s3);align-items:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--err)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div style="flex:1"><b>2 συγκρούσεις.</b> <span class="muted">Δύο εγγραφές λένε διαφορετικά πράγματα για το ίδιο έργο. Λύσε τη σύγκρουση πριν τις χρησιμοποιήσει agent.</span></div>
+          <button class="btn">Λύσε</button>
+        </div>
+
+        <h2 class="sec">Εγγραφές</h2>
+        <div class="stack">
+          <div class="item" style="border-left:3px solid var(--err)">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip err">σύγκρουση</span><span class="chip out">έργο: electornet-ai</span></div>
+              <div class="row-t">«Η βάση του electornet-ai είναι MySQL 8»</div>
+              <div class="cap">από ανάλυση μοντέλου · 10 Δεκ · <span style="color:var(--err)">αντικρούεται από: «Postgres + Prisma» (διαβάστηκε από prisma/schema.prisma)</span></div>
+            </div>
+            <button class="btn">Κράτα το σωστό</button>
+          </div>
+          <div class="item" style="border-left:3px solid var(--warn)">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip warn">υπόθεση</span><span class="chip out">πελάτης: Kolleris</span><span class="chip out">εμβέλεια: customer</span></div>
+              <div class="row-t">«Το hdckolleris δεν χρησιμοποιεί πλέον το legacy JS scripting»</div>
+              <div class="cap">από σύνοδο · 8 Δεκ · χωρίς πηγή σε κώδικα — χρειάζεται έλεγχος</div>
+            </div>
+            <button class="btn">Επαλήθευσε</button>
+          </div>
+          <div class="item">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip ok">verified</span><span class="chip out">εταιρική</span><span class="chip info">κοινόχρηστο</span></div>
+              <div class="row-t">SoftOne: μόνο two-step auth (login → authenticate), clientID cache ημέρας</div>
+              <div class="cap">πηγή: CLAUDE.md + live δοκιμή kolleris · 10 Δεκ · χρησιμοποιήθηκε σε 4 εργασίες</div>
+            </div>
+          </div>
+          <div class="item">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="chip ok">verified</span><span class="chip out">εταιρική</span></div>
+              <div class="row-t">Webhook receiver: verify πριν από parse, inbox + worker, &lt;500ms</div>
+              <div class="cap">πηγή: dgwoocommerce@7f31 · 9 Δεκ · 3 επαναχρησιμοποιήσεις</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card pad" style="border-color:var(--b-500)">
+          <div class="lbl" style="margin-bottom:var(--s2)">Ουρά επαλήθευσης · 7</div>
+          <p class="cap" style="margin:0 0 var(--s3)">Ό,τι έγραψε agent μπαίνει εδώ. Τίποτα δεν γίνεται «verified» χωρίς πηγή ή το ναι σου.</p>
+          <div class="stack">
+            <div style="padding:var(--s2);border:1px solid var(--n10);border-radius:var(--r)">
+              <div style="font-size:13px;font-weight:600">«Το gellatocentral έχει 3 φακέλους (web/mobile/docs)»</div>
+              <div class="cap">πηγή: bindings.json · ελέγξιμο αυτόματα</div>
+              <div style="display:flex;gap:var(--s2);margin-top:var(--s2)"><button class="btn btn-ok" style="height:26px">Σωστό</button><button class="btn" style="height:26px">Λάθος</button><button class="btn" style="height:26px">Διόρθωσε</button></div>
+            </div>
+            <div style="padding:var(--s2);border:1px solid var(--n10);border-radius:var(--r)">
+              <div style="font-size:13px;font-weight:600">«Ο πελάτης Euronics θέλει ΕΛΤΑ ως default courier»</div>
+              <div class="cap">πηγή: σύνοδος 9 Δεκ · εμβέλεια customer:euronics</div>
+              <div style="display:flex;gap:var(--s2);margin-top:var(--s2)"><button class="btn btn-ok" style="height:26px">Σωστό</button><button class="btn" style="height:26px">Λάθος</button><button class="btn" style="height:26px">Διόρθωσε</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card pad">
+          <div class="lbl" style="margin-bottom:var(--s2)">Υγεία μνήμης</div>
+          <div class="stack">
+            <div><div style="display:flex;font-size:13px"><span>Με πηγή σε κώδικα</span><b class="num" style="margin-left:auto">24/41</b></div><div class="bar" style="margin-top:4px"><i style="width:58%;background:var(--ok)"></i></div></div>
+            <div><div style="display:flex;font-size:13px"><span>Ανανεωμένες &lt;90 μέρες</span><b class="num" style="margin-left:auto">35/41</b></div><div class="bar" style="margin-top:4px"><i style="width:85%;background:var(--ok)"></i></div></div>
+            <div><div style="display:flex;font-size:13px"><span>Έργα με μνήμη</span><b class="num" style="margin-left:auto">24/157</b></div><div class="bar" style="margin-top:4px"><i style="width:15%;background:var(--warn)"></i></div></div>
+          </div>
+          <p class="cap" style="margin:var(--s3) 0 0">Χωρίς πηγή = δεν μπαίνει σε prompt agent. Έτσι δεν ξαναπερνάει «MySQL» σε Postgres έργο.</p>
+        </div>
+      </aside>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<script>
+const btns=[...document.querySelectorAll('.picker button')];
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

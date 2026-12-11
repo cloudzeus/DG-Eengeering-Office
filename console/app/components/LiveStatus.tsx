@@ -29,7 +29,7 @@ export default function LiveStatus({ repo, running, initialLastAt }: { repo: str
         <span className="ml-auto text-caption text-neutral-60">{live.lastAt ? `τελευταία δραστηριότητα: ${live.lastAt}${live.agoMin != null ? ` (${live.agoMin}′ πριν)` : ''}` : 'καμία τοπική session'}</span>
       </div>
       {running.length > 0 && <div className="flex flex-col gap-1 mt-2">
-        {running.map((r, i) => <div key={i} className="flex items-center gap-2 text-body-sm"><span className="grid place-items-center w-5 h-5 rounded text-white text-[9px] font-bold" style={{ background: ac(r.agent) }}>{ai(r.agent)}</span>{r.title}</div>)}
+        {running.map((r, i) => <div key={i} className="flex items-center gap-2 text-body-sm"><span className="grid place-items-center w-5 h-5 rounded text-white text-[length:var(--fs-9)] font-bold" style={{ background: ac(r.agent) }}>{ai(r.agent)}</span>{r.title}</div>)}
       </div>}
     </section>
   );

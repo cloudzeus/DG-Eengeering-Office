@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, InputHTMLAttributes } from 'react';
+import { forwardRef, useId, InputHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -38,7 +38,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     rightAddon,
     ...props 
   }, ref) => {
-    const inputId = props.id || `input-${Math.random()}`;
+    const auto = useId(), inputId = props.id || auto; // ίδιο id σε server και client
 
     return (
       <div className="flex flex-col gap-1">
@@ -128,7 +128,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     rows = 4,
     ...props 
   }, ref) => {
-    const inputId = props.id || `textarea-${Math.random()}`;
+    const auto = useId(), inputId = props.id || auto;
 
     return (
       <div className="flex flex-col gap-1">

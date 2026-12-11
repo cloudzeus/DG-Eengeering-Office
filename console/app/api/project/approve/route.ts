@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
-import { upsertChunk } from '@/lib/rag.mjs';
+import { creditUsed, upsertChunk } from '@/lib/rag.mjs';
 import { appendAudit } from '@/lib/audit';
 
 export const runtime = 'nodejs';
@@ -32,6 +32,8 @@ export async function POST(req: NextRequest) {
   } catch (e) { return Response.json({ error: 'write failed: ' + (e as Error).message }, { status: 500 }); }
 
   try { await upsertChunk({ kind: 'analysis', sourceRef: `memory/projects/${slug}.md`, title: `project: ${name}`, body: `${analysis.summary} ${analysis.architecture}`.slice(0, 3000), scope: slug }); } catch { /* indexed on next full ingest */ }
+  // Η έγκριση είναι το σήμα ότι η μνήμη βοήθησε: πιστώνονται μόνο όσα μπήκαν στην ανάλυση ως «επαναχρησιμοποιούμενα».
+  if (analysis.recallId) try { await creditUsed(analysis.recallId, (analysis.reused || []).map((r: any) => r.name)); } catch { /* η έγκριση δεν εξαρτάται από τη μάθηση */ }
   appendAudit({ agent: 'console-operator', action: 'approve-project-analysis', target: slug, approval: 'operator click' });
   return Response.json({ ok: true, slug });
 }

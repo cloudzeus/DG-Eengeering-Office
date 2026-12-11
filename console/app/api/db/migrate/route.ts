@@ -23,7 +23,8 @@ export async function POST(req: NextRequest) {
   try {
     const out = execSync('npx --yes prisma migrate deploy', {
       cwd: folder, encoding: 'utf8', timeout: 150000,
-      env: { ...process.env, DATABASE_URL: prod }, // prod URL only in the child env
+      // Τα migrations πάνε απευθείας στην PostgreSQL (PROD_DIRECT_URL), όχι μέσα από το PgBouncer. Χωρίς αυτό, πέφτει στο PROD_DATABASE_URL.
+      env: { ...process.env, DATABASE_URL: prod, DIRECT_URL: getEnvValue(folder, 'PROD_DIRECT_URL') || prod }, // prod URLs only in the child env
     });
     appendAudit({ agent: 'console-operator', action: 'db-migrate-prod', target: b.repo }); // no URL recorded
     return Response.json({ ok: true, output: out.slice(-1500) });

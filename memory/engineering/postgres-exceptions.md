@@ -18,7 +18,9 @@ related: [standard-stack]
 
 # PostgreSQL as a deliberate exception to the MySQL-8 default
 
-The house default is MySQL 8, but the newer **multi-tenant SaaS** products intentionally
+> Ενημέρωση 2026-12-11: η PostgreSQL δεν είναι πια εξαίρεση. Κάθε νέο έργο ξεκινά σε PostgreSQL μέσω PgBouncer· τα υπάρχοντα έργα σε MySQL 8 δεν αλλάζουν. Τα παρακάτω μένουν ως ιστορικό του γιατί.
+
+The house default was MySQL 8, but the newer **multi-tenant SaaS** products intentionally
 run **PostgreSQL behind PgBouncer** (app via pooled URL, migrations via `DIRECT_URL`):
 
 - `dgsmartbi` @ daf046f — Postgres warehouse + Cube.dev semantic layer (docs/PLAN.md calls
