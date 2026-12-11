@@ -3177,6 +3177,44 @@
       "ready": true
     },
     {
+      "id": "synology",
+      "group": "services",
+      "count": 0,
+      "repos": [],
+      "name": "Synology NAS (File Station): ανέβασμα, λίστα, διαγραφή, λήψη αρχείων και backup με έλεγχο και διατήρηση των Ν τελευταίων",
+      "skill": "dg-synology",
+      "status": "tested",
+      "version": "0.2.0",
+      "env": [
+        "SYNOLOGY_URL",
+        "SYNOLOGY_USER",
+        "SYNOLOGY_PASS",
+        "SYNOLOGY_BACKUP_DIR",
+        "SYNOLOGY_INSECURE_TLS"
+      ],
+      "requires": [],
+      "fromCustomer": [
+        {
+          "what": "Διεύθυνση του Synology (όπως ανοίγει το DSM, με τη θύρα)",
+          "where": "Από τον τεχνικό που έστησε το NAS"
+        },
+        {
+          "what": "Ξεχωριστός χρήστης μόνο για τα backup, χωρίς επαλήθευση δύο βημάτων, με δικαίωμα μόνο στον φάκελο των backup",
+          "where": "DSM, Πίνακας Ελέγχου, Χρήστης και Ομάδα"
+        },
+        {
+          "what": "Ο φάκελος όπου θα μπαίνουν τα αντίγραφα",
+          "where": "Από εσάς"
+        }
+      ],
+      "offer": {
+        "when": "backup|αντίγραφ|synology|nas|αρχειοθέτ|ασφάλεια δεδομένων",
+        "text": "Καθημερινό αντίγραφο ασφαλείας της βάσης και των αρχείων στο δικό σας Synology, με έλεγχο ότι έφτασε ολόκληρο και αυτόματη διατήρηση των τελευταίων αντιγράφων"
+      },
+      "customerName": "Αντίγραφα ασφαλείας στο Synology",
+      "ready": true
+    },
+    {
       "id": "workflow",
       "group": "foundation",
       "count": 0,

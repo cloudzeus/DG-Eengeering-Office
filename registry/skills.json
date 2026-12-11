@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11T05:14:23.931Z",
- "count": 386,
+ "generated": "2026-12-11T05:56:13.279Z",
+ "count": 387,
  "skills": [
   {
    "name": "adobe",
@@ -1027,6 +1027,12 @@
    "desc": "SoftOne ERP για DG εφαρμογές — client για τα επίσημα Web Services (login → authenticate, μία σύνδεση τη μέρα στη βάση, Windows-1253, εγγραφές κλειστές) και μηχανισμός συγχρονισμού προς τοπικούς πίνακες με οθόνη /admin/softone (κατάσταση, «Τρέξε τώρα» με πρόοδο",
    "category": "dg-component",
    "source": "~/.claude/skills/dg-softone/SKILL.md"
+  },
+  {
+   "name": "dg-synology",
+   "desc": "Synology NAS μέσω DSM File Station API - ανέβασμα, λίστα, διαγραφή, λήψη αρχείων και backup που ελέγχει ότι έφτασε ολόκληρο και κρατά τα Ν τελευταία. Use when ο χρήστης λέει synology, NAS, DSM, File Station, «backup στο synology», αντίγραφα ασφαλείας σε NAS, m",
+   "category": "dg-component",
+   "source": "~/.claude/skills/dg-synology/SKILL.md"
   },
   {
    "name": "dg-workflow",

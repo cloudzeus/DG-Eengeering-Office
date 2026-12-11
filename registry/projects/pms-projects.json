@@ -4,6 +4,12 @@
   "count": 21,
   "projects": [
     {
+      "id": "cmxhcl2to000210l223xktvax",
+      "name": "Gellato Central — POS & Retail SaaS",
+      "status": "active",
+      "workspaceId": "cmo2z5kbf0019gtbbvjgfi1mo"
+    },
+    {
       "id": "cmx5sepj0000914ll0lofn8d4",
       "name": "E2E Friendly Reminder 1796195471774",
       "workspaceId": "cmx5sepb1000714llqs27wkp6",

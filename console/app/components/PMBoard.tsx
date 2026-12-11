@@ -17,6 +17,8 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
   const [sel, setSel] = useState<Task | null>(null);
   const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any }[]>([]);
   const [reply, setReply] = useState('');
+  const [pack, setPack] = useState<{ file: string; folder: string | null; command: string; words: number; dropped: number; customer: string | null; items: { label: string; n: number }[] } | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const colOf = (s: string) => columns.find((c) => c.statuses.includes(s))?.key || 'todo';
 
@@ -35,7 +37,17 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
     setBusy(null);
   }
 
-  function open(t: Task) { setSel(t); setThread([]); setReply(''); }
+  function open(t: Task) { setSel(t); setThread([]); setReply(''); setPack(null); }
+
+  async function makePack() {
+    if (!sel) return; setBusy('pack'); setCopied(false);
+    try {
+      const plan = [...thread].reverse().find((m) => m.plan)?.plan; // το τελευταίο σχέδιο της συζήτησης
+      const d = await (await fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'package', repo, taskId: sel.id, title: sel.title, scope: sel.description, status: sel.status, plan }) })).json();
+      if (d.error) setMsg('Το πακέτο δεν φτιάχτηκε: ' + d.error); else setPack(d);
+    } catch { setMsg('Το πακέτο δεν φτιάχτηκε: σφάλμα δικτύου'); }
+    setBusy(null);
+  }
 
   async function plan(feedback?: string) {
     if (!sel) return; setBusy('plan');
@@ -134,7 +146,19 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: {
               </div>
             ))}
           </div>
+          {pack && (
+            <div className="p-3 border-t border-neutral-16 bg-neutral-0 max-h-[50%] overflow-auto">
+              <div className="font-semibold">Το πακέτο για το Claude είναι έτοιμο</div>
+              <p className="text-caption text-neutral-60">Ένα αρχείο, περίπου {Math.max(1, Math.round(pack.words / 450))} σελίδες{pack.customer ? `. Γνώση πελάτη μόνο από: ${pack.customer}` : '. Το έργο δεν ανήκει σε πελάτη, οπότε μπήκαν μόνο γενικές γνώσεις'}</p>
+              <ul className="mt-2 border border-neutral-16 rounded-md divide-y divide-neutral-10">{pack.items.map((it) => <li key={it.label} className={`flex justify-between gap-3 px-2.5 py-1.5 text-caption ${it.n ? '' : 'text-neutral-60'}`}><span>{it.label}</span><span className="tabular-nums font-semibold">{it.n || 'δεν υπάρχει'}</span></li>)}</ul>
+              {pack.dropped > 0 && <p className="mt-1.5 text-caption text-warning-700">Έμειναν έξω {pack.dropped} γνώσεις που έμοιαζαν να έχουν κωδικό ή ανήκαν σε άλλον πελάτη</p>}
+              <p className="mt-2 text-caption text-neutral-70">Άνοιξε νέα συνεδρία στο Claude (καρτέλα Code) στον φάκελο <span className="font-mono">{pack.folder || 'του έργου'}</span> και επικόλλησε:</p>
+              <pre className="mt-1 whitespace-pre-wrap break-all rounded-md bg-neutral-90 text-white p-2.5 font-mono text-caption">{pack.command}</pre>
+              <button onClick={() => navigator.clipboard.writeText(pack.command).then(() => setCopied(true))} className="mt-2 w-full text-caption font-semibold rounded-md border border-neutral-20 bg-neutral-0 px-3 py-2 max-lg:min-h-[3.15rem] hover:bg-neutral-8">{copied ? 'Αντιγράφηκε' : 'Αντιγραφή εντολής'}</button>
+            </div>
+          )}
           <div className="p-2.5 border-t border-neutral-16 flex gap-2">
+            <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Πακέτο για το Claude'}</button>
             <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Έγκριση → start</button>
             <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Ξανά-σχέδιο</button>
           </div>

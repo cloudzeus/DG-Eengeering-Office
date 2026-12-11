@@ -10,7 +10,7 @@ export default async function PMPage({ params, searchParams }: { params: Promise
   const p = await getProject(decodeURIComponent(repo));
   if (!p) return <main className="p-8"><Link href="/" className="text-sisyphus-500">← Κονσόλα</Link><p className="mt-4">Άγνωστο έργο.</p></main>;
   return (
-    <main className="h-screen flex flex-col bg-neutral-4">
+    <main className="h-[calc(100dvh-7rem)] lg:h-dvh flex flex-col bg-neutral-4">
       <header className="flex items-center gap-3 px-4 h-[52px] border-b border-neutral-16 bg-neutral-2/90 backdrop-blur">
         <Link href={`/project/${encodeURIComponent(p.repo)}`} className="text-body-sm text-sisyphus-500 hover:underline">← Έργο</Link>
         <span className="font-semibold">{p.pmsName || p.repo}</span>

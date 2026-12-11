@@ -46,3 +46,14 @@ integrations/dgproject/operator.env
 state/dgproject-mcp.log
 state/.skills-ingest*
 console/tsconfig.tsbuildinfo
+backups/
+state/daily.log*
+state/.daily-done
+
+# Συνομιλίες (MacWhisper): περιεχόμενο πελατών — ουρά, τι έχει περάσει, ποιος ομιλητής είναι ποιος
+state/transcripts-*.json
+state/speaker-aliases.json
+
+# πακέτα εργασιών για το Claude Code: έχουν γνώση πελάτη
+state/packages/
+state/case-files/

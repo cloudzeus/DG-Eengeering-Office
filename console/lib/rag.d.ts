@@ -1,11 +1,11 @@
-export type RagHit = { kind: string; sourceRef: string; title: string; body: string; scope: string | null; score: number };
+export type RagHit = { kind: string; sourceRef: string; title: string; body: string; scope: string | null; customer?: string | null; project?: string | null; score: number };
 export type LearnedHit = RagHit & { helped: number; notHelped: number; learned: number };
 export function search(query: string, k?: number, scope?: string | null, purpose?: string): Promise<LearnedHit[]>;
-export function recall(query: string, o?: { k?: number; scope?: string | null; purpose?: string; log?: boolean }): Promise<{ recallId: string | null; hits: LearnedHit[] }>;
+export function recall(query: string, o?: { k?: number; scope?: string | null; customer?: string | null; project?: string | null; purpose?: string; log?: boolean }): Promise<{ recallId: string | null; hits: LearnedHit[] }>;
 export function feedback(recallId: string, verdict: 'helped' | 'not' | null, only?: { sourceRef: string; title: string } | null): Promise<number>;
 export function learningStats(weeks?: number): Promise<{ week: string; recalls: number; judged: number; helped: number }[]>;
 export function embed(text: string, kind?: string): Promise<number[]>;
-export function upsertChunk(c: { kind: string; sourceRef: string; title: string; body?: string; scope?: string | null }): Promise<void>;
+export function upsertChunk(c: { kind: string; sourceRef: string; title: string; body?: string; scope?: string | null; customer?: string | null; project?: string | null }): Promise<void>;
 export function clearAll(): Promise<void>;
 export function count(): Promise<number>;
 export function creditUsed(recallId: string, names: string[]): Promise<number>;

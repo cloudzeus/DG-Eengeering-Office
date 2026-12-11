@@ -18,31 +18,35 @@ export async function embed(text, kind = 'passage') {
 const vec = (a) => `[${a.join(',')}]`;
 
 /** Insert/replace one knowledge chunk (idempotent by sourceRef+title). */
-export async function upsertChunk({ kind, sourceRef, title, body, scope = /** @type {string | null} */ (null) }) {
+export async function upsertChunk({ kind, sourceRef, title, body, scope = /** @type {string | null} */ (null), customer = /** @type {string | null} */ (null), project = /** @type {string | null} */ (null) }) {
+  customer ??= scope?.match(/^customer:(.+)$/)?.[1] ?? null; // ό,τι είναι εμπιστευτικό ενός πελάτη ανήκει και στο ιστορικό του
   const e = await embed(body || title, 'passage');
   const p = prisma();
   await p.$executeRawUnsafe(`DELETE FROM "MemoryChunk" WHERE "sourceRef"=$1 AND title=$2`, sourceRef, title);
   await p.$executeRawUnsafe(
-    `INSERT INTO "MemoryChunk"(id,kind,"sourceRef",title,body,scope,embedding,"createdAt","updatedAt")
-     VALUES (gen_random_uuid()::text,$1,$2,$3,$4,$5,$6::vector,now(),now())`,
-    kind, sourceRef, title, body ?? '', scope, vec(e),
+    `INSERT INTO "MemoryChunk"(id,kind,"sourceRef",title,body,scope,customer,project,embedding,"createdAt","updatedAt")
+     VALUES (gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,$8::vector,now(),now())`,
+    kind, sourceRef, title, body ?? '', scope, customer, project, vec(e),
   );
 }
 
 /**
  * Ανάκληση που μαθαίνει: φέρνει περισσότερους υποψήφιους, τους ξαναταξινομεί με το αν βοήθησαν παλιότερα,
+ * Με `customer` ψάχνει μόνο στο ιστορικό αυτού του πελάτη (κοινά + δικά του εμπιστευτικά, ποτέ άλλου πελάτη).
  * και γράφει τι έφερε (MemoryRecall) ώστε αργότερα να δηλωθεί αν βοήθησε. Αν η καταγραφή αποτύχει, η αναζήτηση δουλεύει κανονικά.
  */
-export async function recall(query, { k = 6, scope = /** @type {string | null} */ (null), purpose = 'search', log = true } = {}) {
+export async function recall(query, { k = 6, scope = /** @type {string | null} */ (null), customer = /** @type {string | null} */ (null), project = /** @type {string | null} */ (null), purpose = 'search', log = true } = {}) {
+  if (customer) scope = `customer:${customer}`;
   const e = await embed(query, 'query');
   const p = prisma();
   const rows = (await p.$queryRawUnsafe(
-    `SELECT kind, "sourceRef", title, body, scope, 1-(embedding <=> $1::vector) AS score
+    `SELECT kind, "sourceRef", title, body, scope, customer, project, 1-(embedding <=> $1::vector) AS score
      FROM "MemoryChunk" WHERE embedding IS NOT NULL
        AND (scope IS NULL OR (scope NOT LIKE 'project:%' AND scope NOT LIKE 'customer:%') OR scope = $3)
+       AND ($4::text IS NULL OR customer = $4) AND ($5::text IS NULL OR project = $5)
        AND NOT EXISTS (SELECT 1 FROM "MemoryLesson" l WHERE l.status IN ('confirmed','assumption') AND l."supersedesRef" = "MemoryChunk"."sourceRef" AND l."supersedesTitle" = "MemoryChunk".title)
      ORDER BY embedding <=> $1::vector LIMIT $2`,
-    vec(e), k * 3, scope,
+    vec(e), k * 3, scope, customer, project,
   )).map((r) => ({ ...r, score: Number(r.score) }));
   let stats = new Map(), recallId = null;
   try {

@@ -20,12 +20,16 @@ model MemoryChunk {
   title     String
   body      String   @db.Text
   scope     String? // project/customer scope
+  customer  String? // id από registry/customers: ποιον πελάτη αφορά (δεσμός, όχι εμπιστευτικότητα: αυτήν την ορίζει το scope)
+  project   String? // id έργου του πελάτη (CustomerProject)
   // 384 dims = local model Xenova/multilingual-e5-small (fully local, multilingual incl. Greek).
   embedding Unsupported("vector(384)")?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([kind])
+  @@index([customer])
+  @@index([project])
 }
 
 /// Μία ανάκληση: τι ζητήθηκε από τη μνήμη, για ποια δουλειά, και αν τελικά βοήθησε.
@@ -81,4 +85,76 @@ model MemoryLesson {
 
   @@index([status, createdAt])
   @@index([supersedesRef, supersedesTitle])
+}
+
+/// Πελάτης (ο όμιλος ή ο άνθρωπος με τον οποίο δουλεύουμε): πελάτης → εταιρίες → έργα → αρχεία, προδιαγραφές, γνώση.
+/// Προσωπικά δεδομένα: ζουν μόνο στην τοπική βάση, ποτέ στο git.
+model Customer {
+  id         String   @id // σύντομο λατινικό, π.χ. kolleris: γίνεται το scope customer:<id> της μνήμης
+  name       String // πώς λέγεται ο πελάτης συνολικά
+  short      String // πώς τον λέμε
+  keyAccount Boolean  @default(false) // βασικός πελάτης
+  match      String   @default("") // λέξεις (regex) που τον προδίδουν σε όνομα έργου ή κείμενο
+  pathMatch  String   @default("") // λέξεις (regex) σε διαδρομές φακέλων
+  maybeRepos String[] // repos που ίσως είναι δικά του, περιμένουν επιβεβαίωση: δεν δένονται
+  nasFolder  String?
+  notes      String?  @db.Text
+  validation String   @default("proposed") // confirmed | proposed
+  source     String?
+  contacts   CustomerContact[]
+  projects   CustomerProject[]
+  companies  CustomerCompany[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model CustomerContact {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  name       String
+  role       String?
+  email      String?
+  phone      String?
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+  @@index([email])
+}
+
+/// Έργο μιας εταιρίας του πελάτη.
+model CustomerProject {
+  id           String   @id // σύντομο λατινικό, π.χ. kolleris-eshop
+  customerId   String
+  customer     Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  companyId    String? // σε ποια εταιρία του πελάτη ανήκει· κενό = δεν το ξέρουμε ακόμη
+  company      CustomerCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  name         String
+  pmsProjectId String? // το έργο στο DGproject, αν υπάρχει
+  repos        String[]
+  nasPath      String? // υποφάκελος του έργου στο NAS
+  notes        String?  @db.Text
+  validation   String   @default("proposed") // confirmed | proposed (η ομαδοποίηση, όχι ο πελάτης)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([customerId])
+}
+
+/// Εταιρία ενός πελάτη (νομικό πρόσωπο με δικό της ΑΦΜ). Ένας πελάτης έχει πολλές.
+model CustomerCompany {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  name       String // επωνυμία
+  afm        String?
+  domains    String[] // email domains της εταιρίας, π.χ. kolleris.com
+  notes      String?  @db.Text
+  projects   CustomerProject[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([customerId])
+  @@index([afm])
 }

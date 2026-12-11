@@ -1,4 +1,5 @@
 // Live DGproject data for the console, via the persistent MCP client (read-only).
+import { readDecision } from './case-files';
 import { callTool } from './dgproject-mcp.mjs';
 
 export type Ticket = {
@@ -17,6 +18,8 @@ export type DecisionItem = {
   taskId?: string;      // resolution target
   questionId?: string;  // question target
   qkind?: 'task' | 'customer';
+  ticketId?: string;    // ticket target
+  projectId?: string;   // έργο στο DGproject
 };
 
 export async function getDecisionInbox(
@@ -28,7 +31,11 @@ export async function getDecisionInbox(
   // Triaged tickets awaiting routing (global)
   try {
     const triaged = await callTool('list_tickets', { status: 'triaged' });
-    for (const t of triaged || []) items.push({ type: 'ticket', title: t.aiTitle || t.subject, meta: `${t.code} · triaged · ${t.aiCategory || ''}`, project: '' });
+    for (const t of triaged || []) {
+      const dec = readDecision('ticket', t.id); // απορρίφθηκε/ζητήθηκαν διευκρινίσεις: κρύβεται ως την επόμενη κίνηση του πελάτη
+      if (dec && (!t.updatedAt || new Date(t.updatedAt) <= new Date(dec.at))) continue;
+      items.push({ type: 'ticket', title: t.aiTitle || t.subject, meta: `${t.code} · triaged · ${t.aiCategory || ''}`, project: '', ticketId: t.id });
+    }
   } catch (e) { error = e instanceof Error ? e.message : String(e); }
 
   // Per linked project: resolutions in review + unanswered customer questions
@@ -36,11 +43,11 @@ export async function getDecisionInbox(
     if (!p.pms_project_id) continue;
     try {
       const review = await callTool('list_tasks', { project_id: p.pms_project_id, status: 'review' });
-      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'resolution προς έγκριση', project: p.pms_project_name || '', taskId: t.id });
+      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'resolution προς έγκριση', project: p.pms_project_name || '', taskId: t.id, projectId: p.pms_project_id });
     } catch { /* skip project */ }
     try {
       const cq = await callTool('list_customer_questions', { project_id: p.pms_project_id, unanswered: true });
-      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 90), meta: 'ερώτηση πελάτη — αναπάντητη', project: p.pms_project_name || '', questionId: q.id, qkind: 'customer' });
+      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 90), meta: 'ερώτηση πελάτη — αναπάντητη', project: p.pms_project_name || '', questionId: q.id, qkind: 'customer', projectId: p.pms_project_id });
     } catch { /* skip */ }
   }
 

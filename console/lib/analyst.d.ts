@@ -22,3 +22,8 @@ export function generateMockup(input: { description: string; analysis: any; feed
 export type FolderReport = { name: string; business_domain?: string; frameworks?: string[]; external_integrations?: string[]; reusable_components?: ({ name: string; what: string; where?: string } | string)[]; risks?: string[]; notes?: string; architecture?: string; auth?: string; databases?: string[] };
 export function analyzeFolder(input: { path: string; name: string }): Promise<FolderReport>;
 export function ingestFolderReport(report: FolderReport): Promise<void>;
+
+export type ProposedTask = { title: string; who: string; why: string };
+export type ConversationSummary = { title: string; summary: string; decisions: string[]; actions: ProposedTask[]; topics: string[]; mentions: string[] };
+export function summarizeConversation(input: { title?: string; when?: string; speakers?: string[]; text: string }): Promise<ConversationSummary>;
+export function suggestNextStep(input: { c: import('./case').CaseView; actions: import('./case-core.mjs').CaseAction[]; files?: string; notes?: { at: string; text: string }[]; chosen?: string | null }): Promise<unknown>;

@@ -8,13 +8,18 @@
     "start": "next start -H 127.0.0.1 -p 4600",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "ingest": "node --env-file=.env.local scripts/ingest-memory.mjs && node --env-file=.env.local scripts/catalog-skills.mjs",
-    "ingest:skills": "node --env-file=.env.local scripts/catalog-skills.mjs"
+    "ingest": "node --env-file=.env.local scripts/ingest-memory.mjs && node --env-file=.env.local scripts/catalog-skills.mjs && node --env-file=.env.local scripts/sync-customers.mjs --offline",
+    "customers": "node --env-file=.env.local scripts/sync-customers.mjs",
+    "customer": "node --env-file=.env.local scripts/customer.mjs",
+    "ingest:skills": "node --env-file=.env.local scripts/catalog-skills.mjs",
+    "transcripts": "node --env-file=.env.local scripts/sync-transcripts.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "@prisma/client": "^6.1.0",
+    "@xyflow/react": "^12.12.1",
     "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
     "next": "^16.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

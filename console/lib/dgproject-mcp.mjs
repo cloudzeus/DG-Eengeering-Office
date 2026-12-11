@@ -56,7 +56,11 @@ export async function callTool(name, args = {}) {
   const c = client();
   await c.ready;
   const res = await c.send('tools/call', { name, arguments: args });
-  if (res?.isError) throw new Error(res.content?.[0]?.text || `tool ${name} error`);
+  if (res?.isError) {
+    const raw = res.content?.[0]?.text || `tool ${name} error`;
+    let msg = raw; try { const e = JSON.parse(raw).error; if (e?.message) msg = `${e.message} (${e.code})`; } catch { /* plain text */ }
+    throw new Error(msg);
+  }
   const text = res?.content?.[0]?.text;
   if (typeof text !== 'string') return res;
   try { return JSON.parse(text); } catch { return text; }

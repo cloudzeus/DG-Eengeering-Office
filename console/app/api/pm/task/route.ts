@@ -7,6 +7,7 @@ import { appendAudit } from '@/lib/audit';
 import { creditUsed } from '@/lib/rag.mjs';
 import { projectQa, proposeQa } from '@/lib/pms-qa.mjs';
 import { qaContext, qaScope } from '@/lib/pms-qa-core.mjs';
+import { buildPackage } from '@/lib/package';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -42,6 +43,10 @@ export async function POST(req: NextRequest) {
         analysis: analysis as any,
       });
       return Response.json({ plan, qa: { answered: qa.filter((q) => q.answer).length, open: qa.filter((q) => !q.answer).length, proposed: learned?.proposed ?? 0 } });
+    }
+    if (b.action === 'package') {
+      if (!b.repo || !b.title) return Response.json({ error: 'repo και title χρειάζονται' }, { status: 400 });
+      return Response.json(await buildPackage({ repo: b.repo, taskId: b.taskId, title: b.title, scope: b.scope, status: b.status, plan: b.plan }));
     }
     if (b.action === 'feed') {
       const feed = await callTool('get_task_feed', { task_id: b.taskId }).catch(() => []);

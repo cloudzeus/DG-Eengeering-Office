@@ -25,5 +25,11 @@ fi
 
 # η μνήμη μαθαίνει ό,τι άλλαξε στα skills (παρασκήνιο, μόνο αν άλλαξε κάτι)
 (nohup bash "$ROOT/.claude/hooks/ingest-skills-if-stale.sh" >/dev/null 2>&1 &)
+# η καθημερινή δουλειά (ingest, ιστορικό πελατών, backup) μία φορά τη μέρα στο παρασκήνιο: εδώ ή από το launchd, όποιο προλάβει
+(nohup bash "$ROOT/.claude/hooks/daily.sh" --once-a-day >/dev/null 2>&1 &)
+[ -f state/daily.log ] && grep -q "ΣΦΑΛΜΑ" <(tail -n 12 state/daily.log) && say "⚠ η καθημερινή δουλειά είχε σφάλμα: state/daily.log"
+[ -f backups/memory/last-error.log ] && say "⚠ το τελευταίο backup της βάσης γνώσης απέτυχε: backups/memory/last-error.log"
+[ -f backups/nas-error.log ] && say "⚠ το backup δεν ανέβηκε στο Synology: backups/nas-error.log"
+[ -f state/.skills-ingest.log.warn ] && say "⚠ αλλαγές σε skills δεν μπήκαν στο ιστορικό (πιθανό μυστικό): state/.skills-ingest.log.warn"
 say "Retrieve only relevant memory (skill: corporate-memory-retrieval). Respect scopes & approval gates (.claude/rules/)."
 exit 0
