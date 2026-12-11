@@ -57,3 +57,4 @@ state/speaker-aliases.json
 # πακέτα εργασιών για το Claude Code: έχουν γνώση πελάτη
 state/packages/
 state/case-files/
+state/.transcripts-sync.lock

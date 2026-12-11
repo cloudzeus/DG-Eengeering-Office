@@ -21,7 +21,7 @@ export const ALIASES = () => path.join(OFFICE, 'state/speaker-aliases.json');
 export const TASKS = () => path.join(OFFICE, 'state/transcripts-tasks.json');
 export const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 export const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2)); };
-export const audit = (action, note, refs = []) => { try { fs.appendFileSync(path.join(OFFICE, 'state/audit.log.jsonl'), JSON.stringify({ ts: new Date().toISOString(), agent: 'transcripts', action, note, refs: refs.filter(Boolean), approval: action.endsWith('.filed') ? 'αυτόματο: αντιστοίχιση με απόδειξη' : 'operator click' }) + '\n'); } catch {} };
+export const audit = (action, note, refs = []) => { try { fs.appendFileSync(path.join(OFFICE, 'state/audit.log.jsonl'), JSON.stringify({ ts: new Date().toISOString(), agent: 'transcripts', action, note, refs: refs.filter(Boolean), approval: action.endsWith('.filed') ? 'αυτόματο: αντιστοίχιση με απόδειξη' : action === 'transcript.hook' ? 'αυτόματο: webhook MacWhisper' : 'operator click' }) + '\n'); } catch {} };
 
 const SESSION_SQL = `
   SELECT lower(hex(s.id)) AS id, s.dateCreated AS at, s.fullText AS text, s.aiSummary AS aiSummary,

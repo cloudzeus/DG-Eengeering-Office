@@ -38,6 +38,11 @@ export default async function TranscriptsPage() {
           Όταν ο ομιλητής είναι γνωστό άτομο ή ακούγεται καθαρά το όνομα του πελάτη, μπαίνει μόνο του.
           Ο ήχος ανεβαίνει στο NAS, σε δικό του φάκελο ανά πελάτη.
         </p>
+        <p className="text-caption text-neutral-60">
+          Αυτόματα: MacWhisper → Settings → Integrations → «Automatically send after finished transcription» και,
+          στο Custom Webhook, <code className="rounded bg-neutral-10 px-1">http://127.0.0.1:4600/api/transcripts/hook</code>.
+          Κάθε απομαγνητοφώνηση που τελειώνει έρχεται εδώ μόνη της — αρκεί να τρέχει το console.
+        </p>
 
         {dbError && <p role="alert" className="rounded-lg bg-danger-50 text-danger-500 p-4 text-body-sm">Η βάση της μνήμης δεν απαντά, άρα δεν μπορώ να δείξω πελάτες. ({dbError.slice(0, 160)})</p>}
 
