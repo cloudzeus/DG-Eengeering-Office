@@ -120,3 +120,4 @@
 {"ts":"2026-12-12","via":"console","agent":"console-operator","action":"package-built","scope":"dg","refs":["state/packages/prosthese-synartisi-afairesis-st0001.md"],"target":"zzruntest0001"}
 {"ts":"2026-12-12","via":"console","agent":"console-operator","action":"task-run-start","target":"zzruntest0001","scope":"customer:zz-run-test","refs":["office/task-untest0001"],"approval":"operator click"}
 {"ts":"2026-12-12","via":"console","agent":"console-operator","action":"task-run-finish","target":"zzruntest0001","scope":"customer:zz-run-test","refs":["office/task-untest0001"],"result":"ok"}
+{"ts":"2026-12-12","via":"console","agent":"console-operator","action":"task-run-finish","target":"zzmcptest01","scope":null,"refs":[],"result":"ok"}

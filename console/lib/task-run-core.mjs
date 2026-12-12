@@ -3,8 +3,9 @@
 export const MAX_RUNS = 2; // όριο ταυτόχρονων εκτελέσεων: κόστος και φόρτος του υπολογιστή
 
 /** Σε ποια κατάσταση είναι μια εκτέλεση, από όσα βρίσκουμε στον φάκελό της. */
-export function runState({ hasStatus, exit, alive, hasResult, finalized }) {
+export function runState({ hasStatus, exit, alive, hasResult, finalized, manual = false }) {
   if (finalized) return 'finalized';
+  if (manual && !exit) return hasResult ? 'finished' : 'running'; // δουλεύεις εσύ στο IDE: τελειώνει όταν φτάσει η αναφορά
   if (!hasStatus) return hasResult ? 'finished' : 'none'; // αναφορά χωρίς εκτέλεση: το έτρεξες εσύ με επικόλληση
   if (!exit && alive) return 'running';
   return 'finished';

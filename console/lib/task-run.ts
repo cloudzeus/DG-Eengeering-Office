@@ -21,12 +21,12 @@ const readText = (f: string) => { try { return fs.readFileSync(f, 'utf8'); } cat
 const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 const msgOf = (e: unknown) => String((e as Error)?.message ?? e).split('\n')[0].slice(0, 200);
 
-type Status = { pid: number; taskId: string; repo: string; title: string; projectName: string; folder: string; worktree: string; branch: string; base: string; startedAt: string; pms: string };
+type Status = { pid: number; taskId: string; repo: string; title: string; projectName: string; folder: string; worktree: string; branch: string; base: string; startedAt: string; pms: string; manual?: boolean };
 
 function runningCount() {
   const root = path.join(OFFICE, 'state/runtime/runs');
   let n = 0;
-  try { for (const d of fs.readdirSync(root)) { const s = readJson(path.join(root, d, 'status.json')); if (s && !fs.existsSync(path.join(root, d, 'exit')) && alive(s.pid)) n++; } } catch { /* κανένα ακόμη */ }
+  try { for (const d of fs.readdirSync(root)) { const s = readJson(path.join(root, d, 'status.json')); if (s && !s.manual && !fs.existsSync(path.join(root, d, 'exit')) && alive(s.pid)) n++; } } catch { /* κανένα ακόμη */ }
   return n;
 }
 
@@ -46,7 +46,7 @@ async function claim(taskId: string, feedback: string) {
 export async function startRun(i: { taskId: string; repo: string; title: string; projectName: string; folder: string | null; packageFile: string; feedback?: string }) {
   if (!i.folder || !fs.existsSync(path.join(i.folder, '.git'))) throw new Error('Το έργο δεν έχει τοπικό φάκελο με git σε αυτόν τον υπολογιστή.');
   const dir = runDir(i.taskId), cur = readJson(path.join(dir, 'status.json')) as Status | null;
-  if (cur && !fs.existsSync(path.join(dir, 'exit')) && alive(cur.pid)) throw new Error('Το Claude δουλεύει ήδη αυτή την εργασία.');
+  if (cur && !cur.manual && !fs.existsSync(path.join(dir, 'exit')) && alive(cur.pid)) throw new Error('Το Claude δουλεύει ήδη αυτή την εργασία.');
   if (runningCount() >= MAX_RUNS) throw new Error(`Τρέχουν ήδη ${MAX_RUNS} εργασίες. Περίμενε να τελειώσει μία.`);
   const branch = branchOf(i.taskId), worktree = path.join(OFFICE, 'state/runtime/worktrees', `${i.repo.replace(/[^\w.-]+/g, '-')}-${path.basename(dir)}`);
   if (!fs.existsSync(worktree)) {
@@ -72,10 +72,37 @@ export async function startRun(i: { taskId: string; repo: string; title: string;
   return { state: 'running', branch, startedAt: st.startedAt, note: pms };
 }
 
+/** Δουλειά που κάνεις εσύ στο Claude του IDE: η εργασία δηλώνεται «σε εξέλιξη» και περιμένουμε την αναφορά. Δεν ξεκινά καμία διεργασία. */
+export async function beginManual(i: { taskId: string; repo: string; title: string; projectName: string; folder: string; feedback?: string }) {
+  const dir = runDir(i.taskId), cur = readJson(path.join(dir, 'status.json')) as Status | null;
+  if (cur && !cur.manual && !fs.existsSync(path.join(dir, 'exit')) && alive(cur.pid)) throw new Error('Το Claude της κονσόλας δουλεύει ήδη αυτή την εργασία.');
+  const rep = reportDir(i.taskId);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const f of ['exit', 'finalized.json', 'out.json', 'err.log']) fs.rmSync(path.join(dir, f), { force: true });
+  fs.rmSync(rep, { recursive: true, force: true }); fs.mkdirSync(rep, { recursive: true });
+  const pms = await claim(i.taskId, i.feedback ?? '');
+  let base = '', branch = '';
+  try { base = git(i.folder, 'rev-parse', 'HEAD'); branch = git(i.folder, 'rev-parse', '--abbrev-ref', 'HEAD'); } catch { /* φάκελος χωρίς git: η αναφορά δουλεύει, οι αριθμοί μένουν μηδέν */ }
+  const st: Status = { pid: 0, manual: true, taskId: i.taskId, repo: i.repo, title: i.title, projectName: i.projectName, folder: i.folder, worktree: i.folder, branch, base, startedAt: new Date().toISOString(), pms };
+  fs.writeFileSync(path.join(dir, 'status.json'), JSON.stringify(st, null, 1));
+  appendAudit({ agent: 'office-mcp', action: 'task-ide-start', target: i.taskId, scope: qaScope(i.repo), refs: [branch] });
+  return { note: pms, branch };
+}
+
+/** Η αναφορά από το IDE: γράφεται εκεί που τη διαβάζει το κλείσιμο του κύκλου, και ο κύκλος κλείνει αμέσως. */
+export async function finishManual(taskId: string, report: string, lesson?: unknown) {
+  const rep = reportDir(taskId); fs.mkdirSync(rep, { recursive: true });
+  fs.rmSync(path.join(runDir(taskId), 'finalized.json'), { force: true }); // νέα αναφορά για την ίδια εργασία κλείνει ξανά
+  fs.writeFileSync(path.join(rep, 'result.md'), report);
+  if (lesson && typeof lesson === 'object') fs.writeFileSync(path.join(rep, 'lesson.json'), JSON.stringify(lesson)); else fs.rmSync(path.join(rep, 'lesson.json'), { force: true });
+  await runStatus(taskId);
+  return readThread(taskId).at(-1)?.text ?? '';
+}
+
 export function stopRun(taskId: string) {
   const dir = runDir(taskId), st = readJson(path.join(dir, 'status.json')) as Status | null;
   if (!st || fs.existsSync(path.join(dir, 'exit'))) return false;
-  try { process.kill(-st.pid, 'SIGTERM'); } catch { /* έχει ήδη τελειώσει */ }
+  if (!st.manual) try { process.kill(-st.pid, 'SIGTERM'); } catch { /* έχει ήδη τελειώσει */ }
   fs.writeFileSync(path.join(dir, 'exit'), 'stopped');
   return true;
 }
@@ -84,9 +111,9 @@ export function stopRun(taskId: string) {
 export async function runStatus(taskId: string) {
   const dir = runDir(taskId), st = readJson(path.join(dir, 'status.json')) as Status | null;
   const exit = readText(path.join(dir, 'exit')).trim(), rep = reportDir(taskId), hasResult = fs.existsSync(path.join(rep, 'result.md'));
-  const state = runState({ hasStatus: !!st, exit, alive: st ? alive(st.pid) : false, hasResult, finalized: fs.existsSync(path.join(dir, 'finalized.json')) });
+  const state = runState({ hasStatus: !!st, exit, alive: st ? alive(st.pid) : false, hasResult, finalized: fs.existsSync(path.join(dir, 'finalized.json')), manual: !!st?.manual });
   if (state === 'none' || state === 'finalized') return { state: state === 'none' ? 'none' : 'done' };
-  if (state === 'running') return { state, branch: st!.branch, startedAt: st!.startedAt };
+  if (state === 'running') return { state, branch: st!.branch, startedAt: st!.startedAt, manual: !!st!.manual };
   // Κλείδωμα πριν από οτιδήποτε άλλο: δύο ταυτόχρονα αιτήματα δεν καταθέτουν δύο φορές.
   try { fs.writeFileSync(path.join(dir, 'finalized.json'), JSON.stringify({ at: new Date().toISOString() }), { flag: 'wx' }); } catch { return { state: 'done' }; }
 

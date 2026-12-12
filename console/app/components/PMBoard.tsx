@@ -17,7 +17,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
   const [proposed, setProposed] = useState<any[] | null>(null);
   const [sel, setSel] = useState<Task | null>(() => initialTasks.find((t) => t.id === initialTaskId) ?? null); // η αρχική ανοίγει κατευθείαν την εργασία
   const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any; run?: any }[]>([]);
-  const [run, setRun] = useState<{ state: string; branch?: string; startedAt?: string; note?: string } | null>(null); // η τοπική εκτέλεση του Claude Code για την ανοιχτή εργασία
+  const [run, setRun] = useState<{ state: string; branch?: string; startedAt?: string; note?: string; manual?: boolean } | null>(null); // η τοπική εκτέλεση του Claude Code για την ανοιχτή εργασία
   const [reply, setReply] = useState('');
   const [pack, setPack] = useState<{ file: string; folder: string | null; command: string; words: number; dropped: number; customer: string | null; items: { label: string; n: number }[] } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -225,8 +225,8 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
             </div>
           )}
           {run?.state === 'running' && <div role="status" className="p-3 border-t border-neutral-16 bg-warning-50 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-body-sm text-warning-700"><strong>Το Claude δουλεύει στο repo</strong> εδώ και {run.startedAt && <Elapsed from={run.startedAt} plain />}<span className="block text-caption">κλαδί <span className="font-mono break-all">{run.branch}</span> · μπορείς να κλείσεις τη σελίδα, η δουλειά συνεχίζει</span></span>
-            <button onClick={stopHere} className="text-caption font-semibold rounded-sm border border-warning-500 bg-neutral-0 text-warning-700 px-3 py-1.5 max-lg:min-h-[3.15rem]">Σταμάτα το</button>
+            <span className="text-body-sm text-warning-700"><strong>{run.manual ? 'Δουλεύεται από το Claude του IDE' : 'Το Claude δουλεύει στο repo'}</strong> εδώ και {run.startedAt && <Elapsed from={run.startedAt} plain />}<span className="block text-caption">κλαδί <span className="font-mono break-all">{run.branch}</span> · {run.manual ? 'η αναφορά θα εμφανιστεί εδώ όταν κλείσει η εργασία από το IDE' : 'μπορείς να κλείσεις τη σελίδα, η δουλειά συνεχίζει'}</span></span>
+            {!run.manual && <button onClick={stopHere} className="text-caption font-semibold rounded-sm border border-warning-500 bg-neutral-0 text-warning-700 px-3 py-1.5 max-lg:min-h-[3.15rem]">Σταμάτα το</button>}
           </div>}
           <div className="p-2.5 border-t border-neutral-16 flex flex-wrap gap-2">
             <button onClick={makePack} disabled={busy === 'pack' || run?.state === 'running'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>

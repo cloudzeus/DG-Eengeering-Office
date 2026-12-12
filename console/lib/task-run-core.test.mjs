@@ -10,6 +10,8 @@ test('κατάσταση εκτέλεσης από τα αρχεία του φα
   assert.equal(runState({ ...b, exit: '0' }), 'finished');
   assert.equal(runState({ ...b, exit: '0', finalized: true }), 'finalized'); // ο κύκλος κλείνει μία φορά
   assert.equal(runState({ ...b, hasStatus: false }), 'none');
+  assert.equal(runState({ ...b, alive: false, manual: true }), 'running'); // δουλειά στο IDE: δεν υπάρχει διεργασία να ζει
+  assert.equal(runState({ ...b, alive: false, manual: true, hasResult: true }), 'finished');
   assert.equal(runState({ ...b, hasStatus: false, hasResult: true }), 'finished'); // επικόλληση με το χέρι
 });
 
