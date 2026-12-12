@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Task = { id: string; title: string; status: string; description?: string; agent?: string | null; part?: string | null };
 type Col = { key: string; label: string; statuses: string[] };
@@ -19,6 +19,15 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
   const [reply, setReply] = useState('');
   const [pack, setPack] = useState<{ file: string; folder: string | null; command: string; words: number; dropped: number; customer: string | null; items: { label: string; n: number }[] } | null>(null);
   const [copied, setCopied] = useState(false);
+  // Η συζήτηση κάθε εργασίας φορτώνεται όταν την ανοίγεις και αποθηκεύεται σε κάθε αλλαγή.
+  const loaded = useRef<string | null>(null);
+  const post = (body: object) => fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  useEffect(() => {
+    loaded.current = null; if (!sel) return; let off = false; const id = sel.id;
+    post({ action: 'thread', taskId: id }).then((r) => r.json()).then((d) => { if (off) return; if (d.thread?.length) setThread(d.thread); loaded.current = id; }).catch(() => { if (!off) loaded.current = id; });
+    return () => { off = true; };
+  }, [sel?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (sel && loaded.current === sel.id && thread.length) post({ action: 'saveThread', taskId: sel.id, thread }).catch(() => {}); }, [thread]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colOf = (s: string) => columns.find((c) => c.statuses.includes(s))?.key || 'todo';
 
@@ -168,14 +177,17 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
               <button onClick={() => navigator.clipboard.writeText(pack.command).then(() => setCopied(true))} className="mt-2 w-full text-caption font-semibold rounded-md border border-neutral-20 bg-neutral-0 px-3 py-2 max-lg:min-h-[3.15rem] hover:bg-neutral-8">{copied ? 'Αντιγράφηκε' : 'Αντιγραφή εντολής'}</button>
             </div>
           )}
-          <div className="p-2.5 border-t border-neutral-16 flex gap-2">
+          <div className="p-2.5 border-t border-neutral-16 flex flex-wrap gap-2">
             <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>
             <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Σημείωσε «σε εξέλιξη» στο DGproject</button>
             <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Νέα πρόταση</button>
           </div>
-          <div className="p-2.5 border-t border-neutral-16 flex gap-2">
-            <input value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && reply.trim() && plan(reply)} placeholder="Απάντησε ή διόρθωσε τη λύση" className="flex-1 rounded-sm border border-neutral-20 bg-neutral-0 px-2.5 py-1.5 text-body-sm outline-none" />
-            <button onClick={() => reply.trim() && plan(reply)} disabled={busy === 'plan' || !reply.trim()} className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 disabled:opacity-50">▸</button>
+          <div className="p-2.5 border-t border-neutral-16 grid grid-cols-[minmax(0,1fr)] gap-2">
+            <textarea value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && reply.trim() && busy !== 'plan') plan(reply); }} rows={4} aria-label="Η απάντηση ή οι παρατηρήσεις σου προς το Claude" placeholder="Απάντησε ή διόρθωσε τη λύση. Γράψε όσο χρειάζεται" className="w-full min-w-0 resize-y min-h-[6rem] max-h-[40vh] rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-2 text-body leading-normal outline-none focus:border-sisyphus-500" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-caption text-neutral-70">Η συζήτηση αποθηκεύεται σε αυτή την εργασία · ⌘/Ctrl + Enter για αποστολή</span>
+              <button onClick={() => reply.trim() && plan(reply)} disabled={busy === 'plan' || !reply.trim()} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-4 py-2 max-lg:min-h-[3.15rem] disabled:opacity-50">Στείλε στο Claude</button>
+            </div>
           </div>
         </aside>
       )}

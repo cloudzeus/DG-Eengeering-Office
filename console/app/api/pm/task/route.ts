@@ -8,6 +8,7 @@ import { creditUsed } from '@/lib/rag.mjs';
 import { projectQa, proposeQa } from '@/lib/pms-qa.mjs';
 import { qaContext, qaScope } from '@/lib/pms-qa-core.mjs';
 import { buildPackage } from '@/lib/package';
+import { readThread, writeThread } from '@/lib/case-files';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -64,6 +65,8 @@ export async function POST(req: NextRequest) {
       appendAudit({ agent: 'console-operator', action: 'task-start', target: b.taskId });
       return Response.json({ ok: true, credited });
     }
+    if (b.action === 'thread' && b.taskId) return Response.json({ thread: readThread(String(b.taskId)) });
+    if (b.action === 'saveThread' && b.taskId) { writeThread(String(b.taskId), b.thread); return Response.json({ ok: true }); }
     return Response.json({ error: 'unknown action' }, { status: 400 });
   } catch (e) { return Response.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 }); }
 }
