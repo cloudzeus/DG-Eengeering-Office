@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: ροές εργασίας και εισαγωγή Excel</title>
+<style>
+:root{
+  --fs-11:clamp(.6875rem,.7745rem - .1087vw,.75rem);--fs-12:clamp(.75rem,.837rem - .1087vw,.8125rem);--fs-13:clamp(.8125rem,.8995rem - .1087vw,.875rem);
+  --fs-14:clamp(.875rem,.962rem - .1087vw,.9375rem);--fs-16:1rem;--fs-22:clamp(1.0725rem,.9541rem + .5261vw,1.375rem);--fs-28:clamp(1.365rem,1.2144rem + .6696vw,1.75rem);
+  --bg:#F3F2F1;--card:#fff;--muted:#FAFAFA;--line:#E1DFDD;--ink:#1F1F1F;--ink2:#5C5C5C;--blue:#0078D4;--blue7:#005A9E;--blue50:#EFF6FC;
+  --ok50:#DFF6DD;--ok:#0B5A0B;--warn50:#FFF4CE;--warn:#8A4B00;--bad50:#FDE7E9;--bad:#8E1F25;--n20:#D1D1D1;--n10:#EDEBE9;
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-14)/1.5 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+main{max-width:80rem;margin:0 auto;padding:1rem 1rem 3rem}
+@media(min-width:64rem){main{padding:2rem}}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1.25rem}
+.tabs button{background:none;border:0;border-bottom:.125rem solid transparent;padding:.75rem 1rem;min-height:2.75rem;color:var(--ink2);cursor:pointer;font-size:var(--fs-13)}
+.tabs button[aria-selected=true]{color:var(--blue7);border-color:var(--blue);font-weight:600}
+h1{font-size:var(--fs-22);font-weight:600;margin:0}
+.sub{color:var(--ink2);font-size:var(--fs-13);margin:.25rem 0 0;max-width:68ch}
+.head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:0 .875rem;border-radius:.5rem;border:1px solid var(--n20);background:var(--card);cursor:pointer;font-size:var(--fs-13);font-weight:500}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:63.9375rem){.btn,select{min-height:2.75rem}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem}
+.tag{display:inline-flex;align-items:center;min-height:1.375rem;padding:0 .5rem;border-radius:.375rem;font-size:var(--fs-11);font-weight:500;white-space:nowrap}
+.ok{background:var(--ok50);color:var(--ok)}.warn{background:var(--warn50);color:var(--warn)}.bad{background:var(--bad50);color:var(--bad)}.off{background:var(--n10);color:#424242}.info{background:var(--blue50);color:var(--blue7)}
+svg.i{width:1rem;height:1rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Ροή ── */
+.flowwrap{display:grid;gap:1rem}
+
+.canvas{position:relative;overflow:hidden;background:radial-gradient(circle,#D1D1D1 .0625rem,transparent .0625rem) 0 0/1.25rem 1.25rem,var(--muted)}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.node{position:absolute;width:13.5rem;background:var(--card);border:1px solid var(--n20);border-radius:.625rem;padding:.75rem;text-align:left;cursor:pointer;box-shadow:0 .0625rem .125rem rgb(0 0 0/.06)}
+.node:hover{border-color:var(--blue)}.node[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 .1875rem var(--blue50)}
+.node .t{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-13);font-weight:600}
+.node .n{font-size:var(--fs-22);font-weight:600;line-height:1.1;margin:.375rem 0 .25rem;font-variant-numeric:tabular-nums}
+.node .n small{font-size:var(--fs-12);font-weight:400;color:var(--ink2);margin-left:.25rem}
+.node .acts{display:flex;gap:.375rem;margin-top:.5rem;border-top:1px solid var(--line);padding-top:.5rem}
+.node .acts span{font-size:var(--fs-11);color:var(--blue7);font-weight:500}
+.ctl{position:absolute;right:.75rem;bottom:.75rem;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--n20);border-radius:.5rem;overflow:hidden}
+.ctl button{width:2.25rem;height:2.25rem;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer}.ctl button:last-child{border:0}
+.legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.625rem .875rem;border-top:1px solid var(--line);font-size:var(--fs-12);color:var(--ink2)}
+.panel{padding:1rem}.panel h2{font-size:var(--fs-16);margin:0 0 .25rem}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:.375rem 1rem;margin:.875rem 0;font-size:var(--fs-13)}.panel dt{color:var(--ink2)}.panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.panel .stack{display:grid;gap:.5rem}
+@media(min-width:64rem){.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;align-items:start}.panel dl{margin-bottom:0}}
+
+/* ── Εισαγωγή ── */
+.steps{display:flex;gap:.5rem;list-style:none;margin:0 0 1rem;padding:0;font-size:var(--fs-12)}
+.steps li{flex:1;border-top:.1875rem solid var(--n20);padding-top:.5rem;color:var(--ink2)}
+.steps li.done{border-color:var(--ok);color:var(--ink)}.steps li.on{border-color:var(--blue);color:var(--blue7);font-weight:600}
+.steps b{display:block;font-weight:inherit}.steps span{display:none}@media(min-width:40rem){.steps span{display:block;font-weight:400;color:var(--ink2)}}
+.pad{padding:1rem}@media(min-width:64rem){.pad{padding:1.25rem}}
+.drop{border:.125rem dashed var(--n20);border-radius:.75rem;padding:2rem 1rem;text-align:center;background:var(--muted)}
+.file{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.875rem 1rem;border:1px solid var(--line);border-radius:.625rem;margin-top:1rem}
+.rows{display:grid}
+.maprow{display:grid;gap:.5rem;padding:.875rem 1rem;border-top:1px solid var(--line)}
+@media(min-width:48rem){.maprow{grid-template-columns:1.4fr 1.5rem 1.2fr 9.5rem;align-items:center;gap:1rem}.maphead{display:grid!important}}
+.maphead{display:none;grid-template-columns:1.4fr 1.5rem 1.2fr 9.5rem;gap:1rem;padding:.625rem 1rem;background:var(--muted);font-size:var(--fs-12);font-weight:600;color:var(--ink2);border-radius:.75rem .75rem 0 0}
+.maprow .h{font-weight:600;font-size:var(--fs-13)}.maprow .s{font-size:var(--fs-12);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maprow .arr{color:var(--ink2);display:none}@media(min-width:48rem){.maprow .arr{display:block}}
+select{width:100%;min-height:2.5rem;border:1px solid var(--n20);border-radius:.5rem;background:var(--card);padding:0 .625rem;font-size:var(--fs-13)}
+.foot{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;padding:.875rem 1rem;border-top:1px solid var(--line);background:var(--muted);border-radius:0 0 .75rem .75rem;font-size:var(--fs-13)}
+.foot .g{display:flex;gap:.5rem}@media(max-width:39.9375rem){.foot .g{width:100%}.foot .g .btn{flex:1}}
+.bar{display:flex;height:1.75rem;border-radius:.375rem;overflow:hidden;gap:.125rem;margin:.75rem 0 .5rem}
+.bar i{display:block}.c1{background:#107C10}.c2{background:var(--blue)}.c3{background:var(--n20)}.c4{background:#A4262C}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1rem}@media(min-width:48rem){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:1px solid var(--line);border-radius:.625rem;padding:.75rem}.tile b{display:block;font-size:var(--fs-28);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-size:var(--fs-12);color:var(--ink2);margin-top:.25rem}
+.tile .k{display:flex;align-items:center;gap:.375rem;font-size:var(--fs-12);font-weight:500}.dot{width:.625rem;height:.625rem;border-radius:.125rem}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;gap:.25rem .75rem;padding:.75rem 1rem;border-top:1px solid var(--line);font-size:var(--fs-13)}
+@media(min-width:48rem){.list li{grid-template-columns:5.5rem 1fr auto;align-items:center}}
+.list .r{color:var(--ink2);font-variant-numeric:tabular-nums}.was{color:var(--ink2);text-decoration:line-through}
+h3{font-size:var(--fs-13);margin:0;padding:.875rem 1rem .5rem}
+dialog{border:0;border-radius:.75rem;padding:0;width:min(28rem,calc(100vw - 2rem));box-shadow:0 1rem 3rem rgb(0 0 0/.25)}dialog::backdrop{background:rgb(0 0 0/.4)}
+dialog .pad{display:grid;gap:1rem}.prog{height:.5rem;border-radius:1rem;background:var(--n10);overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:.25rem .75rem}.chk label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-size:var(--fs-13)}
+.chk input{width:1.125rem;height:1.125rem;accent-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4"/></symbol></svg>
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="flow">Ροή εργασίας</button>
+    <button role="tab" aria-selected="false" data-tab="imp">Εισαγωγή και εξαγωγή Excel</button>
+  </div>
+
+  <!-- ═════════ ΡΟΗ ═════════ -->
+  <section id="flow">
+    <div class="head">
+      <div><h1>Ροή αιτημάτων</h1><p class="sub">Τα βήματα που περνά ένα αίτημα και πόσα βρίσκονται τώρα σε κάθε βήμα. Πάτα ένα βήμα για να δεις τι μπορείς να κάνεις.</p></div>
+      <span class="tag warn">3 αιτήματα εκτός προθεσμίας</span>
+    </div>
+    <div class="flowwrap">
+      <div class="card" style="overflow:hidden">
+        <div class="canvas" id="canvas"><div class="stage" id="stage"><svg id="edges"></svg></div>
+          <div class="ctl"><button aria-label="Μεγέθυνση">+</button><button aria-label="Σμίκρυνση">−</button><button aria-label="Όλη η ροή">⤢</button></div>
+        </div>
+        <div class="legend"><span><span class="tag ok">Εντός προθεσμίας</span></span><span><span class="tag warn">Θέλει προσοχή</span></span><span>Σύρε για μετακίνηση · τσίμπημα ή ροδέλα για ζουμ</span></div>
+      </div>
+      <aside class="card panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ═════════ ΕΙΣΑΓΩΓΗ ═════════ -->
+  <section id="imp" hidden>
+    <div class="head">
+      <div><h1>Πελάτες: εισαγωγή από Excel</h1><p class="sub">Ανεβάζεις το αρχείο όπως το έχεις. Λες ποια στήλη είναι τι, βλέπεις τι θα αλλάξει, και μετά γίνεται η εισαγωγή.</p></div>
+      <button class="btn" id="expBtn"><svg class="i"><use href="#down"/></svg> Εξαγωγή σε Excel</button>
+    </div>
+    <ol class="steps" id="steps">
+      <li><b>1. Αρχείο</b><span>.xlsx ή .csv</span></li><li><b>2. Στήλες</b><span>ποια στήλη είναι τι</span></li><li><b>3. Τιμές</b><span>άγνωστες επιλογές</span></li><li><b>4. Έλεγχος</b><span>τι θα αλλάξει</span></li>
+    </ol>
+
+    <div class="card" data-step="0">
+      <div class="pad">
+        <div class="drop"><svg class="i" style="width:1.5rem;height:1.5rem"><use href="#up"/></svg><p style="margin:.5rem 0 .75rem">Σύρε εδώ το αρχείο ή διάλεξέ το</p><button class="btn">Επιλογή αρχείου</button><p class="sub" style="margin:.75rem auto 0">Έως 15 MB και 10.000 γραμμές. Το αρχείο διαβάζεται στον server.</p></div>
+        <div class="file"><svg class="i"><use href="#file"/></svg><b>pelates-martios.xlsx</b><span class="sub" style="margin:0">Φύλλο «Πελάτες» · 248 γραμμές · επικεφαλίδες στη γραμμή 3</span><span class="tag info" style="margin-left:auto">Το έχουμε ξαναδεί: θυμόμαστε τις στήλες</span></div>
+      </div>
+      <div class="foot"><span>Το αρχείο διαβάστηκε.</span><div class="g"><button class="btn pri" data-go="1">Συνέχεια</button></div></div>
+    </div>
+
+    <div class="card" data-step="1" hidden>
+      <div class="maphead"><span>Στήλη του αρχείου</span><span></span><span>Πεδίο πελάτη</span><span>Πόσο βέβαιο</span></div>
+      <div class="rows" id="maprows"></div>
+      <div class="foot"><span id="mapsum"></span><div class="g"><button class="btn" data-go="0">Πίσω</button><button class="btn pri" data-go="2">Συνέχεια</button></div></div>
+    </div>
+
+    <div class="card" data-step="2" hidden>
+      <h3>Το πεδίο «Τύπος» έχει 2 τιμές που δεν γνωρίζουμε. Πες μας τι είναι.</h3>
+      <div class="rows">
+        <div class="maprow"><div><div class="h">Χονδρική</div><div class="s">12 γραμμές</div></div><svg class="i arr"><use href="#arrow"/></svg><select><option>Επιχείρηση</option><option>Ιδιώτης</option><option>Άφησέ το κενό</option></select><span class="tag info">Θα το θυμόμαστε</span></div>
+        <div class="maprow"><div><div class="h">Λιανική</div><div class="s">5 γραμμές</div></div><svg class="i arr"><use href="#arrow"/></svg><select><option>Ιδιώτης</option><option>Επιχείρηση</option><option>Άφησέ το κενό</option></select><span class="tag info">Θα το θυμόμαστε</span></div>
+      </div>
+      <div class="foot"><span>Όλες οι άλλες τιμές αναγνωρίστηκαν.</span><div class="g"><button class="btn" data-go="1">Πίσω</button><button class="btn pri" data-go="3">Δες τι θα αλλάξει</button></div></div>
+    </div>
+
+    <div class="card" data-step="3" hidden>
+      <div class="pad">
+        <b>Από τις 248 γραμμές, θα μπουν οι 221. Οι 7 έχουν σφάλμα και μένουν εκτός.</b>
+        <div class="bar" role="img" aria-label="31 νέοι, 190 ενημερώσεις, 20 ίδιοι, 7 σφάλματα"><i class="c1" style="flex:31"></i><i class="c2" style="flex:190"></i><i class="c3" style="flex:20"></i><i class="c4" style="flex:7"></i></div>
+        <div class="tiles">
+          <div class="tile"><span class="k"><span class="dot c1"></span>Νέοι πελάτες</span><b>31</b><small>Θα δημιουργηθούν</small></div>
+          <div class="tile"><span class="k"><span class="dot c2"></span>Ενημερώσεις</span><b>190</b><small>Αλλάζουν μόνο όσα πεδία διαφέρουν</small></div>
+          <div class="tile"><span class="k"><span class="dot c3"></span>Ίδιοι</span><b>20</b><small>Καμία αλλαγή</small></div>
+          <div class="tile"><span class="k"><span class="dot c4"></span>Σφάλματα</span><b>7</b><small>Διόρθωσέ τα στο αρχείο και ξαναβάλ' το</small></div>
+        </div>
+      </div>
+      <h3>Γραμμές με σφάλμα (7)</h3>
+      <ul class="list">
+        <li><span class="r">Γραμμή 17</span><span>Λείπει το υποχρεωτικό πεδίο «Επωνυμία»</span><span class="tag bad">Δεν θα μπει</span></li>
+        <li><span class="r">Γραμμή 58</span><span>Πελάτης από: η τιμή «31/02/2024» δεν είναι ημερομηνία (ΗΗ/ΜΜ/ΕΕΕΕ)</span><span class="tag bad">Δεν θα μπει</span></li>
+        <li><span class="r">Γραμμή 91</span><span>Ίδια εγγραφή με τη γραμμή 44 του αρχείου</span><span class="tag bad">Δεν θα μπει</span></li>
+      </ul>
+      <h3>Θέλουν μια ματιά (2)</h3>
+      <ul class="list"><li><span class="r">Γραμμή 23</span><span>Υπόλοιπο: το «1.299» διαβάστηκε ως 1299. Έλεγξέ το</span><span class="tag warn">Θα μπει</span></li></ul>
+      <h3>Δείγμα ενημερώσεων</h3>
+      <ul class="list">
+        <li><span class="r">C001</span><span>Επωνυμία: <span class="was">Άλφα</span> → <b>Άλφα ΑΕ</b></span><span class="tag info">Ενημέρωση</span></li>
+        <li><span class="r">C044</span><span>Email: <span class="was">info@vita.test</span> → <b>sales@vita.test</b> · Τύπος: <span class="was">Ιδιώτης</span> → <b>Επιχείρηση</b></span><span class="tag info">Ενημέρωση</span></li>
+      </ul>
+      <div class="foot"><button class="btn"><svg class="i"><use href="#down"/></svg> Κατέβασε τις 7 γραμμές με σφάλμα</button><div class="g"><button class="btn" data-go="2">Πίσω</button><button class="btn pri" id="run">Εισαγωγή 221 πελατών</button></div></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="job"><div class="pad"><b id="jobT">Εισαγωγή πελατών</b><div class="prog"><i id="jobB"></i></div><span class="sub" id="jobS" style="margin:0">Ξεκινά…</span><div style="text-align:right"><button class="btn" id="jobX">Κλείσιμο</button></div></div></dialog>
+<dialog id="exp"><div class="pad"><div><b>Εξαγωγή πελατών σε Excel</b><p class="sub">248 πελάτες, με τα φίλτρα που έχεις στον πίνακα. Το αρχείο μπορεί να ξαναμπεί από εδώ χωρίς ρύθμιση.</p></div>
+  <div class="chk"><label><input type="checkbox" checked>Κωδικός</label><label><input type="checkbox" checked>Επωνυμία</label><label><input type="checkbox" checked>Email</label><label><input type="checkbox" checked>Τύπος</label><label><input type="checkbox" checked>Υπόλοιπο</label><label><input type="checkbox">Πελάτης από</label><label><input type="checkbox">Ενεργός</label><label><input type="checkbox">ΑΦΜ</label></div>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end"><button class="btn" onclick="exp.close()">Άκυρο</button><button class="btn pri" onclick="exp.close()"><svg class="i"><use href="#down"/></svg> Εξαγωγή</button></div></div></dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#flow').hidden=b.dataset.tab!=='flow';$('#imp').hidden=b.dataset.tab!=='imp';layout()});
+
+// ── Ροή: κόμβοι με μετρητή και ενέργειες ──
+const REM=16, NW=13.5*REM, NH=8.25*REM;
+const nodes=[
+ {id:'new',t:'Νέο',n:4,tone:'ok',note:'Όλα σήμερα',x:0,y:1,why:'Αιτήματα που ήρθαν και δεν τα έχει πάρει κανείς.',sla:'4 ώρες',late:0,who:'Κανείς ακόμα',acts:['Δες τα 4 αιτήματα','Ανάθεση όλων σε…','Αλλαγή προθεσμίας βήματος']},
+ {id:'asg',t:'Ανάθεση',n:2,tone:'ok',note:'Μέσος χρόνος 35′',x:1,y:1,why:'Ο υπεύθυνος δέχεται το αίτημα και το βάζει σε σειρά.',sla:'1 ώρα',late:0,who:'Μαρία Π.',acts:['Δες τα 2 αιτήματα','Αλλαγή υπευθύνου','Αλλαγή προθεσμίας βήματος']},
+ {id:'wip',t:'Σε εξέλιξη',n:11,tone:'warn',note:'3 εκτός προθεσμίας',x:2,y:1,why:'Ο τεχνικός δουλεύει το αίτημα.',sla:'2 ημέρες',late:3,who:'Νίκος Γ., Άννα Ν.',acts:['Δες τα 3 εκτός προθεσμίας','Δες και τα 11','Μοίρασέ τα ξανά','Στείλε υπενθύμιση']},
+ {id:'wait',t:'Αναμονή πελάτη',n:5,tone:'ok',note:'Το ρολόι σταματά',x:2,y:0,why:'Περιμένουμε απάντηση από τον πελάτη. Δεν μετρά στην προθεσμία.',sla:'Χωρίς',late:0,who:'Πελάτης',acts:['Δες τα 5 αιτήματα','Στείλε υπενθύμιση στους πελάτες']},
+ {id:'rev',t:'Έλεγχος',n:3,tone:'ok',note:'Μέσος χρόνος 2 ώρες',x:3,y:1,why:'Ο προϊστάμενος ελέγχει τη λύση πριν κλείσει.',sla:'4 ώρες',late:0,who:'Ελένη Δ.',acts:['Δες τα 3 αιτήματα','Έγκριση όλων','Αλλαγή υπευθύνου']},
+ {id:'done',t:'Κλειστό',n:128,tone:'off',note:'Αυτόν τον μήνα',x:4,y:1,why:'Λύθηκε και ο πελάτης ενημερώθηκε.',sla:'Χωρίς',late:0,who:'Σύστημα',acts:['Δες τα 128 κλειστά','Εξαγωγή σε Excel']},
+];
+const edges=[['new','asg'],['asg','wip'],['wip','rev'],['rev','done'],['wip','wait','ρωτάμε'],['rev','wip','επιστροφή']];
+let sel='wip';
+function layout(){
+  const cv=$('#canvas'); if(!cv.offsetWidth) return;
+  const mobile=cv.offsetWidth<900, GX=mobile?0:NW+2.5*REM, GY=NH+3.5*REM;
+  const row=n=>[0,1,2,3,4,5][nodes.indexOf(n)]; const pos=n=>mobile?{x:0,y:row(n)*GY}:{x:n.x*GX,y:n.y*GY};
+  const W=mobile?NW+3*REM:4*GX+NW, H=mobile?5*GY+NH:GY+NH, pad=1.5*REM;
+  const k=Math.min(1,(cv.offsetWidth-2*pad)/W);
+  cv.style.height=(H*k+2*pad)/REM+'rem';
+  const st=$('#stage'); st.style.width=W+'px'; st.style.height=H+'px'; st.style.transform=`translate(${(cv.offsetWidth-W*k)/2}px,${pad}px) scale(${k})`;
+  $$('.node',st).forEach(e=>e.remove());
+  for(const n of nodes){const p=pos(n), b=document.createElement('button'); b.className='node'; b.style.left=p.x+'px'; b.style.top=p.y+'px'; b.setAttribute('aria-pressed',n.id===sel);
+    b.innerHTML=`<span class="t">${n.t}<span class="tag ${n.tone}" style="margin-left:auto">${n.note}</span></span><div class="n">${n.n}<small>αιτήματα</small></div><div class="acts"><span>${n.acts.length} ενέργειες</span></div>`;
+    b.onclick=()=>{sel=n.id;layout();panel()}; st.append(b); n.p=p}
+  const P=id=>nodes.find(n=>n.id===id).p, M='<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#8A8A8A"/></marker></defs>';
+  $('#edges').innerHTML=M+edges.map(([a,b,l])=>{const A=P(a),B=P(b);let x1,y1,x2,y2;
+    if(mobile&&Math.abs(B.y-A.y)>GY+1||mobile&&B.y<A.y){const off=NW+(B.y<A.y?2.25:1.25)*REM, ya=A.y+NH/2+(B.y<A.y?-REM:REM), yb=B.y+NH/2+(B.y<A.y?REM:-REM); return `<path d="M${NW} ${ya} H${off} V${yb} H${NW}" stroke="#8A8A8A" stroke-width="1.5" fill="none" marker-end="url(#m)" ${l?'stroke-dasharray="5 4"':''}/>`}
+    if(Math.abs(A.y-B.y)<1){ const back=B.x<A.x; x1=back?A.x:A.x+NW; x2=back?B.x+NW:B.x; y1=y2=A.y+NH/2+(back?1.5*REM:0)-(l&&!back?0:0); }
+    else if(Math.abs(A.x-B.x)<1){ const upw=B.y<A.y; x1=x2=A.x+NW/2+(l==='επιστροφή'?2*REM:0); y1=upw?A.y:A.y+NH; y2=upw?B.y+NH:B.y; }
+    else { x1=A.x+NW; y1=A.y+NH/2; x2=B.x; y2=B.y+NH/2; }
+    const mx=(x1+x2)/2,my=(y1+y2)/2;
+    return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#8A8A8A" stroke-width="1.5" fill="none" marker-end="url(#m)" ${l?'stroke-dasharray="5 4"':''}/>`+(l?`<text x="${mx+6}" y="${my-6}" font-size="12" fill="#5C5C5C">${l}</text>`:'')}).join('');
+}
+function panel(){const n=nodes.find(x=>x.id===sel);
+  $('#panel').innerHTML=`<div><h2>${n.t}</h2><p class="sub">${n.why}</p><dl><dt>Αιτήματα τώρα</dt><dd><b>${n.n}</b></dd><dt>Εκτός προθεσμίας</dt><dd>${n.late?`<span class="tag warn">${n.late}</span>`:'<span class="tag ok">Κανένα</span>'}</dd><dt>Προθεσμία βήματος</dt><dd>${n.sla}</dd><dt>Υπεύθυνος</dt><dd>${n.who}</dd></dl></div><div class="stack">${n.acts.map((a,i)=>`<button class="btn${i?'':' pri'}">${a}</button>`).join('')}</div>`}
+addEventListener('resize',layout); new ResizeObserver(layout).observe($('#canvas')); layout(); panel();
+
+// ── Εισαγωγή ──
+const F=['Δεν εισάγεται','Κωδικός','Επωνυμία','Email','Υπόλοιπο','Ενεργός','Πελάτης από','Τύπος','ΑΦΜ'];
+const cols=[['ΚΩΔΙΚΟΣ','C001 · C002 · C003','Κωδικός','ok','Ίδιο όνομα'],['Όνομα Πελάτη','Άλφα ΑΕ · Βήτα ΟΕ','Επωνυμία','ok','Γνωστό συνώνυμο'],['e-mail επικοινωνίας','info@alfa.test · vita@vita.test','Email','info','Από την προηγούμενη φορά'],['Υπόλοιπο','1.234,50 · 80 · 1.299','Υπόλοιπο','ok','Ίδιο όνομα'],['Ενεργός','Ναι · Όχι','Ενεργός','ok','Ίδιο όνομα'],['Ημ/νία εγγραφής πελάτη','05/03/2024 · 31/01/2025','Πελάτης από','warn','Πρόταση: έλεγξέ το'],['Τύπος','Επιχείρηση · Χονδρική · Λιανική','Τύπος','ok','Ίδιο όνομα'],['Σχόλια','καλεί Δευτέρα · —','Δεν εισάγεται','off','Δεν βρέθηκε πεδίο']];
+$('#maprows').innerHTML=cols.map(c=>`<div class="maprow"><div><div class="h">${c[0]}</div><div class="s">${c[1]}</div></div><svg class="i arr"><use href="#arrow"/></svg><select aria-label="Πεδίο για τη στήλη ${c[0]}">${F.map(f=>`<option${f===c[2]?' selected':''}>${f}</option>`).join('')}</select><span><span class="tag ${c[3]}">${c[4]}</span></span></div>`).join('');
+$('#mapsum').textContent='7 από 8 στήλες αντιστοιχίστηκαν. 1 είναι πρόταση και θέλει έλεγχο. 1 δεν εισάγεται.';
+function go(i){$$('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==i);$$('#steps li').forEach((l,k)=>l.className=k<i?'done':k===i?'on':'')}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go)); go(0);
+$('#expBtn').onclick=()=>$('#exp').showModal();
+$('#run').onclick=()=>{const d=$('#job');d.showModal();let n=0;$('#jobT').textContent='Εισαγωγή πελατών';const t=setInterval(()=>{n=Math.min(221,n+17);$('#jobB').style.width=n/221*100+'%';$('#jobS').textContent=`${n} από 221 (${Math.round(n/221*100)}%). Δουλεύει στον server· μπορείς να κλείσεις το παράθυρο.`;if(n===221){clearInterval(t);$('#jobT').textContent='Εισαγωγή πελατών: ολοκληρώθηκε';$('#jobS').textContent='31 νέοι, 190 ενημερώσεις. 7 γραμμές έμειναν εκτός λόγω σφάλματος.'}},250);$('#jobX').onclick=()=>{clearInterval(t);d.close()}};
+</script>
+</body>
+</html>

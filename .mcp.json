@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dgproject": {
+      "command": "bash",
+      "args": [
+        "/Volumes/EXTERNALSSD/DG-Engineering-Office/integrations/dgproject/launch-dgproject-mcp.sh"
+      ],
+      "env": {
+        "DGPROJECT_DIR": "/Volumes/EXTERNALSSD/dgproject/dgproject/DGproject"
+      }
+    }
+  }
+}

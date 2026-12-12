@@ -1,0 +1,2 @@
+export function slugOf(title: string, id?: string): string;
+export function renderPackage(p: { task: { id?: string; title: string; description?: string; status?: string }; project: { name: string; repo: string; folder?: string | null }; customer?: { id: string; name: string } | null; feed?: unknown[]; plan?: unknown; knowledge?: unknown[]; rules?: string; analysis?: unknown }): { text: string; items: { label: string; n: number }[]; dropped: number; words: number };

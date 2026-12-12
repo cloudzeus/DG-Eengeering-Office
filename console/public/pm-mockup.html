@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Management — mockup</title>
+<style>
+  :root{
+    --red:#E31E2A;--blue:#0078D4;--blue2:#106EBE;
+    --n0:#fff;--n2:#faf9f8;--n4:#f3f2f1;--n6:#f5f4f3;--n8:#edebe9;--n16:#e1dfdd;--n20:#d1d1d1;--n30:#c8c6c4;--n60:#5c5c5c;--n70:#424242;--n90:#1f1f1f;
+    --ok:#107C10;--okbg:#dff6dd;--warn:#CA5D00;--warnbg:#fff4ce;--danger:#A4262C;--dangerbg:#fed9cc;--info:#eaf3fb;
+    --sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.10);--sh8:0 0 2px rgba(0,0,0,.10),0 4px 8px rgba(0,0,0,.10);
+    font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}html,body{margin:0;height:100%}
+  body{background:var(--n4);color:var(--n90);font-size:13px;line-height:1.45}
+  .app{display:grid;grid-template-columns:56px 1fr 400px;grid-template-rows:52px 1fr;height:100vh}
+  /* top */
+  .top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(250,249,248,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--n16);z-index:5}
+  .proj{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+  .mark{width:26px;height:26px;border-radius:7px;background:#0078D4;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+  .parts{display:flex;gap:6px;margin-left:6px}
+  .part{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--n8);color:var(--n70);display:flex;gap:5px;align-items:center}
+  .part b{color:var(--n90)} .part .d{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .search{margin-left:12px;flex:1;max-width:380px}
+  .search input{width:100%;border:1px solid var(--n20);border-radius:6px;padding:7px 12px;font:inherit;font-size:13px;outline:none;background:var(--n0)}
+  .top .r{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--n60);font-size:12px}
+  /* rail */
+  .rail{background:#faf9f8;border-right:1px solid var(--n16);display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0}
+  .ri{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-size:17px;color:var(--n60);cursor:pointer}
+  .ri.on{background:var(--info);color:var(--blue)} .ri small{font-size:8px}
+  .rail .lab{font-size:8.5px;color:var(--n60);margin:-2px 0 4px}
+  /* main / board */
+  .main{overflow:hidden;display:flex;flex-direction:column}
+  .composer{margin:14px 16px 8px;background:var(--n0);border:1px solid var(--n16);border-radius:10px;box-shadow:var(--sh8);padding:12px}
+  .composer input{width:100%;border:none;outline:none;font:inherit;font-size:15px}
+  .composer .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .btn{border:1px solid transparent;border-radius:6px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--blue);color:#fff} .btn.s{background:var(--n0);border-color:var(--n20)}
+  .hint{margin-left:auto;font-size:11.5px;color:var(--n60)}
+  .boardwrap{flex:1;overflow:auto;padding:4px 16px 16px}
+  .board{display:grid;grid-template-columns:repeat(5,minmax(185px,1fr));gap:10px;min-height:100%}
+  .col{background:var(--n6);border:1px solid var(--n16);border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:7px}
+  .col h4{margin:2px 2px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--n60);display:flex;justify-content:space-between}
+  .card{background:var(--n0);border:1px solid var(--n16);border-radius:8px;box-shadow:var(--sh2);padding:9px;cursor:pointer}
+  .card.sel{outline:2px solid var(--blue)}
+  .card .t{font-size:12.5px;font-weight:600;margin-bottom:6px;line-height:1.3}
+  .card .meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .tag{font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600}
+  .tag.web{background:#eaf3fb;color:var(--blue)} .tag.mob{background:#f3e9fb;color:#8661C5} .tag.doc{background:var(--n8);color:var(--n70)}
+  .tag.r{background:var(--okbg);color:var(--ok)} .tag.a{background:var(--warnbg);color:var(--warn)}
+  .av{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:9px}
+  .reuse{font-size:10px;color:var(--ok);margin-top:5px}
+  /* right: thread */
+  .side{background:#faf9f8;border-left:1px solid var(--n16);display:flex;flex-direction:column;overflow:hidden}
+  .sh{padding:12px 14px;border-bottom:1px solid var(--n16)}
+  .sh .t{font-weight:600;font-size:14px} .sh .s{font-size:11.5px;color:var(--n60);margin-top:3px;display:flex;gap:6px;align-items:center}
+  .thread{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:92%} .msg.me{align-self:flex-end}
+  .bub{border-radius:10px;padding:9px 11px;font-size:12.5px}
+  .msg.me .bub{background:var(--blue);color:#fff;border-bottom-right-radius:3px}
+  .msg.ag .bub{background:var(--n0);border:1px solid var(--n16);border-bottom-left-radius:3px}
+  .who{font-size:10.5px;color:var(--n60);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+  .plan{background:var(--n6);border:1px solid var(--n16);border-radius:8px;padding:9px;font-size:12px;margin-top:6px}
+  .plan li{margin-left:14px} .files{font-size:11px;color:var(--n60);margin-top:6px}
+  .approve{display:flex;gap:7px;padding:10px 14px;border-top:1px solid var(--n16)}
+  .ask{display:flex;gap:7px;padding:10px 14px;border-top:1px solid var(--n16)}
+  .ask input{flex:1;border:1px solid var(--n20);border-radius:6px;padding:7px 10px;font:inherit;outline:none}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n0:#292827;--n2:#201f1e;--n4:#1b1a19;--n6:#262524;--n8:#323130;--n16:#3b3a39;--n20:#484644;--n60:#a19f9d;--n70:#c8c6c4;--n90:#f3f2f1;--okbg:#0b2e0b;--warnbg:#3d2f00;--dangerbg:#3b1416;--info:#04243b}body{background:var(--n4)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP: project spanning multiple folders -->
+  <div class="top">
+    <div class="proj"><span class="mark">GC</span> Gellato Central ▾</div>
+    <div class="parts">
+      <span class="part"><span class="d"></span>web <b>epic</b></span>
+      <span class="part"><span class="d"></span>mobile <b>epic/mobile</b></span>
+      <span class="part"><span class="d" style="background:var(--n30)"></span>docs</span>
+      <span class="part" style="background:var(--info);color:var(--blue);cursor:pointer">＋ φάκελος</span>
+    </div>
+    <div class="search"><input placeholder="🔎 tasks, μνήμη, κώδικα, ιστορικό…"></div>
+    <div class="r">μνήμη ✓ · 24 agents · PMS PRJ-2026-021</div>
+  </div>
+
+  <!-- RAIL -->
+  <nav class="rail">
+    <div class="ri on">▦</div><div class="lab">Board</div>
+    <div class="ri">◇</div><div class="lab">Σύνοψη</div>
+    <div class="ri">🤖</div><div class="lab">Agents</div>
+    <div class="ri">🧠</div><div class="lab">Μνήμη</div>
+    <div class="ri">📄</div><div class="lab">Έγγραφα</div>
+    <div class="ri">◷</div><div class="lab">Ιστορ.</div>
+  </nav>
+
+  <!-- MAIN: dispatch + kanban -->
+  <main class="main">
+    <div class="composer">
+      <input placeholder="Τι θέλεις να γίνει; π.χ. «πρόσθεσε Box Now αποστολές με ετικέτα A6 σε web + mobile»">
+      <div class="row">
+        <button class="btn p">Ανάθεση στην ομάδα ▸</button>
+        <button class="btn s">Ερώτηση</button>
+        <span class="hint">♻︎ η μνήμη προτείνει agents + reuse αυτόματα</span>
+      </div>
+    </div>
+
+    <div class="boardwrap">
+      <div class="board">
+        <div class="col"><h4>Backlog <span>2</span></h4>
+          <div class="card"><div class="t">GDPR export συμμόρφωση</div><div class="meta"><span class="av" style="background:#A4262C">SEC</span><span class="tag web">web</span></div></div>
+          <div class="card"><div class="t">myDATA 11.x παραστατικά</div><div class="meta"><span class="av" style="background:#107C10">S1</span><span class="tag web">web</span></div></div>
+        </div>
+        <div class="col"><h4>Σχεδιασμός <span>2</span></h4>
+          <div class="card sel"><div class="t">Box Now αποστολές + ετικέτα A6</div>
+            <div class="meta"><span class="av" style="background:#CA5D00">IN</span><span class="tag web">web</span><span class="tag mob">mobile</span></div>
+            <div class="reuse">♻︎ electornet-ai courier module</div></div>
+          <div class="card"><div class="t">Offline-first till sync</div><div class="meta"><span class="av" style="background:#0078D4">FE</span><span class="tag mob">mobile</span></div></div>
+        </div>
+        <div class="col"><h4>Σε εξέλιξη <span>1</span></h4>
+          <div class="card"><div class="t">Viva fiscal signing v2</div>
+            <div class="meta"><span class="av" style="background:#107C10">S1</span><span class="tag web">web</span><span class="tag a">plan ✓</span></div>
+            <div class="reuse">♻︎ softboilerplate two-step auth</div></div>
+        </div>
+        <div class="col"><h4>Review <span>1</span></h4>
+          <div class="card"><div class="t">Recharts dashboard εισπράξεων</div>
+            <div class="meta"><span class="av" style="background:#8A8A8A">UX</span><span class="tag web">web</span><span class="tag r">QA pass</span></div></div>
+        </div>
+        <div class="col"><h4>Έτοιμα <span>3</span></h4>
+          <div class="card"><div class="t">Prisma schema στο pgvector</div><div class="meta"><span class="av" style="background:#5c5c5c">DB</span><span class="tag r">merged</span></div></div>
+          <div class="card"><div class="t">Auth.js + RBAC</div><div class="meta"><span class="av" style="background:#A4262C">SEC</span><span class="tag r">merged</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT: task thread = "Claude application, ένα βήμα πιο πέρα" -->
+  <aside class="side">
+    <div class="sh">
+      <div class="t">Box Now αποστολές + ετικέτα A6</div>
+      <div class="s"><span class="av" style="background:#CA5D00;width:18px;height:18px">IN</span> integration-engineer · <span class="tag web">web</span> <span class="tag mob">mobile</span> · Σχεδιασμός</div>
+    </div>
+    <div class="thread">
+      <div class="msg me"><div class="bub">Πρόσθεσε Box Now αποστολές με ετικέτα A6 — και στο web και στο mobile till.</div></div>
+      <div class="msg ag"><div class="who"><span class="av" style="background:#CA5D00;width:16px;height:16px">IN</span> integration-engineer · με μνήμη</div>
+        <div class="bub">Βρήκα έτοιμο courier/voucher module στο <b>electornet-ai</b> — το μεταφέρω, δεν το ξαναγράφω. Σχέδιο:
+          <div class="plan"><ol><li>lib/boxnow.ts (client: create voucher σε locker, A6 PDF)</li><li>web: κουμπί «Αποστολή» στο order → voucher + ετικέτα</li><li>mobile: BoxNow pick στο OrdersScreen.tsx</li><li>webhook status → παραγγελία</li></ol></div>
+          <div class="files">📁 web/lib/boxnow.ts · web/app/orders · mobile/OrdersScreen.tsx</div>
+          <div class="reuse">♻︎ electornet-ai courier · ♻︎ boxnow-api-v3.pdf (έγγραφο έργου)</div>
+        </div>
+      </div>
+      <div class="msg me"><div class="bub">Ναι, αλλά τα lockers μόνο Αττική προς το παρόν.</div></div>
+      <div class="msg ag"><div class="who"><span class="av" style="background:#CA5D00;width:16px;height:16px">IN</span></div><div class="bub">Οκ — φίλτρο region=ΑΤΤ στα lockers. Ενημερωμένο σχέδιο έτοιμο για έγκριση.</div></div>
+    </div>
+    <div class="approve">
+      <button class="btn p">Έγκριση → υλοποίηση</button>
+      <button class="btn s">Ανάθεση σε άλλον agent</button>
+      <button class="btn s">Άνοιγμα στον κώδικα</button>
+    </div>
+    <div class="ask"><input placeholder="Απάντησε ή διόρθωσε το σχέδιο…"><button class="btn p">▸</button></div>
+  </aside>
+</div>
+</body>
+</html>

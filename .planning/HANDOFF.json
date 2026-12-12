@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T04:50:13.429Z",
+  "timestamp": "2026-12-12T01:12:12.041Z",
   "source": "auto-postool",
   "partial": false,
   "phase": null,
@@ -15,7 +15,20 @@
   "blockers": [],
   "human_actions_pending": [],
   "decisions": [],
-  "uncommitted_files": [],
+  "uncommitted_files": [
+    {
+      "status": "M",
+      "path": ".planning/HANDOFF.json"
+    },
+    {
+      "status": "M",
+      "path": "registry/skills.json"
+    },
+    {
+      "status": "M",
+      "path": "state/audit.log.jsonl"
+    }
+  ],
   "next_action": null,
-  "context_notes": "Recent commits:\n1e3fe41 first commit"
+  "context_notes": "Recent commits:\naccad63 console: MacWhisper webhook — transcripts arrive on their own\n598a229 console: app shell, workflow Today, case dialog with proposals, files, notes and ticket replies\nd40c9b1 office: components catalogue, memory learning, customer proposal with appendix\n7a38d38 fix: agent plans use the project's REAL stack/DB, not a hardcoded MySQL stub\n4e7a75b project: live 'is an agent running?' indicator at the top of the dashboard"
 }

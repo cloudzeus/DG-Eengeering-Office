@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-10",
+  "account": "cloudzeus",
+  "repo_total": 157,
+  "env": { "claude_code": "2.1.341", "gh": "2.98.0", "node": "v24.10.0", "gh_account": "cloudzeus", "gh_scopes": ["repo", "read:org", "workflow", "gist"] },
+  "phases": {
+    "0": { "name": "environment+listing", "status": "done" },
+    "1": { "name": "registry+analysis", "status": "done", "metadata": 157, "deep_analyzed": 15, "pending_portfolio": 142, "extend_via": "/office-sync" },
+    "2": { "name": "engineering-profile", "status": "done", "file": "memory/corporate/engineering-profile.md" },
+    "3": { "name": "agents", "status": "done", "count": 24 },
+    "4": { "name": "workflows", "status": "done", "count": 8, "patterns": "orchestration/README.md" },
+    "5": { "name": "memory", "status": "done", "records": 8, "note": "structure+protocol+records; pluggable interface" },
+    "6": { "name": "hooks", "status": "done", "note": "safe idempotent SessionStart brief wired locally; opt-in wrap-up" },
+    "7": { "name": "dgproject", "status": "done", "note": "Connection-drop fixed (wrong cwd -> tsconfig-paths crash) via launch-dgproject-mcp.sh; wired in .mcp.json + global ~/.claude.json a-sisyphus-tasks repointed (backed up); operator email set (operator.env, gitignored); list_projects verified live. Extensions proposed (approval-gated)." },
+    "8": { "name": "m365", "status": "done", "note": "spec only; needs user allowlist + Entra scopes" },
+    "9": { "name": "softone", "status": "done", "note": "knowledge domain; read-only default" },
+    "10": { "name": "skills", "status": "done", "native": 6, "commands": 15, "note": "rest mapped to existing global skills" },
+    "11": { "name": "scaffold+installer", "status": "done" },
+    "12": { "name": "office-commands", "status": "done", "count": 15 },
+    "13": { "name": "cost", "status": "done", "file": ".claude/rules/cost.md" },
+    "14": { "name": "security", "status": "done", "file": ".claude/rules/security.md", "remediation": "11 repos .env untracked" },
+    "15": { "name": "acceptance-tests", "status": "done", "result": "15/15 pass", "file": "tests/acceptance.sh" }
+  },
+  "open_for_user": [
+    "Rotate keys from the 11 .env repos (external); optional history purge (destructive)",
+    "D4: SoftOne one-step vs two-step drift in dgwoocommSoftOne",
+    "Deep-analyze remaining 142 repos via /office-sync when useful",
+    "DGproject MCP: WIRED, connection bug fixed, operator email set (gkozyris@dgsmart.gr in gitignored operator.env), list_projects verified. Restart Claude Code to reload. Optional: approve proposed-extensions.md (tickets/customers/knowledge/authn + robustness)",
+    "M365 allowlist + Entra scopes before ingestion",
+    "Security findings #2-#8 (reports/security-findings.md)",
+    "Decide repo visibility/push (currently local-only)"
+  ],
+  "verification": "bash tests/acceptance.sh -> 15/15",
+  "next_action": "Office build complete. Use /office-status and the /office-* commands. Resume/extend via /office-sync."
+}

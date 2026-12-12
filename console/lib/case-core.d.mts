@@ -1,0 +1,10 @@
+export type CaseKind = 'ticket' | 'resolution' | 'question';
+export type CaseAction = { key: string; label: string; needsText: boolean; needsTitle?: boolean; canEmail?: boolean; effect: string };
+export type HistoryEntry = { at: string; who: string; what: string; text: string; internal?: boolean };
+export type Suggestion = { summary: string; missing: string[]; recommended: string | null; options: { action: string; why: string; title: string; text: string }[] };
+export const ACTIONS: Record<CaseKind, CaseAction[]>;
+export const STATUS: Record<string, string>;
+export function taskHistory(feed: unknown): HistoryEntry[];
+export function ticketHistory(t: unknown): HistoryEntry[];
+export function cleanSuggestion(kind: CaseKind, out: unknown): Suggestion;
+export function redactSecrets(text: string): string;

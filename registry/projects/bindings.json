@@ -1,0 +1,789 @@
+{
+  "generated": "2026-12-10",
+  "bindings": {
+    "AIC_SYNC_VTIGER": {
+      "repo": "AIC_SYNC_VTIGER",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/AIC/AIC_SYNC_VTIGER/AIC_SYNC_VTIGER"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/AIC/AIC_SYNC_VTIGER/AIC_SYNC_VTIGER",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "DG-Eengeering-Office": {
+      "repo": "DG-Eengeering-Office",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DG-Engineering-Office"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DG-Engineering-Office",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "DGproject": {
+      "repo": "DGproject",
+      "folders": [
+        "/Volumes/EXTERNALSSD/dgproject/dgproject/DGproject",
+        "/Volumes/EXTERNALSSD/files/fluent-pm"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/dgproject/dgproject/DGproject",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "IONIAN-DREAM-VILLAS-NEW-FRONTEND": {
+      "repo": "IONIAN-DREAM-VILLAS-NEW-FRONTEND",
+      "folders": [
+        "/Volumes/EXTERNALSSD/strapivillafront-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/strapivillafront-master",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "VAT2INFO": {
+      "repo": "VAT2INFO",
+      "folders": [
+        "/Volumes/EXTERNALSSD/AEDE"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/AEDE",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "VcSite": {
+      "repo": "VcSite",
+      "folders": [
+        "/Volumes/EXTERNALSSD/vnakis"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/vnakis",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "b2beuronics": {
+      "repo": "b2beuronics",
+      "folders": [
+        "/Volumes/EXTERNALSSD/b2buronics"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/b2buronics",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "cursorVideo": {
+      "repo": "cursorVideo",
+      "folders": [
+        "/Volumes/EXTERNALSSD/KollerisVideoApplication/cursorVideo",
+        "/Volumes/EXTERNALSSD/cursorVideo-main"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/KollerisVideoApplication/cursorVideo",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "damask": {
+      "repo": "damask",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/damask"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/damask",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dg-gdpr": {
+      "repo": "dg-gdpr",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dg-gdpr"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dg-gdpr",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgFilesShareX": {
+      "repo": "dgFilesShareX",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGFILES"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGFILES",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgbpm": {
+      "repo": "dgbpm",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgbpm/dgbpm",
+        "/Volumes/EXTERNALSSD/dgsmartbpm"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgbpm/dgbpm",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgconsultWebSite": {
+      "repo": "dgconsultWebSite",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgsonsult/dgconsult-final"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgsonsult/dgconsult-final",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgfiles": {
+      "repo": "dgfiles",
+      "folders": [
+        "/Volumes/EXTERNALSSD/dgFilesShareX-master-2"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/dgFilesShareX-master-2",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgparking": {
+      "repo": "dgparking",
+      "folders": [
+        "/Volumes/EXTERNALSSD/kollerisparkingapp",
+        "/Volumes/EXTERNALSSD/mastra-workspaces/6ae4668d-42b4-4edc-b309-476fa5812d7c",
+        "/Volumes/EXTERNALSSD/megaparking-app"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/kollerisparkingapp",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgsmart": {
+      "repo": "dgsmart",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgsmartgr/app-next"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgsmartgr/app-next",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgsmartbi": {
+      "repo": "dgsmartbi",
+      "folders": [
+        "/Volumes/EXTERNALSSD/dgsmartbi"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/dgsmartbi",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgsoftSiteSurvey": {
+      "repo": "dgsoftSiteSurvey",
+      "folders": [
+        "/Volumes/EXTERNALSSD/sitesurveydgsoft"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/sitesurveydgsoft",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgsoftWwebSite": {
+      "repo": "dgsoftWwebSite",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgsoftWwebSite-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgsoftWwebSite-master",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgsoftcyprus": {
+      "repo": "dgsoftcyprus",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgsoftcyprus"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgsoftcyprus",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "dgwoocommSoftOne": {
+      "repo": "dgwoocommSoftOne",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/dgwoocommerce"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/dgwoocommerce",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "electornet-ai": {
+      "repo": "electornet-ai",
+      "folders": [
+        "/Users/kozyris/EURONICS/euronics-redesign"
+      ],
+      "primary_folder": "/Users/kozyris/EURONICS/euronics-redesign",
+      "pms_project_id": "cmo8fdb7b000ksyd45780iwtr",
+      "pms_project_name": "MEGA ELECTRICS - ΒΕΛΤΙΩΣΕΙΣ eCOMMERCE",
+      "verified": true,
+      "notes": ""
+    },
+    "filesStamos": {
+      "repo": "filesStamos",
+      "folders": [
+        "/Volumes/EXTERNALSSD/filesStamos"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/filesStamos",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "gellatocentral": {
+      "repo": "gellatocentral",
+      "folders": [
+        "/Volumes/EXTERNALSSD/epic"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/epic",
+      "pms_project_id": "cmxhcl2to000210l223xktvax",
+      "pms_project_name": "Gellato Central — POS & Retail SaaS",
+      "verified": true,
+      "notes": ""
+    },
+    "giorgosKorinthos": {
+      "repo": "giorgosKorinthos",
+      "folders": [
+        "/Volumes/EXTERNALSSD/MORIOLIS/ephyria-web"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/MORIOLIS/ephyria-web",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "hdc-front": {
+      "repo": "hdc-front",
+      "folders": [
+        "/Volumes/EXTERNALSSD/hdc-front"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/hdc-front",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "hdckolleris": {
+      "repo": "hdckolleris",
+      "folders": [
+        "/Volumes/EXTERNALSSD/hdckolleris/hdckolleris",
+        "/Volumes/EXTERNALSSD/ref-better-auth-tut"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/hdckolleris/hdckolleris",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "hotelVideo": {
+      "repo": "hotelVideo",
+      "folders": [
+        "/Volumes/EXTERNALSSD/MORIOLIS/ephyria-video"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/MORIOLIS/ephyria-video",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "ionian-dream-villas-full": {
+      "repo": "ionian-dream-villas-full",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/ionian-dream-villas-new/ionian-dream-villas-full"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/ionian-dream-villas-new/ionian-dream-villas-full",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "ity-yachts": {
+      "repo": "ity-yachts",
+      "folders": [
+        "/Volumes/EXTERNALSSD/iycyachts"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/iycyachts",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "jordan": {
+      "repo": "jordan",
+      "folders": [
+        "/Volumes/EXTERNALSSD/JORDAN",
+        "/Volumes/EXTERNALSSD/PROJECTS/jordan"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/JORDAN",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "kimoncrm": {
+      "repo": "kimoncrm",
+      "folders": [
+        "/Volumes/EXTERNALSSD/kimoncrm"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/kimoncrm",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "kollerisFrontEnd": {
+      "repo": "kollerisFrontEnd",
+      "folders": [
+        "/Volumes/EXTERNALSSD/kollerisEshopFront"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/kollerisEshopFront",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "kollerisNext": {
+      "repo": "kollerisNext",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/dash-main"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/dash-main",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "kollerisPimConnector": {
+      "repo": "kollerisPimConnector",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/newConnector"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/newConnector",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "kyriosAthens": {
+      "repo": "kyriosAthens",
+      "folders": [
+        "/Volumes/EXTERNALSSD/KYRIOS-ATHENS"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/KYRIOS-ATHENS",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "lunaLuxAdmin": {
+      "repo": "lunaLuxAdmin",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/KORINTHOS/STRAPI"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/KORINTHOS/STRAPI",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "lunaluxfront": {
+      "repo": "lunaluxfront",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/KORINTHOS/CORRECTIONS4KEYS/lunaluxfront",
+        "/Volumes/EXTERNALSSD/PROJECTS/KORINTHOS/firstApproachFront/newTheme"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/KORINTHOS/CORRECTIONS4KEYS/lunaluxfront",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "megaparkingsite": {
+      "repo": "megaparkingsite",
+      "folders": [
+        "/Volumes/EXTERNALSSD/megaParking/website/piraeus-parking",
+        "/Volumes/EXTERNALSSD/megaparking-v2/megaparkingsite",
+        "/Volumes/EXTERNALSSD/newMegaParking/megaparkingsite"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/megaParking/website/piraeus-parking",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "minerva": {
+      "repo": "minerva",
+      "folders": [
+        "/Volumes/EXTERNALSSD/minerva_project/minerva",
+        "/Volumes/EXTERNALSSD/minervanew/minerva"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/minerva_project/minerva",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "mongoBackUp": {
+      "repo": "mongoBackUp",
+      "folders": [
+        "/Volumes/EXTERNALSSD/mongodbBackup"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/mongodbBackup",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "myBoilerPlate": {
+      "repo": "myBoilerPlate",
+      "folders": [
+        "/Volumes/EXTERNALSSD/mainboilerplate/better-auth"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/mainboilerplate/better-auth",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "mymastra": {
+      "repo": "mymastra",
+      "folders": [
+        "/Volumes/EXTERNALSSD/mymastra"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/mymastra",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "netsurvey": {
+      "repo": "netsurvey",
+      "folders": [
+        "/Volumes/EXTERNALSSD/netsurvey"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/netsurvey",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "newionianhotel": {
+      "repo": "newionianhotel",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/ioanianBackStrapi/newionianhotel"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/ioanianBackStrapi/newionianhotel",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "newsletter": {
+      "repo": "newsletter",
+      "folders": [
+        "/Volumes/EXTERNALSSD/newsletter-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/newsletter-master",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "next-animated-portfolio": {
+      "repo": "next-animated-portfolio",
+      "folders": [
+        "/Volumes/EXTERNALSSD/LEARNING/portfolio-animate/next-animated-portfolio"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/LEARNING/portfolio-animate/next-animated-portfolio",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "nextProfesional": {
+      "repo": "nextProfesional",
+      "folders": [
+        "/Volumes/EXTERNALSSD/LEARNING/first-next"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/LEARNING/first-next",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "odyssey": {
+      "repo": "odyssey",
+      "folders": [
+        "/Volumes/EXTERNALSSD/mastrafront"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/mastrafront",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "postgres-boilerplate": {
+      "repo": "postgres-boilerplate",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/espa-stamos",
+        "/Volumes/EXTERNALSSD/postgres-boilerplate"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/espa-stamos",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "prismaVideo": {
+      "repo": "prismaVideo",
+      "folders": [
+        "/Volumes/EXTERNALSSD/video-prisma"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/video-prisma",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "prismafiles": {
+      "repo": "prismafiles",
+      "folders": [
+        "/Volumes/EXTERNALSSD/prismafiles"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/prismafiles",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "propertymanagement": {
+      "repo": "propertymanagement",
+      "folders": [
+        "/Volumes/EXTERNALSSD/propertymanagement"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/propertymanagement",
+      "pms_project_id": "cmobesavq00336so32jhrbpry",
+      "pms_project_name": "Πλατφόρμα Διαχείρισης Κτηρίων (ORITHON)",
+      "verified": true,
+      "notes": ""
+    },
+    "singleConnector": {
+      "repo": "singleConnector",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/SINGLE_CONNECTOR"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/SINGLE_CONNECTOR",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "smartbutton": {
+      "repo": "smartbutton",
+      "folders": [
+        "/Volumes/EXTERNALSSD/hotelsmartbutton"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/hotelsmartbutton",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "smartmove": {
+      "repo": "smartmove",
+      "folders": [
+        "/Volumes/EXTERNALSSD/smartmove-app"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/smartmove-app",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "softboilerplate": {
+      "repo": "softboilerplate",
+      "folders": [
+        "/Volumes/EXTERNALSSD/softboilerplate"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/softboilerplate",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "stamoscrm": {
+      "repo": "stamoscrm",
+      "folders": [
+        "/Volumes/EXTERNALSSD/stamoscrm"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/stamoscrm",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "strapiVideoFront": {
+      "repo": "strapiVideoFront",
+      "folders": [
+        "/Volumes/EXTERNALSSD/KOLLERIS-IKE-VIDEO/strapiVideoFront"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/KOLLERIS-IKE-VIDEO/strapiVideoFront",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "strapihotel": {
+      "repo": "strapihotel",
+      "folders": [
+        "/Volumes/EXTERNALSSD/strapihotel-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/strapihotel-master",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "thefrogs": {
+      "repo": "thefrogs",
+      "folders": [
+        "/Volumes/EXTERNALSSD/thefroghousepreview/app",
+        "/Volumes/EXTERNALSSD/thefrogs-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/thefroghousepreview/app",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vc.kolleris.com": {
+      "repo": "vc.kolleris.com",
+      "folders": [
+        "/Volumes/EXTERNALSSD/vcvideo-master"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/vcvideo-master",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vcCrm": {
+      "repo": "vcCrm",
+      "folders": [
+        "/Volumes/EXTERNALSSD/vculture"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/vculture",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vcFiles": {
+      "repo": "vcFiles",
+      "folders": [
+        "/Volumes/EXTERNALSSD/prismafiles-1"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/prismafiles-1",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vcproject": {
+      "repo": "vcproject",
+      "folders": [
+        "/Volumes/EXTERNALSSD/vcproject"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/vcproject",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vcultureNew": {
+      "repo": "vcultureNew",
+      "folders": [
+        "/Volumes/EXTERNALSSD/DGSMART/vculture/vcultureNew",
+        "/Volumes/EXTERNALSSD/NEWVCULTURE/app"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/DGSMART/vculture/vcultureNew",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "vcvideo": {
+      "repo": "vcvideo",
+      "folders": [
+        "/Volumes/EXTERNALSSD/newvideo/prismaVideo"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/newvideo/prismaVideo",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "video4me": {
+      "repo": "video4me",
+      "folders": [
+        "/Volumes/EXTERNALSSD/video4me"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/video4me",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "wooMakis": {
+      "repo": "wooMakis",
+      "folders": [
+        "/Volumes/EXTERNALSSD/WWooCommerceLence"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/WWooCommerceLence",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    },
+    "wooconnect": {
+      "repo": "wooconnect",
+      "folders": [
+        "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/woocommerceConnector"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/PROJECTS/ΚΟΛΛΕΡΗΣ/woocommerceConnector",
+      "pms_project_id": null,
+      "pms_project_name": null,
+      "verified": false,
+      "notes": ""
+    }
+  }
+}

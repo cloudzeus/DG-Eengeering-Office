@@ -1,0 +1,23 @@
+# DG Office Console — local-only Postgres + pgvector.
+# Bound to 127.0.0.1 only; never exposed on the network. Host port 5433 to avoid
+# clashing with any existing local Postgres on 5432.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: dg-office-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: office
+      POSTGRES_PASSWORD: office_local_dev
+      POSTGRES_DB: dg_office
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dgoffice_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U office -d dg_office"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  dgoffice_pg:

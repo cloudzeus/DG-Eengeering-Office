@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Νέο έργο — πρόταση → αρχικοποίηση (mockup)</title>
+<style>
+  :root{
+    --red:#E31E2A;--blue:#0078D4;--blue2:#106EBE;
+    --n0:#fff;--n2:#faf9f8;--n4:#f3f2f1;--n6:#f5f4f3;--n8:#edebe9;--n16:#e1dfdd;--n20:#d1d1d1;--n30:#c8c6c4;--n60:#5c5c5c;--n70:#424242;--n90:#1f1f1f;
+    --ok:#107C10;--okbg:#dff6dd;--warn:#CA5D00;--warnbg:#fff4ce;--danger:#A4262C;--info:#eaf3fb;
+    --sh8:0 0 2px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.09);
+    font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}body{margin:0;background:var(--n4);color:var(--n90);font-size:14px;line-height:1.5}
+  .top{position:sticky;top:0;background:rgba(250,249,248,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--n16);padding:12px 20px;display:flex;align-items:center;gap:10px}
+  .back{color:var(--blue);font-size:13px;text-decoration:none}
+  .top b{font-size:15px}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 20px 60px}
+  /* stepper */
+  .steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+  .step{flex:1;min-width:120px;background:var(--n0);border:1px solid var(--n16);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--n60);display:flex;align-items:center;gap:7px}
+  .step .n{width:20px;height:20px;border-radius:50%;background:var(--n8);display:grid;place-items:center;font-weight:700;font-size:11px;color:var(--n60)}
+  .step.done{border-color:var(--ok)} .step.done .n{background:var(--ok);color:#fff}
+  .step.now{border-color:var(--blue);box-shadow:0 0 0 2px var(--info)} .step.now .n{background:var(--blue);color:#fff}
+  .card{background:var(--n0);border:1px solid var(--n16);border-radius:12px;box-shadow:var(--sh8);padding:16px 18px;margin-bottom:14px}
+  .h{font-size:16px;font-weight:600;margin:0 0 3px} .sub{font-size:12.5px;color:var(--n60);margin-bottom:12px}
+  .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--n60);margin:14px 0 6px}
+  .bul{margin:0;padding-left:18px} .bul li{margin-bottom:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;border-radius:20px;padding:2px 10px;background:var(--okbg);color:var(--ok)}
+  .kv{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+  .kv div b{display:block;font-size:19px} .kv div span{font-size:12px;color:var(--n60)}
+  .prop{border:1px solid var(--n16);border-radius:10px;background:var(--n2);padding:13px 14px;font-size:13.5px;white-space:pre-wrap}
+  .prop .edit{float:right;font-size:12px;color:var(--blue);cursor:pointer}
+  .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  input.f{flex:1;min-width:220px;border:1px solid var(--n20);border-radius:8px;padding:9px 12px;font:inherit;font-size:13.5px;outline:none;background:var(--n0)}
+  .btn{border:1px solid transparent;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--blue);color:#fff} .btn.ok{background:var(--ok);color:#fff} .btn.s{background:var(--n0);border-color:var(--n20)}
+  /* init checklist */
+  .init{list-style:none;margin:0;padding:0}
+  .init li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--n8);font-size:13.5px}
+  .ck{width:20px;height:20px;border-radius:6px;border:2px solid var(--n30);display:grid;place-items:center;font-size:12px;color:#fff}
+  .ck.on{background:var(--ok);border-color:var(--ok)}
+  .init .meta{margin-left:auto;font-size:12px;color:var(--n60)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n0:#292827;--n2:#201f1e;--n4:#1b1a19;--n6:#262524;--n8:#323130;--n16:#3b3a39;--n20:#484644;--n60:#a19f9d;--n70:#c8c6c4;--n90:#f3f2f1;--info:#04243b;--okbg:#0b2e0b;--warnbg:#3d2f00}body{background:var(--n4)}}
+</style>
+</head>
+<body>
+  <div class="top"><a class="back" href="/today-mockup.html">← Σήμερα</a> · <b>Νέο έργο — πρόταση πελάτη</b></div>
+  <div class="wrap">
+
+    <!-- stepper: όλη η ροή -->
+    <div class="steps">
+      <div class="step done"><span class="n">✓</span> Ανάλυση</div>
+      <div class="step now"><span class="n">2</span> Σχέδιο & Πρόταση</div>
+      <div class="step"><span class="n">3</span> Διορθώσεις</div>
+      <div class="step"><span class="n">4</span> Αρχικοποίηση</div>
+      <div class="step"><span class="n">5</span> Ξεκίνησε</div>
+    </div>
+
+    <!-- 1: απλό σχέδιο (από ανάλυση + μνήμη) -->
+    <div class="card">
+      <div class="h">B2B portal παπουτσιών — Παπαδόπουλος ΑΕ</div>
+      <div class="sub">από email · ο architect ανέλυσε με τη μνήμη · conf 76%</div>
+      <div class="lab">Απλό σχέδιο — τι θα φτιαχτεί</div>
+      <ul class="bul">
+        <li>B2B κατάλογος με τιμές ανά πελάτη, παραγγελίες, ιστορικό</li>
+        <li>Σύνδεση SoftOne: stock, τιμοκατάλογοι, καταχώρηση παραγγελίας</li>
+        <li>Αποστολές Box Now + ετικέτες· σύνδεση myDATA</li>
+        <li>Login πελατών (Entra/better-auth), ρόλοι</li>
+      </ul>
+      <div class="lab">Επαναχρησιμοποιώ από προηγούμενα (δεν ξαναγράφω)</div>
+      <div class="chips"><span class="chip">♻︎ softboilerplate (SoftOne two-step)</span><span class="chip">♻︎ courier-clients (Box Now)</span><span class="chip">♻︎ better-auth starter</span><span class="chip">♻︎ fluid-typography</span></div>
+      <div class="kv">
+        <div><b>~6 ημέρες</b><span>εκτίμηση χρόνου</span></div>
+        <div><b>70%</b><span>έτοιμο από μνήμη</span></div>
+        <div><b>Postgres</b><span>νέα τοπική βάση</span></div>
+      </div>
+    </div>
+
+    <!-- 2: πρόταση προς τον πελάτη (editable) + διορθώσεις -->
+    <div class="card">
+      <div class="lab">Πρόταση προς τον πελάτη <span style="text-transform:none;color:var(--n60)">— σε απλά ελληνικά, έτοιμη να στείλεις</span></div>
+      <div class="prop"><span class="edit">✎ επεξεργασία</span>Αγαπητέ κ. Παπαδόπουλε,
+
+Προτείνουμε ένα B2B portal όπου οι πελάτες σας θα βλέπουν τις <b>δικές τους τιμές</b> και διαθεσιμότητα ζωντανά από το SoftOne, θα περνούν παραγγελίες και θα παρακολουθούν αποστολές (Box Now). Παράδοση σε <b>~2 εβδομάδες</b>, σε 2 φάσεις. Κόστος & αναλυτικά στο συνημμένο.</div>
+      <div class="row">
+        <input class="f" placeholder="Πες μου τι να διορθώσω στην πρόταση… (π.χ. «βάλε και επιστροφές»)">
+        <button class="btn s">Διόρθωση</button>
+      </div>
+      <div class="row">
+        <button class="btn p">Στείλε στον πελάτη (email)</button>
+        <button class="btn s">Εγκρίθηκε από πελάτη → αρχικοποίηση</button>
+      </div>
+    </div>
+
+    <!-- 4: τι τρέχει στην αποδοχή (αρχικοποίηση) -->
+    <div class="card">
+      <div class="lab">Μόλις εγκριθεί — αρχικοποίηση αυτόματα (με έγκρισή σου)</div>
+      <ul class="init">
+        <li><span class="ck on">✓</span> Δημιουργία PMS project «Παπαδόπουλος B2B» <span class="meta">DGproject</span></li>
+        <li><span class="ck on">✓</span> Δημιουργία 9 tasks ανά agent (architect→db→softone→backend→frontend→qa) <span class="meta">board</span></li>
+        <li><span class="ck">◻</span> Τοπική βάση Postgres + schema + seed <span class="meta">devops · ~5 λεπτά</span></li>
+        <li><span class="ck">◻</span> Init repo + φάκελοι (web) από boilerplate <span class="meta">από softboilerplate</span></li>
+        <li><span class="ck">◻</span> Καταχώρηση .env κλειδιών (SoftOne, Box Now) <span class="meta">θα σου ζητηθούν ασφαλώς</span></li>
+      </ul>
+      <div class="row"><button class="btn ok">Αρχικοποίηση & Ξεκίνα το έργο ▸</button><button class="btn s">Μόνο δημιουργία, όχι έναρξη</button></div>
+      <div class="sub" style="margin-top:10px">Μετά την αρχικοποίηση το έργο εμφανίζεται στο «Τρέχουν» και οι agents ξεκινούν — εσύ εγκρίνεις κάθε βήμα.</div>
+    </div>
+
+  </div>
+</body>
+</html>

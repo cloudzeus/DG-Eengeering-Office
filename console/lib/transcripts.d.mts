@@ -1,0 +1,13 @@
+export type Person = { speaker: string; customerId: string; contactId: string | null; person: string; by: 'alias' | 'contact' };
+export type Target = { matched: boolean; by: string | null; customerId: string | null; projectId: string | null; people: Person[]; unknownSpeakers: string[]; candidates: string[] };
+export function isStubSpeaker(n: unknown): boolean;
+export function samePerson(a: string, b: string): boolean;
+export function matchPeople(speakers: string[], customers: unknown[], aliases?: Record<string, { customerId: string; contactId: string }>): { people: Person[]; unknown: string[] };
+export function pickProject<P extends { id: string; name: string }>(text: string, customer: { projects?: P[] } | null): P | null;
+export function pickTarget(i: { title?: string; text?: string; speakers?: string[]; customers?: unknown[]; aliases?: Record<string, { customerId: string; contactId: string }> }): Target;
+export function dayOf(iso: string): string;
+export function mmss(secs: number | null | undefined): string;
+export function renderRecord(i: Record<string, unknown>): { md: string; body: string; title: string; file: string };
+export type Proposal = { id: string; sessionId: string; day: string; conversation: string; customerId: string; customerProjectId: string | null; pmsProjectId: string | null; title: string; who: string; why: string; status: 'proposed' | 'created' | 'rejected'; taskId: string | null; at?: string };
+export function proposalsFrom(i: { session: { id: string }; summary: { title: string; actions?: unknown[] }; customer: { id: string }; project?: { id: string; pmsProjectId?: string | null } | null; day: string }): Proposal[];
+export const NEW: "__new__";

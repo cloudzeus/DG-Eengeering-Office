@@ -1,0 +1,61 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockup · Έργο και Claude Code</title>
+<style>
+:root{--fs-12:clamp(.75rem,.79rem - .1vw,.8125rem);--fs-13:clamp(.8125rem,.9rem - .1vw,.875rem);--fs-14:clamp(.875rem,.96rem - .1vw,.9375rem);--fs-16:1rem;--fs-20:1.25rem;--fs-24:clamp(1.17rem,1.05rem + .55vw,1.5rem);
+--bg:#f5f5f4;--card:#fff;--line:#e4e4e1;--ink:#1c1c1a;--ink2:#5c5c57;--ink3:#85857f;--acc:#3b5bdb;--accbg:#edf1ff;--ok:#1f7a45;--okbg:#e6f4ea;--warn:#8a5a00;--warnbg:#fdf1d6;--code:#16181d}
+*{box-sizing:border-box}body{margin:0;font:var(--fs-14)/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+svg{width:1.125rem;height:1.125rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:14rem minmax(0,1fr);min-height:100dvh}
+nav{background:#fff;border-right:1px solid var(--line);padding:1rem .75rem;display:flex;flex-direction:column;gap:.125rem}
+nav b{padding:0 .625rem .75rem;font-weight:600}
+nav a{display:flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:0 .625rem;border-radius:.5rem;color:var(--ink2);text-decoration:none}
+nav a.on{background:#eeeeec;color:var(--ink);font-weight:500}nav a i{margin-left:auto;font:normal 500 var(--fs-12)/1 inherit;background:var(--warnbg);color:var(--warn);padding:.2rem .45rem;border-radius:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1rem;border-radius:.5rem;border:1px solid var(--line);background:#fff;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}nav .btn{margin-top:.75rem}
+main{padding:1.25rem clamp(1rem,3vw,2rem) 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-content:start}
+.crumb{font-size:var(--fs-13);color:var(--ink2)}h1{font-size:var(--fs-24);font-weight:600;margin:.125rem 0 0}h2{font-size:var(--fs-16);font-weight:600;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.125rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;font-size:var(--fs-12);font-weight:500;padding:.2rem .55rem;border-radius:1rem;background:#eeeeec;color:var(--ink2)}
+.chip.w{background:var(--warnbg);color:var(--warn)}.chip.g{background:var(--okbg);color:var(--ok)}.chip.a{background:var(--accbg);color:var(--acc)}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);overflow-x:auto}.tabs a{min-height:2.75rem;display:flex;align-items:center;padding:0 .875rem;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.tabs a.on{color:var(--ink);font-weight:500;border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:1rem;align-items:start}
+.t{display:flex;gap:.625rem;align-items:flex-start;padding:.75rem .625rem;border-radius:.5rem;border-top:1px solid var(--line)}.t:first-of-type{border-top:0}.t.on{background:var(--accbg)}.t small,.muted{display:block;font-size:var(--fs-13);color:var(--ink2)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.375rem;margin:.75rem 0 0;padding:0;list-style:none}
+.steps li{font-size:var(--fs-12);color:var(--ink3);border-top:.25rem solid var(--line);padding-top:.4rem}.steps li.d{border-color:var(--ok);color:var(--ok)}.steps li.n{border-color:var(--acc);color:var(--acc);font-weight:600}
+.sec{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.cc{background:var(--code);color:#e8e8e6;border-radius:.625rem;padding:.875rem 1rem;margin-top:.75rem}
+.cc code{display:block;font:var(--fs-13)/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:#b9f0c7}.cc .muted{color:#a3a39c}
+ul.plain{margin:.5rem 0 0;padding:0;list-style:none;display:grid;gap:.375rem}ul.plain li{display:flex;gap:.5rem;align-items:flex-start;font-size:var(--fs-13)}ul.plain svg{color:var(--ok);margin-top:.15rem}
+.bar{height:.5rem;border-radius:1rem;background:#eeeeec;overflow:hidden}.bar span{display:block;height:100%;background:var(--acc)}
+.note{font-size:var(--fs-12);color:var(--ink3);text-align:center}
+@media (max-width:60rem){.app{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:.5rem}nav b,nav .btn{display:none}nav a{white-space:nowrap}.cols{grid-template-columns:minmax(0,1fr)}.steps li{font-size:0;padding:0}.steps li.n{font-size:var(--fs-12);padding-top:.4rem;grid-column:1/-1;grid-row:2;border:0}}
+</style></head><body>
+<svg style="display:none"><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.900 2 6.500 5.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .700 3.200 2.500 3.500 5.200"/></symbol><symbol id="case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/></symbol><symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol><symbol id="term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2.500-3 2.500M13 15h4"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol></svg>
+<div class="app">
+<nav aria-label="Κύριο μενού"><b>DG Office</b>
+<a href="#"><svg><use href="#sun"/></svg>Σήμερα<i>9</i></a><a href="#"><svg><use href="#users"/></svg>Πελάτες</a><a href="#" class="on" aria-current="page"><svg><use href="#case"/></svg>Έργα</a><a href="#"><svg><use href="#db"/></svg>Μνήμη<i>4</i></a><a href="#"><svg><use href="#plug"/></svg>Εργαλεία</a>
+<button class="btn p">Νέα δουλειά</button></nav>
+<main>
+<header><div class="crumb">Πελάτες › Mega Electrics › Έργα</div><h1>Βελτιώσεις eCommerce</h1>
+<div style="display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.5rem"><span class="chip">Mega Electrics</span><span class="chip">repo electornet-ai</span><span class="chip g"><svg><use href="#ok"/></svg>δεμένο με DGproject</span><span class="chip w">3 περιμένουν εσένα</span></div></header>
+<div class="tabs" role="tablist"><a href="#" class="on">Εργασίες · 5 ανοιχτές</a><a href="#">Αρχεία</a><a href="#">Κώδικας</a><a href="#">Γνώση · 5</a></div>
+<div class="cols">
+<section class="card" aria-label="Εργασίες"><h2>Εργασίες</h2><p class="muted">Έρχονται από το DGproject. Κάθε μία δείχνει σε ποιο βήμα βρίσκεται.</p>
+<div class="t on"><svg style="color:var(--acc)"><use href="#dot"/></svg><div>Ενημέρωση πελάτη για έξοδα αποστολής<small>βήμα 3 · εγκρίθηκε το σχέδιο, περιμένει υλοποίηση</small></div></div>
+<div class="t"><svg style="color:var(--warn)"><use href="#dot"/></svg><div>Εξαίρεση κωδικών από εκπτώσεις<small>βήμα 3 · η ομάδα σε ρωτά κάτι</small></div></div>
+<div class="t"><svg style="color:var(--warn)"><use href="#dot"/></svg><div>Φίλτρο διαθεσιμότητας στη λίστα<small>βήμα 4 · έτοιμο για έλεγχο</small></div></div>
+<div class="t"><svg style="color:var(--ink3)"><use href="#dot"/></svg><div>Εξαγωγή παραγγελιών σε Excel<small>βήμα 2 · δεν έχει σχέδιο ακόμη</small></div></div></section>
+<section class="card" aria-label="Η εργασία"><div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><h2 style="flex:1;min-width:12rem">Ενημέρωση πελάτη για έξοδα αποστολής</h2><span class="chip a">βήμα 3 από 5</span></div>
+<ol class="steps"><li class="d">1 Πελάτης</li><li class="d">2 Έργο</li><li class="n">3 Εργασία · υλοποίηση</li><li>4 Παράδοση</li><li>5 Μάθημα</li></ol>
+<div class="sec"><h2>Το σχέδιο που ενέκρινες</h2><p class="muted">Το έγραψε ο backend-engineer με βάση 6 γνώσεις από τη μνήμη του πελάτη. Εγκρίθηκε σήμερα 09:40.</p>
+<ul class="plain"><li><svg><use href="#ok"/></svg>Υπολογισμός εξόδων στο καλάθι πριν την πληρωμή</li><li><svg><use href="#ok"/></svg>Μήνυμα «λείπουν Χ € για δωρεάν αποστολή»</li><li><svg><use href="#ok"/></svg>Έλεγχος με 3 πραγματικές παραγγελίες του καταστήματος δοκιμών</li></ul></div>
+<div class="sec"><div style="display:flex;gap:.5rem;align-items:center"><svg><use href="#term"/></svg><h2>Υλοποίηση στο Claude Code</h2></div>
+<p class="muted">Η δουλειά γίνεται στην εφαρμογή Claude, στην καρτέλα Code, εκεί που μιλάς ήδη με την ομάδα. Η κονσόλα σου έχει έτοιμη την εντολή.</p>
+<div class="cc"><span class="muted">Σε μια συνεδρία του γραφείου, γράψε:</span><code>/office-develop εργασία:έξοδα-αποστολής</code></div>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem"><button class="btn p"><svg><use href="#copy"/></svg>Αντιγραφή εντολής</button><button class="btn"><svg><use href="#term"/></svg>Άνοιξε την εφαρμογή Claude</button></div>
+<ul class="plain" style="margin-top:.875rem"><li><svg><use href="#ok"/></svg>Ανοίγει δική της συνεδρία στον φάκελο electornet-ai, ώστε να τη βλέπεις και να τη σταματάς ξεχωριστά</li><li><svg><use href="#ok"/></svg>Η εντολή φέρνει το σχέδιο, τις 6 γνώσεις του πελάτη και τους κανόνες του γραφείου</li><li><svg><use href="#ok"/></svg>Όταν τελειώσει, η εργασία περνά μόνη της στο βήμα 4 για τον έλεγχό σου</li></ul></div>
+<div class="sec"><h2>Τι γίνεται τώρα</h2><p class="muted">Δουλεύεις στο Claude Code. Η κονσόλα απλώς διαβάζει τη συνεδρία και κρατά την εικόνα για το έργο.</p>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:.5rem"><span class="chip a">Τρέχει εδώ και 12 λεπτά</span><span class="muted">4 αρχεία άλλαξαν · 2 από 3 ελέγχους περνούν</span></div>
+<div class="bar" style="margin-top:.625rem" role="img" aria-label="2 από 3 ελέγχους περνούν"><span style="width:66%"></span></div></div>
+</section></div>
+<p class="note">Mockup. Τα ονόματα εργασιών και οι αριθμοί είναι ενδεικτικά.</p>
+</main></div></body></html>
