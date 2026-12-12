@@ -74,6 +74,16 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
     setReply(''); setBusy(null);
   }
 
+  async function saveDecision() {
+    const last = [...thread].reverse().find((m) => m.plan)?.plan;
+    if (!sel || !last) return; setBusy('decide');
+    try {
+      const d = await (await post({ action: 'decide', repo, taskId: sel.id, title: sel.title, scope: sel.description, plan: last, remarks: thread.filter((m) => m.who === 'me').map((m) => m.text) })).json();
+      setThread((x) => [...x, { who: 'agent', text: d.error ? 'Η απόφαση δεν αποθηκεύτηκε: ' + d.error : `Η τελική απόφαση μπήκε στη μνήμη του έργου ως λύση${d.replaced ? ' και αντικατέστησε την προηγούμενη' : ''}. Θα τη βρίσκουν οι βοηθοί σε παρόμοιες εργασίες. Αναιρείται από τη Μνήμη.` }]);
+    } catch { setThread((x) => [...x, { who: 'agent', text: 'Η απόφαση δεν αποθηκεύτηκε: σφάλμα δικτύου' }]); }
+    setBusy(null);
+  }
+
   async function approve() {
     if (!sel) return; setBusy('approve');
     try {
@@ -179,6 +189,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
           )}
           <div className="p-2.5 border-t border-neutral-16 flex flex-wrap gap-2">
             <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>
+            <button onClick={saveDecision} disabled={busy === 'decide' || !thread.some((m) => m.plan)} title="Γράφει τη λύση στη μνήμη του έργου, για να τη βρίσκουν οι βοηθοί σε παρόμοιες εργασίες" className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">{busy === 'decide' ? 'Αποθηκεύω…' : 'Αυτή είναι η τελική απόφαση'}</button>
             <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Σημείωσε «σε εξέλιξη» στο DGproject</button>
             <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Νέα πρόταση</button>
           </div>

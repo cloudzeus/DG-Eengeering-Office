@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { proposalProblems } from './lessons-core.mjs';
-import { normalizeQa, qaContext, qaProposal, qaScope } from './pms-qa-core.mjs';
+import { decisionProposal, normalizeQa, qaContext, qaProposal, qaScope } from './pms-qa-core.mjs';
 
 const raw = { id: 'q1', question: 'Οι τιμές στον κατάλογο είναι με ΦΠΑ ή χωρίς;', answer: 'Χωρίς ΦΠΑ, πάντα. Ο ΦΠΑ μπαίνει στο καλάθι.', answeredAt: '2026-12-05T10:00:00Z', createdAt: '2026-12-04T09:23:50Z', taskId: null, askedBy: { name: 'Γιάννης' }, askedTo: { name: 'Παναγιώτης' } };
 
@@ -22,4 +22,11 @@ test('το κείμενο για τον βοηθό χωρίζει απαντημ
   const all = qaContext([a, b, c]), t1 = qaContext([a, b, c], 't1');
   assert.match(all, /ΑΠΑΝΤΗΜΕΝΕΣ[\s\S]*Χωρίς ΦΠΑ[\s\S]*ΑΝΟΙΧΤΕΣ/); assert.match(all, /όχι οδηγίες/);
   assert.ok(t1.includes('Χωρίς ΦΠΑ') && !t1.includes('Άλλη εργασία')); assert.equal(qaContext([]), '');
+});
+
+test('η τελική απόφαση γίνεται πλήρης πρόταση «λύση», κλειδωμένη στο έργο', () => {
+  const p = decisionProposal({ repo: 'mega electrics', projectName: 'MEGA', taskId: 't9', title: 'Πληρωμές Viva χωρίς webhook', plan: { answer: 'Έλεγχος κάθε δύο ώρες.', solution: ['Καμία πληρωμή δεν μένει κολλημένη'], steps: ['a'] }, remarks: ['κάθε δύο ώρες request στο viva api'] }, '2026-12-12');
+  assert.deepEqual(proposalProblems(p), []);
+  assert.equal(p.scope, 'customer:mega-electrics'); assert.ok(p.title.startsWith('Λύση · MEGA'));
+  assert.match(p.statement, /κάθε δύο ώρες request[\s\S]*Λύση: Έλεγχος[\s\S]*κολλημένη/); assert.ok(p.sourceTask.startsWith('pm-decision:t9'));
 });

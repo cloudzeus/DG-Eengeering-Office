@@ -6,7 +6,10 @@ import { callTool } from '@/lib/dgproject-mcp.mjs';
 import { appendAudit } from '@/lib/audit';
 import { creditUsed } from '@/lib/rag.mjs';
 import { projectQa, proposeQa } from '@/lib/pms-qa.mjs';
-import { qaContext, qaScope } from '@/lib/pms-qa-core.mjs';
+import { decisionProposal, qaContext, qaScope } from '@/lib/pms-qa-core.mjs';
+import { decide, propose, undo } from '@/lib/lessons.mjs';
+import { db } from '@/lib/rag.mjs';
+import { redactSecrets } from '@/lib/case-core.mjs';
 import { buildPackage } from '@/lib/package';
 import { readThread, writeThread } from '@/lib/case-files';
 
@@ -64,6 +67,20 @@ export async function POST(req: NextRequest) {
       const credited = b.recallId ? await creditUsed(b.recallId, b.reused || []).catch(() => 0) : 0;
       appendAudit({ agent: 'console-operator', action: 'task-start', target: b.taskId });
       return Response.json({ ok: true, credited });
+    }
+    if (b.action === 'decide') {
+      // Το πάτημα του ιδιοκτήτη είναι η έγκριση: η απόφαση γράφεται κατευθείαν ως επιβεβαιωμένη γνώση του έργου (αρχείο + pgvector).
+      if (!b.repo || !b.taskId || !b.title || !b.plan) return Response.json({ error: 'Χρειάζεται εργασία και πρόταση λύσης' }, { status: 400 });
+      const p = decisionProposal({ repo: b.repo, projectName: b.projectName || b.repo, taskId: b.taskId, title: b.title, scope: b.scope, plan: b.plan, remarks: Array.isArray(b.remarks) ? b.remarks : [] }, new Date().toISOString().slice(0, 10));
+      p.statement = redactSecrets(p.statement);
+      const r = await propose(p as any);
+      if (r.existing) { // νέα απόφαση για την ίδια εργασία αντικαθιστά την προηγούμενη
+        if (r.status !== 'proposed') await undo(r.id);
+        await db().memoryLesson.update({ where: { id: r.id }, data: { statement: p.statement, evidence: p.evidence } });
+      }
+      const done = await decide(r.id, 'confirmed');
+      appendAudit({ agent: 'console-operator', action: 'task-decision-to-memory', target: b.taskId, scope: p.scope, refs: [done.file], approval: 'operator click' });
+      return Response.json({ ok: true, file: done.file, replaced: r.existing });
     }
     if (b.action === 'thread' && b.taskId) return Response.json({ thread: readThread(String(b.taskId)) });
     if (b.action === 'saveThread' && b.taskId) { writeThread(String(b.taskId), b.thread); return Response.json({ ok: true }); }

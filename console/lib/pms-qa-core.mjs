@@ -43,3 +43,23 @@ export function qaContext(items, taskId = null) {
     ...open.map(line),
   ].filter(Boolean).join('\n');
 }
+
+/** Η τελική απόφαση του ιδιοκτήτη για μια εργασία → εγγραφή «λύση» στη μνήμη του έργου. Καθαρή συνάρτηση, δοκιμάζεται χωρίς βάση. */
+export function decisionProposal({ repo, projectName, taskId, title, scope = '', plan = {}, remarks = [] }, today) {
+  const list = (a) => (a || []).filter((x) => typeof x === 'string' && x.trim()).map((x) => `- ${x.trim()}`).join('\n');
+  const statement = [`Πρόβλημα: ${title}${scope ? `\n${String(scope).slice(0, 500)}` : ''}`,
+    remarks.length ? `Τι αποφάσισε ο ιδιοκτήτης:\n${list(remarks.map((r) => String(r).slice(0, 600)))}` : '',
+    plan.answer ? `Λύση: ${plan.answer}` : '', list(plan.solution) && `Τι αλλάζει στην πράξη:\n${list(plan.solution)}`,
+    list(plan.reused) && `Έτοιμα κομμάτια που χρησιμοποιούνται:\n${list(plan.reused)}`,
+    list(plan.steps) && `Βήματα υλοποίησης:\n${list(plan.steps.slice(0, 12))}`].filter(Boolean).join('\n\n').slice(0, 3300);
+  return {
+    kind: 'lesson', scope: qaScope(repo), validation: 'source', sourceTask: `pm-decision:${taskId} · ${projectName} · ${title}`,
+    title: `Λύση · ${projectName}: ${title}`.slice(0, 180),
+    question: `Να μείνει στη μνήμη του έργου ${projectName} η τελική απόφαση για «${title}»;`,
+    statement,
+    why: 'Είναι η λύση που αποφάσισε ο ιδιοκτήτης μαζί με το Claude για αυτή την εργασία. Αν δεν γραφτεί, το ίδιο πρόβλημα θα λυθεί ξανά από την αρχή.',
+    evidence: `Κονσόλα γραφείου, συζήτηση της εργασίας ${taskId} στο DGproject, ${today}. Ο ιδιοκτήτης πάτησε «Αυτή είναι η τελική απόφαση».`,
+    ifYes: `Γίνεται γνώση του έργου ${projectName} και τη βρίσκουν οι βοηθοί πριν σχεδιάσουν παρόμοια εργασία. Δεν εμφανίζεται σε άλλα έργα.`,
+    ifNo: 'Δεν μπαίνει στη μνήμη. Η συζήτηση μένει αποθηκευμένη στην εργασία όπως είναι.',
+  };
+}
