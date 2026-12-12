@@ -22,3 +22,4 @@ export function fileConversation(i: {
   people?: { person: string; contactId: string | null }[]; speakers?: string[]; by?: string | null; validation?: string; dry?: boolean;
 }): Promise<{ rel: string; title: string; audio: string | null; audioNote: string | null }>;
 export function TASKS(): string;
+export function nas(): Promise<{ client: any; error: string }>;

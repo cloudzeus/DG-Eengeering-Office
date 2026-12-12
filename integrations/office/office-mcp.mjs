@@ -15,11 +15,12 @@ const TOOLS = [
       report: { type: 'string', description: 'Απλό κείμενο σε απλά ελληνικά, με τέσσερις ενότητες: Τι έγινε · Αρχεία που άλλαξαν · Έλεγχοι που έτρεξα και τι έδειξαν · Τι έμεινε ή τι πρέπει να ελεγχθεί.' },
       lesson: { type: 'object', description: 'Προαιρετικό: κάτι που αξίζει να θυμόμαστε σε επόμενη δουλειά.', required: ['title', 'question', 'statement', 'why', 'evidence', 'ifYes', 'ifNo', 'validation'],
         properties: { title: { type: 'string' }, question: { type: 'string', description: 'Ερώτηση ναι/όχι που τελειώνει σε ;' }, statement: { type: 'string' }, why: { type: 'string' }, evidence: { type: 'string' }, ifYes: { type: 'string' }, ifNo: { type: 'string' }, validation: { type: 'string', enum: ['tested', 'source', 'assumption'] } } } } } },
+  { name: 'office_archive_project', description: 'Φτιάχνει ή ενημερώνει τον φάκελο του έργου στο NAS: συνημμένα και επικοινωνία του DGproject, συζητήσεις και αναφορές. Μόνο όταν το ζητήσει ο χρήστης· μπορεί να πάρει λίγα λεπτά.', inputSchema: { type: 'object', properties: { repo } } },
 ];
 
 async function call(name, args) {
   let r;
-  try { r = await fetch(`${CONSOLE}/api/office`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tool: name, args: { ...args, cwd: process.cwd() } }), signal: AbortSignal.timeout(110000) }); }
+  try { r = await fetch(`${CONSOLE}/api/office`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tool: name, args: { ...args, cwd: process.cwd() } }), signal: AbortSignal.timeout(590000) }); }
   catch { return { isError: true, content: [{ type: 'text', text: `Η κονσόλα του γραφείου δεν απαντά στο ${CONSOLE}. Ζήτα από τον χρήστη να την ανοίξει και ξαναδοκίμασε. Τίποτα δεν καταχωρίστηκε.` }] }; }
   const d = await r.json().catch(() => ({ error: `η κονσόλα απάντησε ${r.status}` }));
   return d.error ? { isError: true, content: [{ type: 'text', text: d.error }] } : { content: [{ type: 'text', text: d.text }] };

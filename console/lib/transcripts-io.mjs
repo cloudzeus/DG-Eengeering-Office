@@ -68,11 +68,14 @@ async function nasClient() {
   if (!process.env.SYNOLOGY_URL || !process.env.SYNOLOGY_PASS) { _nasErr = 'δεν έχει ρυθμιστεί'; return null; }
   if (process.env.SYNOLOGY_INSECURE_TLS === 'true') process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; // το NAS έχει δικό του πιστοποιητικό, μόνο στο τοπικό δίκτυο
   try {
-    const { configFromEnv, createSynology } = await import(`${process.env.HOME}/.claude/skills/dg-synology/assets/synology/src/lib/synology/synology.ts`);
+    const { configFromEnv, createSynology } = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ `${process.env.HOME}/.claude/skills/dg-synology/assets/synology/src/lib/synology/synology.ts`);
     _nas = createSynology(configFromEnv());
   } catch (e) { _nasErr = e.message; }
   return _nas;
 }
+
+/** Η σύνδεση με το NAS για όποιον άλλο τη χρειάζεται (π.χ. ο φάκελος έργου). Χωρίς ρύθμιση επιστρέφει το γιατί. */
+export const nas = async () => ({ client: await nasClient(), error: _nasErr });
 
 /** Το φυσικό αρχείο ήχου στο NAS, σε δικό του φάκελο ανά πελάτη. Αν το NAS λείπει, μένει τοπικά και το λέμε. */
 export async function keepAudio(lib, s, who, { dry = false } = {}) {

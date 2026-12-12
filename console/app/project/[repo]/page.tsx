@@ -3,6 +3,7 @@ import { getDossier } from '@/lib/project';
 import ProjectDocs from '@/app/components/ProjectDocs';
 import ProjectEnv from '@/app/components/ProjectEnv';
 import ProjectDb from '@/app/components/ProjectDb';
+import ProjectArchive from '@/app/components/ProjectArchive';
 import LiveStatus from '@/app/components/LiveStatus';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
       <div className="max-w-6xl mx-auto px-5 pt-5">
         <LiveStatus repo={d.repo} running={running} initialLastAt={null} />
       </div>
-      <div className="max-w-6xl mx-auto px-5 pt-4 pb-5 grid gap-4" style={{ gridTemplateColumns: '1fr 360px' }}>
+      <div className="max-w-6xl mx-auto px-5 pt-4 pb-5 grid gap-4 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* ΑΡΙΣΤΕΡΑ: το τεκμηριωμένο έργο */}
         <div className="flex flex-col gap-4 min-w-0">
           <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
@@ -84,6 +85,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
             <h2 className="text-subtitle font-semibold mb-2">Έγγραφα</h2>
             <ProjectDocs repo={d.repo} initial={d.documents} />
           </section>
+
+          {d.pmsId && <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
+            <h2 className="text-subtitle font-semibold mb-2">Φάκελος έργου στο NAS</h2>
+            <ProjectArchive repo={d.repo} />
+          </section>}
 
           {/* Παράμετροι (.env) */}
           <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">

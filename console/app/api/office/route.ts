@@ -11,10 +11,11 @@ import { buildPackage } from '@/lib/package';
 import { readThread } from '@/lib/case-files';
 import { beginManual, finishManual } from '@/lib/task-run';
 import { redactSecrets } from '@/lib/case-core.mjs';
+import { archiveProject } from '@/lib/project-archive';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export const maxDuration = 120;
+export const maxDuration = 600; // ο φάκελος έργου στο NAS παίρνει λεπτά
 
 /** Το έργο βρίσκεται από το όνομά του ή από τον φάκελο όπου δουλεύει το IDE. Ποτέ από ελεύθερο κείμενο. */
 function projectOf(a: { repo?: string; cwd?: string }) {
@@ -63,6 +64,10 @@ export async function POST(req: NextRequest) {
       if (!id || report.length < 40) throw new Error('Χρειάζεται task_id και αναφορά με τι έγινε, τι ελέγχθηκε και τι έμεινε.');
       const text = await finishManual(id, report.slice(0, 12000), a.lesson);
       return Response.json({ text: 'Η αναφορά καταχωρίστηκε στην κονσόλα του γραφείου.\n\n' + text.split('\n\n').at(-1) });
+    }
+    if (b.tool === 'office_archive_project') {
+      const r = await archiveProject(projectOf(a).repo), c = r.counts;
+      return Response.json({ text: `Ο φάκελος του έργου στο NAS ενημερώθηκε: ${r.folder}\n${c.uploaded} αρχεία ανέβηκαν, ${c.skipped} υπήρχαν ήδη ίδια, ${c.docs} κείμενα επικοινωνίας γράφτηκαν ξανά. Εργασίες ${c.tasks}, αιτήματα ${c.tickets}, συνημμένα ${c.files}, συζητήσεις ${c.threads}, αναφορές ${c.reports}.${r.problems.length ? `\nΈμειναν έξω ${r.problems.length}:\n- ${r.problems.slice(0, 15).join('\n- ')}` : ''}` });
     }
     return Response.json({ error: 'άγνωστο εργαλείο' }, { status: 400 });
   } catch (e) { return Response.json({ error: e instanceof Error ? e.message.split('\n')[0] : String(e) }, { status: 500 }); }
