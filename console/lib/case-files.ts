@@ -76,7 +76,7 @@ export function writeDecision(kind: string, id: string, d: Decision) {
 }
 
 // Η συζήτηση με το Claude για μια εργασία: μένει τοπικά (git-ignored), για να τη βρίσκεις όταν ξαναμπείς.
-export type ThreadMsg = { who: 'me' | 'agent'; text: string; plan?: unknown };
+export type ThreadMsg = { who: 'me' | 'agent'; text: string; plan?: unknown; run?: unknown };
 const threadPath = (id: string) => path.join(dirOf('task', id), '.thread.json');
 export function readThread(id: string): ThreadMsg[] {
   try { return JSON.parse(fs.readFileSync(threadPath(id), 'utf8')); } catch { return []; }
@@ -84,6 +84,6 @@ export function readThread(id: string): ThreadMsg[] {
 export function writeThread(id: string, thread: unknown) {
   if (!Array.isArray(thread)) return;
   const clean: ThreadMsg[] = thread.filter((m) => m && (m.who === 'me' || m.who === 'agent') && typeof m.text === 'string')
-    .slice(-60).map((m) => ({ who: m.who, text: redactSecrets(m.text).slice(0, 20000), ...(m.plan ? { plan: m.plan } : {}) }));
+    .slice(-60).map((m) => ({ who: m.who, text: redactSecrets(m.text).slice(0, 20000), ...(m.plan ? { plan: m.plan } : {}), ...(m.run ? { run: m.run } : {}) }));
   fs.mkdirSync(dirOf('task', id), { recursive: true }); fs.writeFileSync(threadPath(id), JSON.stringify(clean, null, 1));
 }

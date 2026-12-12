@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Elapsed from './Elapsed';
 
 type Task = { id: string; title: string; status: string; description?: string; agent?: string | null; part?: string | null };
 type Col = { key: string; label: string; statuses: string[] };
@@ -15,18 +16,44 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
   const [msg, setMsg] = useState<string | null>(null);
   const [proposed, setProposed] = useState<any[] | null>(null);
   const [sel, setSel] = useState<Task | null>(() => initialTasks.find((t) => t.id === initialTaskId) ?? null); // η αρχική ανοίγει κατευθείαν την εργασία
-  const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any }[]>([]);
+  const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any; run?: any }[]>([]);
+  const [run, setRun] = useState<{ state: string; branch?: string; startedAt?: string; note?: string } | null>(null); // η τοπική εκτέλεση του Claude Code για την ανοιχτή εργασία
   const [reply, setReply] = useState('');
   const [pack, setPack] = useState<{ file: string; folder: string | null; command: string; words: number; dropped: number; customer: string | null; items: { label: string; n: number }[] } | null>(null);
   const [copied, setCopied] = useState(false);
   // Η συζήτηση κάθε εργασίας φορτώνεται όταν την ανοίγεις και αποθηκεύεται σε κάθε αλλαγή.
   const loaded = useRef<string | null>(null);
   const post = (body: object) => fetch('/api/pm/task', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  // Πρώτα η κατάσταση της εκτέλεσης (αν μόλις τελείωσε, ο server γράφει την αναφορά στη συζήτηση), μετά η συζήτηση.
+  async function sync(id: string, off: () => boolean) {
+    const r = await post({ action: 'runStatus', taskId: id }).then((x) => x.json()).catch(() => null);
+    const d = await post({ action: 'thread', taskId: id }).then((x) => x.json()).catch(() => null);
+    if (off()) return;
+    setRun(r?.state === 'running' ? r : null);
+    if (d?.thread?.length) setThread(d.thread);
+    loaded.current = id;
+  }
   useEffect(() => {
-    loaded.current = null; if (!sel) return; let off = false; const id = sel.id;
-    post({ action: 'thread', taskId: id }).then((r) => r.json()).then((d) => { if (off) return; if (d.thread?.length) setThread(d.thread); loaded.current = id; }).catch(() => { if (!off) loaded.current = id; });
+    loaded.current = null; setRun(null); if (!sel) return; let off = false;
+    sync(sel.id, () => off);
     return () => { off = true; };
   }, [sel?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { // όσο τρέχει, ρωτάμε κάθε λίγα δευτερόλεπτα· όταν τελειώσει, η συζήτηση ξαναφορτώνεται με την αναφορά
+    if (!sel || run?.state !== 'running') return; let off = false; const id = sel.id;
+    const t = setInterval(() => sync(id, () => off), 8000);
+    return () => { off = true; clearInterval(t); };
+  }, [sel?.id, run?.state]); // eslint-disable-line react-hooks/exhaustive-deps
+  async function runHere() {
+    const last = [...thread].reverse().find((m) => m.plan)?.plan;
+    if (!sel || !last) return; setBusy('run');
+    try {
+      const d = await (await post({ action: 'run', repo, taskId: sel.id, title: sel.title, scope: sel.description, status: sel.status, plan: last, feedback: thread.filter((m) => m.who === 'me').map((m) => m.text).join('\n') })).json();
+      if (d.error) setMsg('Η εκτέλεση δεν ξεκίνησε: ' + d.error);
+      else { setRun(d); setPack(null); setThread((x) => [...x, { who: 'agent', text: `Το Claude Code ξεκίνησε τοπικά, στο κλαδί ${d.branch}. Δεν κάνει push, merge ή deploy. Η αναφορά του θα εμφανιστεί εδώ όταν τελειώσει.${d.note ? `\n\n${d.note}` : ''}` }]); }
+    } catch { setMsg('Η εκτέλεση δεν ξεκίνησε: σφάλμα δικτύου'); }
+    setBusy(null);
+  }
+  async function stopHere() { if (!sel) return; await post({ action: 'runStop', taskId: sel.id }).catch(() => {}); sync(sel.id, () => false); }
   useEffect(() => { if (sel && loaded.current === sel.id && thread.length) post({ action: 'saveThread', taskId: sel.id, thread }).catch(() => {}); }, [thread]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colOf = (s: string) => columns.find((c) => c.statuses.includes(s))?.key || 'todo';
@@ -152,6 +179,14 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
             {thread.map((m, i) => (
               <div key={i} className={m.who === 'me' ? 'self-end max-w-[90%]' : 'max-w-[95%]'}>
                 <div className={`rounded-[10px] px-3 py-2 text-body whitespace-pre-wrap ${m.who === 'me' ? 'bg-sisyphus-500 text-white' : 'bg-neutral-0 border border-neutral-16'}`}>{m.text}</div>
+                {m.run && <div className="mt-2 rounded-lg border border-neutral-16 bg-neutral-0 p-3">
+                  <dl className="grid grid-cols-4 gap-2 text-center">
+                    {[['commits', m.run.commits], ['αρχεία', m.run.files], ['γραμμές +', m.run.added], ['γραμμές −', m.run.removed]].map(([k, v]) => <div key={k as string}><dd className="text-fig font-semibold tabular-nums">{v as number}</dd><dt className="text-caption text-neutral-70">{k}</dt></div>)}
+                  </dl>
+                  <p className={`mt-2 text-caption ${m.run.commits ? 'text-success-500' : 'text-warning-700'}`}>{m.run.commits ? 'Η δουλειά είναι αποθηκευμένη σε commits' : 'Δεν έγινε κανένα commit'}{m.run.uncommitted ? ` · ${m.run.uncommitted} αρχεία έμειναν χωρίς commit` : ''}</p>
+                  <p className="mt-1 text-caption text-neutral-70">Κλαδί <span className="font-mono break-all">{m.run.branch}</span>, μόνο σε αυτόν τον υπολογιστή. Βρίσκεται στον φάκελο <span className="font-mono break-all">{m.run.worktree}</span></p>
+                  <button onClick={() => sel && post({ action: 'runOpen', taskId: sel.id }).then((r) => r.json()).then((d) => d.error && setMsg(d.error)).catch(() => setMsg('Δεν άνοιξε'))} className="mt-2 text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 max-lg:min-h-[3.15rem] hover:bg-neutral-8">Άνοιξέ το στο VS Code</button>
+                </div>}
                 {m.plan && <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2">
                   {m.plan.solution?.length > 0 && <div className="bg-neutral-0 border border-neutral-16 rounded-lg p-3">
                     <div className="font-semibold mb-1">Η λύση με απλά λόγια</div>
@@ -182,13 +217,19 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
               <p className="text-caption text-neutral-60">Ένα αρχείο, περίπου {Math.max(1, Math.round(pack.words / 450))} σελίδες{pack.customer ? `. Γνώση πελάτη μόνο από: ${pack.customer}` : '. Το έργο δεν ανήκει σε πελάτη, οπότε μπήκαν μόνο γενικές γνώσεις'}</p>
               <ul className="mt-2 border border-neutral-16 rounded-md divide-y divide-neutral-10">{pack.items.map((it) => <li key={it.label} className={`flex justify-between gap-3 px-2.5 py-1.5 text-caption ${it.n ? '' : 'text-neutral-60'}`}><span>{it.label}</span><span className="tabular-nums font-semibold">{it.n || 'δεν υπάρχει'}</span></li>)}</ul>
               {pack.dropped > 0 && <p className="mt-1.5 text-caption text-warning-700">Έμειναν έξω {pack.dropped} γνώσεις που έμοιαζαν να έχουν κωδικό ή ανήκαν σε άλλον πελάτη</p>}
-              <p className="mt-2 text-caption text-neutral-70">Άνοιξε νέα συνεδρία στο Claude (καρτέλα Code) στον φάκελο <span className="font-mono">{pack.folder || 'του έργου'}</span> και επικόλλησε:</p>
+              <button onClick={runHere} disabled={busy === 'run' || !thread.some((m) => m.plan)} className="mt-3 w-full text-body-sm font-semibold rounded-md bg-dg-red-500 text-white px-3 py-2 max-lg:min-h-[3.15rem] hover:bg-dg-red-600 disabled:opacity-50">{busy === 'run' ? 'Ξεκινά…' : 'Τρέξε το τώρα εδώ, σε δικό του κλαδί'}</button>
+              <p className="mt-1 text-caption text-neutral-70">{thread.some((m) => m.plan) ? 'Το Claude Code δουλεύει σε αυτόν τον υπολογιστή, σε ξεχωριστό αντίγραφο του έργου. Δεν κάνει push, merge ή deploy. Στο DGproject η εργασία γίνεται «σε εξέλιξη» και στο τέλος η λύση έρχεται στην αρχική για έγκριση.' : 'Ζήτα πρώτα πρόταση λύσης, για να ξέρει το Claude τι να φτιάξει.'}</p>
+              <p className="mt-3 text-caption text-neutral-70">Ή τρέξ' το εσύ: άνοιξε νέα συνεδρία στο Claude (καρτέλα Code ή IDE) στον φάκελο <span className="font-mono">{pack.folder || 'του έργου'}</span> και επικόλλησε:</p>
               <pre className="mt-1 whitespace-pre-wrap break-all rounded-md bg-neutral-90 text-white p-2.5 font-mono text-caption">{pack.command}</pre>
               <button onClick={() => navigator.clipboard.writeText(pack.command).then(() => setCopied(true))} className="mt-2 w-full text-caption font-semibold rounded-md border border-neutral-20 bg-neutral-0 px-3 py-2 max-lg:min-h-[3.15rem] hover:bg-neutral-8">{copied ? 'Αντιγράφηκε' : 'Αντιγραφή εντολής'}</button>
             </div>
           )}
+          {run?.state === 'running' && <div role="status" className="p-3 border-t border-neutral-16 bg-warning-50 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-body-sm text-warning-700"><strong>Το Claude δουλεύει στο repo</strong> εδώ και {run.startedAt && <Elapsed from={run.startedAt} plain />}<span className="block text-caption">κλαδί <span className="font-mono break-all">{run.branch}</span> · μπορείς να κλείσεις τη σελίδα, η δουλειά συνεχίζει</span></span>
+            <button onClick={stopHere} className="text-caption font-semibold rounded-sm border border-warning-500 bg-neutral-0 text-warning-700 px-3 py-1.5 max-lg:min-h-[3.15rem]">Σταμάτα το</button>
+          </div>}
           <div className="p-2.5 border-t border-neutral-16 flex flex-wrap gap-2">
-            <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>
+            <button onClick={makePack} disabled={busy === 'pack' || run?.state === 'running'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>
             <button onClick={saveDecision} disabled={busy === 'decide' || !thread.some((m) => m.plan)} title="Γράφει τη λύση στη μνήμη του έργου, για να τη βρίσκουν οι βοηθοί σε παρόμοιες εργασίες" className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">{busy === 'decide' ? 'Αποθηκεύω…' : 'Αυτή είναι η τελική απόφαση'}</button>
             <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Σημείωσε «σε εξέλιξη» στο DGproject</button>
             <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Νέα πρόταση</button>

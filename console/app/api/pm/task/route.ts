@@ -12,6 +12,7 @@ import { db } from '@/lib/rag.mjs';
 import { redactSecrets } from '@/lib/case-core.mjs';
 import { buildPackage } from '@/lib/package';
 import { readThread, writeThread } from '@/lib/case-files';
+import { openRun, runStatus, startRun, stopRun } from '@/lib/task-run';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -82,6 +83,15 @@ export async function POST(req: NextRequest) {
       appendAudit({ agent: 'console-operator', action: 'task-decision-to-memory', target: b.taskId, scope: p.scope, refs: [done.file], approval: 'operator click' });
       return Response.json({ ok: true, file: done.file, replaced: r.existing });
     }
+    if (b.action === 'run') {
+      // Το πάτημα του ιδιοκτήτη ξεκινά το Claude Code τοπικά, σε κλαδί της εργασίας. Φτιάχνεται φρέσκο πακέτο με το τελευταίο σχέδιο.
+      if (!b.repo || !b.taskId || !b.title) return Response.json({ error: 'Χρειάζεται έργο και εργασία' }, { status: 400 });
+      const pack = await buildPackage({ repo: b.repo, taskId: b.taskId, title: b.title, scope: b.scope, status: b.status, plan: b.plan });
+      return Response.json(await startRun({ taskId: b.taskId, repo: b.repo, title: b.title, projectName: b.projectName || b.repo, folder: pack.folder, packageFile: pack.file, feedback: b.feedback }));
+    }
+    if (b.action === 'runOpen' && b.taskId) return Response.json({ ok: openRun(String(b.taskId)) });
+    if (b.action === 'runStatus' && b.taskId) return Response.json(await runStatus(String(b.taskId)));
+    if (b.action === 'runStop' && b.taskId) { const stopped = stopRun(String(b.taskId)); appendAudit({ agent: 'console-operator', action: 'task-run-stop', target: b.taskId }); return Response.json({ stopped }); }
     if (b.action === 'thread' && b.taskId) return Response.json({ thread: readThread(String(b.taskId)) });
     if (b.action === 'saveThread' && b.taskId) { writeThread(String(b.taskId), b.thread); return Response.json({ ok: true }); }
     return Response.json({ error: 'unknown action' }, { status: 400 });

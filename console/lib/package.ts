@@ -10,6 +10,12 @@ import { appendAudit } from './audit';
 import { renderPackage, slugOf } from './package-core.mjs';
 
 const OFFICE = process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..');
+const idOf = (taskId: string) => taskId.replace(/[^a-z0-9]/gi, '').slice(-24) || 'x';
+// Ένας φάκελος ανά εργασία (εκτός git): εκεί γράφει το Claude την αναφορά του και από εκεί τη διαβάζει η κονσόλα.
+export const runDir = (taskId: string) => path.join(OFFICE, 'state/runtime/runs', idOf(taskId));
+// Ο μόνος φάκελος εκτός έργου που βλέπει το Claude: το πακέτο του και οι αναφορές του. Τα αρχεία ελέγχου της εκτέλεσης μένουν έξω.
+export const reportDir = (taskId: string) => path.join(runDir(taskId), 'report');
+export const branchOf = (taskId: string) => `office/task-${idOf(taskId).slice(-10)}`;
 const read = (rel: string) => { try { return fs.readFileSync(path.join(OFFICE, rel), 'utf8'); } catch { return ''; } };
 
 export async function buildPackage(i: { repo: string; taskId?: string; title: string; scope?: string; status?: string; plan?: unknown }) {
@@ -27,11 +33,12 @@ export async function buildPackage(i: { repo: string; taskId?: string; title: st
   ]);
   let analysis: unknown = null;
   try { analysis = JSON.parse(read(`reports/analysis/${i.repo}.json`)); } catch { /* το έργο δεν έχει αναλυθεί */ }
+  const run = i.taskId ? { dir: reportDir(i.taskId), branch: branchOf(i.taskId) } : null;
   const r = renderPackage({
     task: { id: i.taskId, title: i.title, description: task?.description ?? i.scope, status: task?.status ?? i.status },
     project: { name: f?.pmsName || i.repo, repo: i.repo, folder: f?.folder ?? null },
     customer: c ? { id: c.id, name: c.short || c.name } : null,
-    feed: Array.isArray(feed) ? feed : feed?.items ?? feed?.feed ?? [], plan: i.plan, knowledge: [...mine, ...general], rules: read('registry/components/house-rules.md'), analysis,
+    feed: Array.isArray(feed) ? feed : feed?.items ?? feed?.feed ?? [], plan: i.plan, knowledge: [...mine, ...general], rules: read('registry/components/house-rules.md'), analysis, run,
   });
   const dir = path.join(OFFICE, 'state/packages'); // εκτός git: έχει γνώση πελάτη
   fs.mkdirSync(dir, { recursive: true });
@@ -39,5 +46,6 @@ export async function buildPackage(i: { repo: string; taskId?: string; title: st
   fs.writeFileSync(file, r.text);
   appendAudit({ agent: 'console-operator', action: 'package-built', scope: own ? `customer:${own.customer}` : 'dg', refs: [path.relative(OFFICE, file)], target: i.taskId ?? null });
   return { file, folder: f?.folder ?? null, items: r.items, dropped: r.dropped, words: r.words, customer: c ? c.short || c.name : null,
-    command: `Διάβασε το αρχείο ${file} και κάνε την εργασία που περιγράφει. Είναι πλήρες πακέτο, μην ψάξεις αλλού για πληροφορίες.` };
+    branch: run?.branch ?? null,
+    command: `Διάβασε το αρχείο ${file} και κάνε την εργασία που περιγράφει. Είναι πλήρες πακέτο, μην ψάξεις αλλού για πληροφορίες.${run ? ' Όταν τελειώσεις, ακολούθησε την ενότητα «Όταν τελειώσεις» του αρχείου.' : ''}` };
 }

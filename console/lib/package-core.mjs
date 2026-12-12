@@ -8,7 +8,7 @@ const entry = (f) => line(f.text ?? f.comment ?? f.body ?? f.content ?? f.messag
 
 /**
  * @param {{ task: { id?: string, title: string, description?: string, status?: string }, project: { name: string, repo: string, folder?: string | null },
- *   customer?: { id: string, name: string } | null, feed?: any[], plan?: any, knowledge?: any[], rules?: string, analysis?: any }} p
+ *   customer?: { id: string, name: string } | null, feed?: any[], plan?: any, knowledge?: any[], rules?: string, analysis?: any, run?: { dir: string, branch: string } | null }} p
  */
 export function renderPackage(p) {
   const mine = p.customer?.id ?? null;
@@ -34,6 +34,7 @@ export function renderPackage(p) {
     general.length ? `## Γενικά μαθήματα\n${know(general)}` : '',
     comps.length ? `## Έτοιμα components που ταιριάζουν\n${know(comps)}` : '',
     p.rules ? `## Κανόνες του σπιτιού\n${p.rules.trim()}` : '',
+    p.run ? `## Όταν τελειώσεις\n- Δούλεψε στο κλαδί \`${p.run.branch}\`. Κάνε commit εκεί. Ποτέ push, merge ή deploy.\n- Γράψε την αναφορά σου στο αρχείο \`${p.run.dir}/result.md\`, σε απλά ελληνικά για τον ιδιοκτήτη, ως απλό κείμενο χωρίς σύμβολα μορφοποίησης (όχι #, ** ή \`), με τέσσερις ενότητες που έχουν τον τίτλο τους σε δική του γραμμή: «Τι έγινε» (3 ως 6 προτάσεις), «Αρχεία που άλλαξαν», «Έλεγχοι που έτρεξα και τι έδειξαν», «Τι έμεινε ή τι πρέπει να ελέγξεις».\n- Αν έμαθες κάτι που θα χρειαστεί σε επόμενη δουλειά, γράψε το στο \`${p.run.dir}/lesson.json\` με πεδία title, question (ερώτηση ναι/όχι που τελειώνει σε ;), statement, why, evidence, ifYes, ifNo και validation (tested μόνο αν το έτρεξες και το είδες, source αν το λέει ο κώδικας, αλλιώς assumption). Αν δεν έμαθες κάτι, μην γράψεις το αρχείο.\n- Μην βάλεις κωδικούς ή κλειδιά σε κανένα από τα δύο αρχεία.\n- Η κονσόλα του γραφείου διαβάζει αυτά τα αρχεία: καταθέτει τη λύση στο DGproject για έγκριση και βάζει το μάθημα στην ουρά έγκρισης της μνήμης. Εσύ δεν γράφεις στο DGproject.` : '',
   ].filter(Boolean);
   const text = parts.join('\n\n') + '\n';
   const items = [
