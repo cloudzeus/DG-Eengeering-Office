@@ -8,6 +8,8 @@ import { callTool } from './dgproject-mcp.mjs';
 import { appendAudit } from './audit';
 import { propose } from './lessons.mjs';
 import { qaScope } from './pms-qa-core.mjs';
+import { ownerOfRepo, scopeOf } from './customers.mjs';
+import { listCustomers } from './customers-view';
 import { redactSecrets } from './case-core.mjs';
 import { readThread, writeThread } from './case-files';
 import { branchOf, reportDir, runDir } from './package';
@@ -31,6 +33,12 @@ function runningCount() {
 }
 
 /** Το DGproject δέχεται λύση μόνο από εργασία ανατεθειμένη σε βοηθό και «σε εξέλιξη». Ό,τι δεν γίνεται, το λέμε· η δουλειά προχωρά. */
+/** Το μάθημα ανήκει στον πελάτη του έργου, ώστε να το βλέπουν και τα άλλα έργα του (π.χ. κινητό και HDCtool)· χωρίς πελάτη μένει στο έργο. */
+async function scopeFor(repo: string) {
+  const own = ownerOfRepo(repo, await listCustomers().catch(() => []));
+  return own ? scopeOf(own.customer) : qaScope(repo);
+}
+
 async function claim(taskId: string, feedback: string) {
   try {
     const t = await callTool('get_task', { task_id: taskId }); // πρώτα η ανάγνωση: χωρίς υπαρκτή εργασία δεν γράφεται τίποτα
@@ -138,7 +146,7 @@ export async function runStatus(taskId: string) {
   const lesson = readJson(path.join(rep, 'lesson.json'));
   if (ok && lesson && typeof lesson === 'object') try {
     // Ό,τι έμαθε δουλεύοντας σε έργο πελάτη μένει στο έργο αυτό, και γίνεται γνώση μόνο αν το εγκρίνεις στην ουρά.
-    const r = await propose({ ...lesson, kind: 'lesson', scope: st ? qaScope(st.repo) : null, sourceTask: `pm-run:${taskId} · ${st?.projectName ?? ''} · ${st?.title ?? ''}`,
+    const r = await propose({ ...lesson, kind: 'lesson', scope: st ? await scopeFor(st.repo) : null, sourceTask: `pm-run:${taskId} · ${st?.projectName ?? ''} · ${st?.title ?? ''}`,
       validation: ['tested', 'source', 'assumption'].includes(lesson.validation) ? lesson.validation : 'assumption' } as any);
     notes.push(r.existing ? 'Το μάθημα που πρότεινε υπήρχε ήδη στην ουρά της μνήμης.' : 'Πρότεινε ένα μάθημα για τη μνήμη. Το εγκρίνεις ή το απορρίπτεις στη Μνήμη.');
   } catch (e) { notes.push(`Το μάθημα που πρότεινε δεν μπήκε στην ουρά (${msgOf(e)}).`); }

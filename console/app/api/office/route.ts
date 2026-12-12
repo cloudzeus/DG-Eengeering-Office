@@ -2,13 +2,14 @@
 // ώστε μνήμη, DGproject και κονσόλα να ενημερώνονται με τους ίδιους κανόνες που ισχύουν για την κονσόλα.
 import { NextRequest } from 'next/server';
 import path from 'node:path';
+import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { listLocalFolders } from '@/lib/folders';
 import { listCustomers } from '@/lib/customers-view';
 import { looksSecret, ownerOfRepo } from '@/lib/customers.mjs';
 import { callTool } from '@/lib/dgproject-mcp.mjs';
 import { recall } from '@/lib/rag.mjs';
-import { buildPackage } from '@/lib/package';
+import { buildPackage, runDir } from '@/lib/package';
 import { readThread } from '@/lib/case-files';
 import { beginManual, finishManual } from '@/lib/task-run';
 import { redactSecrets } from '@/lib/case-core.mjs';
@@ -61,12 +62,18 @@ export async function POST(req: NextRequest) {
       const thread = readThread(id), plan = [...thread].reverse().find((m) => m.plan)?.plan; // το σχέδιο που συμφωνήθηκε στην κονσόλα, αν υπάρχει
       const pack = await buildPackage({ repo: f.repo, taskId: id, title: t.title, scope: t.description, status: t.status, plan });
       const r = await beginManual({ taskId: id, repo: f.repo, title: t.title, projectName: f.pmsName || f.repo, folder: f.folder, feedback: thread.filter((m) => m.who === 'me').map((m) => m.text).join('\n') });
-      const fs = await import('node:fs');
       return Response.json({ text: `${r.note ? `ΣΗΜΕΙΩΣΗ: ${r.note}\n\n` : ''}Όταν τελειώσεις, ΜΗΝ γράψεις αρχεία αναφοράς: κάλεσε το εργαλείο office_finish_task με την αναφορά σου.\n\n${fs.readFileSync(pack.file, 'utf8')}` });
     }
     if (b.tool === 'office_finish_task') {
       const id = String(a.task_id ?? ''), report = redactSecrets(String(a.report ?? '')).trim();
       if (!id || report.length < 40) throw new Error('Χρειάζεται task_id και αναφορά με τι έγινε, τι ελέγχθηκε και τι έμεινε.');
+      // Κλείσιμο χωρίς να έχει προηγηθεί office_start_task: δηλώνουμε τώρα την εργασία, αλλιώς το DGproject δεν μαθαίνει τίποτα και το μάθημα μένει χωρίς πελάτη.
+      if (!fs.existsSync(path.join(runDir(id), 'status.json'))) {
+        const f = projectOf(a), t = await callTool('get_task', { task_id: id });
+        if (!t?.title) throw new Error('Η εργασία δεν βρέθηκε στο DGproject.');
+        if (f.pmsId && t.projectId && t.projectId !== f.pmsId) throw new Error('Η εργασία ανήκει σε άλλο έργο.');
+        await beginManual({ taskId: id, repo: f.repo, title: t.title, projectName: f.pmsName || f.repo, folder: f.folder });
+      }
       const text = await finishManual(id, report.slice(0, 12000), a.lesson);
       return Response.json({ text: 'Η αναφορά καταχωρίστηκε στην κονσόλα του γραφείου.\n\n' + text.split('\n\n').at(-1) });
     }
