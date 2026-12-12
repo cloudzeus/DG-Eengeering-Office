@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-12",
   "bindings": {
     "AIC_SYNC_VTIGER": {
       "repo": "AIC_SYNC_VTIGER",
@@ -366,9 +366,9 @@
         "/Volumes/EXTERNALSSD/kollerisEshopFront"
       ],
       "primary_folder": "/Volumes/EXTERNALSSD/kollerisEshopFront",
-      "pms_project_id": null,
-      "pms_project_name": null,
-      "verified": false,
+      "pms_project_id": "cmp14b0vc00025y52d3c09uwp",
+      "pms_project_name": "ΚΟΛΛΕΡΗΣ PIM",
+      "verified": true,
       "notes": ""
     },
     "kollerisNext": {
@@ -783,6 +783,17 @@
       "pms_project_id": null,
       "pms_project_name": null,
       "verified": false,
+      "notes": ""
+    },
+    "KOLLERIS_MOBILE": {
+      "repo": "KOLLERIS_MOBILE",
+      "folders": [
+        "/Volumes/EXTERNALSSD/KOLLERIS_MOBILE"
+      ],
+      "primary_folder": "/Volumes/EXTERNALSSD/KOLLERIS_MOBILE",
+      "pms_project_id": "cmxioex0k0002128jywgnmvtg",
+      "pms_project_name": "Warehouse Mobile application - Kolleris",
+      "verified": true,
       "notes": ""
     }
   }
