@@ -20,6 +20,8 @@ export type DecisionItem = {
   qkind?: 'task' | 'customer';
   ticketId?: string;    // ticket target
   projectId?: string;   // έργο στο DGproject
+  opened?: string;      // πότε άνοιξε (ISO): από εδώ μετρά ο χρόνος ως τη λύση
+  since?: string;       // από πότε περιμένει εσένα (ISO)
 };
 
 export async function getDecisionInbox(
@@ -34,7 +36,7 @@ export async function getDecisionInbox(
     for (const t of triaged || []) {
       const dec = readDecision('ticket', t.id); // απορρίφθηκε/ζητήθηκαν διευκρινίσεις: κρύβεται ως την επόμενη κίνηση του πελάτη
       if (dec && (!t.updatedAt || new Date(t.updatedAt) <= new Date(dec.at))) continue;
-      items.push({ type: 'ticket', title: t.aiTitle || t.subject, meta: `${t.code} · triaged · ${t.aiCategory || ''}`, project: '', ticketId: t.id });
+      items.push({ type: 'ticket', title: t.aiTitle || t.subject, meta: `${t.code} · triaged · ${t.aiCategory || ''}`, project: '', ticketId: t.id, opened: t.createdAt, since: t.updatedAt || t.createdAt });
     }
   } catch (e) { error = e instanceof Error ? e.message : String(e); }
 
@@ -43,11 +45,11 @@ export async function getDecisionInbox(
     if (!p.pms_project_id) continue;
     try {
       const review = await callTool('list_tasks', { project_id: p.pms_project_id, status: 'review' });
-      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'resolution προς έγκριση', project: p.pms_project_name || '', taskId: t.id, projectId: p.pms_project_id });
+      for (const t of review || []) items.push({ type: 'resolution', title: t.title, meta: 'παράδοση για έγκριση', project: p.pms_project_name || '', taskId: t.id, projectId: p.pms_project_id, opened: t.createdAt, since: t.updatedAt || t.createdAt });
     } catch { /* skip project */ }
     try {
       const cq = await callTool('list_customer_questions', { project_id: p.pms_project_id, unanswered: true });
-      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 90), meta: 'ερώτηση πελάτη — αναπάντητη', project: p.pms_project_name || '', questionId: q.id, qkind: 'customer', projectId: p.pms_project_id });
+      for (const q of cq || []) items.push({ type: 'question', title: (q.question || '').slice(0, 240), meta: 'ερώτηση πελάτη, αναπάντητη', project: p.pms_project_name || '', questionId: q.id, qkind: 'customer', projectId: p.pms_project_id, opened: q.createdAt, since: q.createdAt });
     } catch { /* skip */ }
   }
 

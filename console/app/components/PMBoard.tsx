@@ -8,13 +8,13 @@ const AC: Record<string, string> = { architect: '#0078D4', 'principal-software-a
 const color = (a?: string | null) => (a && AC[a]) || '#5c5c5c';
 const ini = (a?: string | null) => (a || '?').replace(/-(engineer|designer|architect)$/, '').split('-').map((s) => s[0]).join('').slice(0, 3).toUpperCase();
 
-export default function PMBoard({ repo, pmsId, parts, columns, initialTasks }: { repo: string; pmsId: string | null; parts: string[]; columns: Col[]; initialTasks: Task[] }) {
+export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, initialDesc = '', initialTaskId }: { repo: string; pmsId: string | null; parts: string[]; columns: Col[]; initialTasks: Task[]; initialDesc?: string; initialTaskId?: string }) {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
-  const [desc, setDesc] = useState('');
+  const [desc, setDesc] = useState(initialDesc); // η αρχική στέλνει εδώ το «τι θέλεις να γίνει»
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [proposed, setProposed] = useState<any[] | null>(null);
-  const [sel, setSel] = useState<Task | null>(null);
+  const [sel, setSel] = useState<Task | null>(() => initialTasks.find((t) => t.id === initialTaskId) ?? null); // η αρχική ανοίγει κατευθείαν την εργασία
   const [thread, setThread] = useState<{ who: 'me' | 'agent'; text: string; plan?: any }[]>([]);
   const [reply, setReply] = useState('');
   const [pack, setPack] = useState<{ file: string; folder: string | null; command: string; words: number; dropped: number; customer: string | null; items: { label: string; n: number }[] } | null>(null);
