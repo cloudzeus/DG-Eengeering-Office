@@ -19,7 +19,42 @@ const CDN = /^https:\/\/dgsoft\.b-cdn\.net\//; // τα συνημμένα κατ
 const MAX = 200 * 1024 * 1024;
 const text = (s: string) => new TextEncoder().encode(redactSecrets(s));
 
-export async function archiveProject(repo: string) {
+const STATE = path.join(process.env.OFFICE_ROOT || path.resolve(process.cwd(), '..'), 'state/runtime/nas-archive.json');
+const EVERY = 6 * 3600 * 1000; // κάθε πότε ξανακοιτάμε μόνοι μας κάθε έργο
+const g = globalThis as any; // επιβιώνει από το hot reload: ένα ρολόι, ένα ανέβασμα ανά έργο τη φορά
+g.__nasBusy ??= new Set<string>();
+type Last = { at: string; by: string; folder?: string; counts?: Record<string, number>; problems?: string[]; error?: string };
+const readState = (): Record<string, Last> => { try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return {}; } };
+const remember = (repo: string, v: Last) => { fs.mkdirSync(path.dirname(STATE), { recursive: true }); fs.writeFileSync(STATE, JSON.stringify({ ...readState(), [repo]: v }, null, 1)); };
+export const lastArchive = (repo: string): Last | null => readState()[repo] ?? null;
+
+/** Ό,τι καλεί το κουμπί, το ρολόι και το κλείσιμο εργασίας. Δύο ταυτόχρονα για το ίδιο έργο δεν τρέχουν. */
+export async function archiveProject(repo: string, by = 'κουμπί') {
+  if (g.__nasBusy.has(repo)) throw new Error('Ο φάκελος αυτού του έργου ενημερώνεται ήδη αυτή τη στιγμή.');
+  g.__nasBusy.add(repo);
+  try { const r = await run(repo, by); remember(repo, { at: new Date().toISOString(), by, ...r }); return r; }
+  catch (e) { if (by !== 'κουμπί') remember(repo, { ...(lastArchive(repo) ?? {}), at: new Date().toISOString(), by, error: (e as Error).message.split('\n')[0] }); throw e; }
+  finally { g.__nasBusy.delete(repo); }
+}
+
+/** Μετά από κλείσιμο εργασίας ή απόφαση: στο παρασκήνιο, χωρίς να καθυστερεί ή να ρίχνει αυτό που το κάλεσε. */
+export const archiveSoon = (repo: string, by: string) => { archiveProject(repo, by).catch(() => {}); };
+
+/** Το ρολόι: ξεκινά μία φορά με την κονσόλα και περνά ένα ένα τα έργα που έχουν DGproject και δεν ενημερώθηκαν τις τελευταίες 6 ώρες. */
+export function startArchiveClock() {
+  if (g.__nasClock || process.env.NAS_AUTO === 'off') return;
+  const sweep = async () => {
+    const st = readState();
+    for (const f of listLocalFolders().filter((x) => x.pmsId)) {
+      if (Date.now() - Date.parse(st[f.repo]?.at ?? '1970-01-01') < EVERY) continue;
+      await archiveProject(f.repo, 'αυτόματα').catch(() => {});
+    }
+  };
+  g.__nasClock = setInterval(sweep, 30 * 60 * 1000); // κοιτά κάθε μισή ώρα ποιο έργο έχει περάσει τις 6 ώρες
+  setTimeout(sweep, 2 * 60 * 1000);
+}
+
+async function run(repo: string, by: string) {
   const f = listLocalFolders().find((x) => x.repo === repo);
   if (!f) throw new Error(`Το έργο «${repo}» δεν είναι γνωστό στο γραφείο.`);
   if (!f.pmsId) throw new Error('Το έργο δεν είναι συνδεδεμένο με το DGproject, οπότε δεν υπάρχει επικοινωνία ή συνημμένα να μαζευτούν.');
@@ -76,6 +111,6 @@ export async function archiveProject(repo: string) {
   }
 
   await put(base, 'ΠΕΡΙΕΧΟΜΕΝΑ.md', text(indexDoc({ project: f.pmsName || repo, customer: cust ? (cust as any).short || (cust as any).name : null, today: new Date().toISOString().slice(0, 10), counts, problems: problems.slice(0, 60) })), true);
-  appendAudit({ agent: 'console-operator', action: 'project-archive-nas', target: repo, scope: own ? `customer:${own.customer}` : 'dg', refs: [`nas:${base}`], result: `${counts.uploaded} αρχεία ανέβηκαν, ${counts.skipped} ίδια, ${counts.docs} κείμενα γράφτηκαν, ${problems.length} προβλήματα` });
+  appendAudit({ agent: by === 'κουμπί' ? 'console-operator' : 'console-auto', action: 'project-archive-nas', target: repo, ...(by === 'κουμπί' ? {} : { approval: `αυτόματο (${by}), μετά από εντολή του ιδιοκτήτη 2026-12-12` }), scope: own ? `customer:${own.customer}` : 'dg', refs: [`nas:${base}`], result: `${counts.uploaded} αρχεία ανέβηκαν, ${counts.skipped} ίδια, ${counts.docs} κείμενα γράφτηκαν, ${problems.length} προβλήματα` });
   return { folder: base, counts, problems };
 }

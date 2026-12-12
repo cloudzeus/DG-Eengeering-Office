@@ -147,6 +147,7 @@ export async function runStatus(taskId: string) {
   const tail = !ok && exit !== 'stopped' ? `\n\n${redactSecrets(readText(path.join(dir, 'err.log')).trim().slice(-600) || String(out?.result ?? '').slice(0, 600) || 'Δεν υπάρχει μήνυμα σφάλματος.')}` : '';
   const text = `${head}${report ? `\n\n${report}` : ''}${tail}${notes.length ? `\n\n${notes.join('\n')}` : ''}`;
   writeThread(taskId, [...readThread(taskId), { who: 'agent', text, run: st ? { ...stats, branch: st.branch, worktree: st.worktree, ok } : undefined }]);
+  if (st) import('./project-archive').then((m) => m.archiveSoon(st.repo, 'έκλεισε εργασία')).catch(() => {}); // η αναφορά και η συζήτηση πάνε αμέσως στον φάκελο του NAS
   appendAudit({ agent: 'console-operator', action: 'task-run-finish', target: taskId, scope: st ? qaScope(st.repo) : null, refs: st ? [st.branch] : [], result: ok ? 'ok' : exit || 'failed' });
   return { state: 'done' };
 }

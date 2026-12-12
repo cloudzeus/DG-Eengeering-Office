@@ -4,6 +4,7 @@ import ProjectDocs from '@/app/components/ProjectDocs';
 import ProjectEnv from '@/app/components/ProjectEnv';
 import ProjectDb from '@/app/components/ProjectDb';
 import ProjectArchive from '@/app/components/ProjectArchive';
+import { lastArchive } from '@/lib/project-archive';
 import LiveStatus from '@/app/components/LiveStatus';
 
 export const dynamic = 'force-dynamic';
@@ -88,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ repo: 
 
           {d.pmsId && <section className="bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-4">
             <h2 className="text-subtitle font-semibold mb-2">Φάκελος έργου στο NAS</h2>
-            <ProjectArchive repo={d.repo} />
+            <ProjectArchive repo={d.repo} last={lastArchive(d.repo)} />
           </section>}
 
           {/* Παράμετροι (.env) */}

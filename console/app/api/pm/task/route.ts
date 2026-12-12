@@ -80,6 +80,7 @@ export async function POST(req: NextRequest) {
         await db().memoryLesson.update({ where: { id: r.id }, data: { statement: p.statement, evidence: p.evidence } });
       }
       const done = await decide(r.id, 'confirmed');
+      import('@/lib/project-archive').then((m) => m.archiveSoon(b.repo, 'τελική απόφαση')).catch(() => {});
       appendAudit({ agent: 'console-operator', action: 'task-decision-to-memory', target: b.taskId, scope: p.scope, refs: [done.file], approval: 'operator click' });
       return Response.json({ ok: true, file: done.file, replaced: r.existing });
     }

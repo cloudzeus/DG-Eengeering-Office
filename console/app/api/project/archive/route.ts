@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { archiveProject } from '@/lib/project-archive';
+import { archiveProject, lastArchive } from '@/lib/project-archive';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,3 +10,5 @@ export async function POST(req: NextRequest) {
   try { return Response.json(await archiveProject(String(b.repo ?? ''))); }
   catch (e) { return Response.json({ error: e instanceof Error ? e.message.split('\n')[0] : String(e) }, { status: 500 }); }
 }
+
+export async function GET(req: NextRequest) { return Response.json({ last: lastArchive(req.nextUrl.searchParams.get('repo') ?? '') }); }
