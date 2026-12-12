@@ -102,7 +102,12 @@ export async function planTask({ task, description, analysis, qa = '', scope = /
   const { recallId, hits } = await recall(`${task.title}\n${task.scope}`, { k: 5, scope, purpose: 'task' }); // με scope φαίνονται και οι εγκεκριμένες αποφάσεις αυτού του έργου
   const reuse = hits.map((h) => `- ${h.title}: ${h.body.slice(0, 150)}`).join('\n') || '(κανένα)';
   const sys = persona + `\n\n---\nΒγάλε ΣΧΕΔΙΟ ΥΛΟΠΟΙΗΣΗΣ για το task σου (ΟΧΙ εκτέλεση). Χρησιμοποίησε τα διαθέσιμα reusables· μην ξαναγράφεις ό,τι υπάρχει. Απάντησε ΑΥΣΤΗΡΑ με JSON:
-{"steps":[string], "files":[{"path": string, "action": "create"|"modify", "what": string}], "reused":[string], "codeSketch": string, "risks":[string]}`;
+{"answer": string, "solution":[string], "needFromYou":[string], "steps":[string], "files":[{"path": string, "action": "create"|"modify", "what": string}], "reused":[string], "codeSketch": string, "risks":[string]}
+Τα τρία πρώτα πεδία τα διαβάζει ο ΙΔΙΟΚΤΗΤΗΣ, όχι προγραμματιστής. Γράψ' τα σε απλά ελληνικά, χωρίς ονόματα αρχείων, βιβλιοθηκών ή αγγλικούς όρους:
+- answer: 2 ως 4 προτάσεις. Τι κατάλαβες ότι ζητά και τι προτείνεις να γίνει. Αν σου δόθηκε ανατροφοδότηση, απάντησε πρώτα σε αυτήν: πες αν συμφωνείς και τι αλλάζει στο σχέδιο.
+- solution: 3 ως 5 σημεία, μία πρόταση το καθένα. Τι θα αλλάξει στην πράξη για τον πελάτη ή τον χρήστη.
+- needFromYou: ό,τι πρέπει να αποφασίσει ή να δώσει ο ιδιοκτήτης πριν ξεκινήσει η υλοποίηση, ως ερώτηση. Κενή λίστα αν δεν λείπει τίποτα.
+Τα υπόλοιπα πεδία είναι τεχνικά, για όποιον θα το υλοποιήσει.`;
   const stack = [(analysis.frameworks || []).join(', '), (analysis.databases || []).join(', ')].filter(Boolean).join(' | ');
   const dbLine = analysis.dbChoice ? `ΒΑΣΗ: ${analysis.dbChoice} (ΧΡΗΣΙΜΟΠΟΙΗΣΕ ΑΥΤΗΝ, όχι άλλη)` : 'ΒΑΣΗ: ανίχνευσε από το stack — ΜΗΝ υποθέσεις MySQL αν το stack λέει Postgres';
   const user = `ΕΡΓΟ: ${description}\nΣΥΝΟΨΗ: ${analysis.summary || ''}\n${stack ? `STACK: ${stack}\n` : ''}${analysis.architecture ? `ΑΡΧΙΤΕΚΤΟΝΙΚΗ: ${analysis.architecture}\n` : ''}${(analysis.integrations || []).length ? `INTEGRATIONS: ${analysis.integrations.join(', ')}\n` : ''}${dbLine}\n\nTASK (${task.agent}): ${task.title}\nScope: ${task.scope}\n\nΣΧΕΤΙΚΑ REUSABLES (εταιρική μνήμη):\n${reuse}\n\nΚΑΤΑΛΟΓΟΣ ΕΤΟΙΜΩΝ (μην ξαναγράψεις ό,τι υπάρχει εδώ):\n${catalogContext()}\n\nΒάσισε το σχέδιο στο ΠΡΑΓΜΑΤΙΚΟ stack του έργου. Δώσε το JSON σχέδιο.`;

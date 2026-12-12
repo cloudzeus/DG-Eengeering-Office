@@ -57,10 +57,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
       const d = await r.json();
       if (d.error) setThread((x) => [...x, { who: 'agent', text: 'Σφάλμα: ' + d.error }]);
       else {
-        const n = d.plan.steps?.length || 0;
-        const lead = d.plan.reused?.length
-          ? `♻︎ Βρήκα reuse: ${d.plan.reused.slice(0, 2).join(', ')}. Σχέδιο ${n} βημάτων — δεν ξαναγράφω ό,τι υπάρχει.`
-          : `Σχέδιο υλοποίησης — ${n} βήματα.`;
+        const lead = d.plan.answer || `Έτοιμο το σχέδιο, σε ${d.plan.steps?.length || 0} βήματα`;
         const q = d.qa, qaLine = q && (q.answered || q.open) ? `\nΔιάβασα από το PMS ${q.answered} ${q.answered === 1 ? 'απαντημένη ερώτηση' : 'απαντημένες ερωτήσεις'}${q.open ? ` και ${q.open} ${q.open === 1 ? 'ανοιχτή' : 'ανοιχτές'} (δεν υπέθεσα την απάντηση)` : ''}.${q.proposed ? ` ${q.proposed === 1 ? 'Μία απόφαση περιμένει' : `${q.proposed} αποφάσεις περιμένουν`} την έγκρισή σου στο «Τι έμαθε το γραφείο».` : ''}` : '';
         setThread((x) => [...x, { who: 'agent', text: lead + qaLine, plan: d.plan }]);
       }
@@ -80,7 +77,7 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
   }
 
   return (
-    <div className="flex-1 grid overflow-hidden" style={{ gridTemplateColumns: sel ? '1fr 400px' : '1fr' }}>
+    <div className="flex-1 grid overflow-hidden" style={{ gridTemplateColumns: sel ? 'minmax(0,1fr) minmax(0,34rem)' : '1fr' }}>
       {/* board */}
       <div className="flex flex-col overflow-hidden">
         <div className="m-3 mb-2 bg-neutral-0 border border-neutral-16 rounded-[10px] shadow-fluent-8 p-3">
@@ -132,19 +129,33 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
           </div>
           <div className="flex-1 overflow-auto p-3 flex flex-col gap-2.5">
             {sel.description && <div className="text-caption text-neutral-60 bg-neutral-6 border border-neutral-16 rounded-lg p-2 max-h-28 overflow-auto whitespace-pre-wrap">{sel.description.replace(/\[agent:[^\]]+\]/g, '').trim()}</div>}
-            {thread.length === 0 && <button onClick={() => plan()} disabled={busy === 'plan'} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-2 hover:bg-sisyphus-600 disabled:opacity-50 w-fit">{busy === 'plan' ? 'Ο agent σχεδιάζει…' : '🤖 Σχέδιο υλοποίησης από τον agent'}</button>}
+            {thread.length === 0 && <button onClick={() => plan()} disabled={busy === 'plan'} className="text-body-sm font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-2 hover:bg-sisyphus-600 disabled:opacity-50 w-fit">{busy === 'plan' ? 'Το Claude σκέφτεται τη λύση, περίπου ένα λεπτό…' : 'Πρότεινε λύση'}</button>}
             {thread.map((m, i) => (
               <div key={i} className={m.who === 'me' ? 'self-end max-w-[90%]' : 'max-w-[95%]'}>
-                <div className={`rounded-[10px] px-3 py-2 text-body-sm ${m.who === 'me' ? 'bg-sisyphus-500 text-white' : 'bg-neutral-0 border border-neutral-16'}`}>{m.text}</div>
-                {m.plan && <div className="bg-neutral-6 border border-neutral-16 rounded-lg p-2.5 mt-1.5 text-caption">
-                  {m.plan.reused?.length > 0 && <div className="flex flex-wrap gap-1 mb-2">{m.plan.reused.map((r: string, j: number) => <span key={j} className="bg-success-50 text-success-500 rounded-full px-2 py-0.5">♻︎ {r}</span>)}</div>}
-                  {m.plan.steps?.length > 0 && <ol className="list-decimal pl-4 space-y-1 mb-2 max-h-56 overflow-auto">{m.plan.steps.map((s: string, j: number) => <li key={j} className="leading-snug">{s}</li>)}</ol>}
-                  {m.plan.files?.length > 0 && <div className="flex flex-wrap gap-1 mb-1">{m.plan.files.map((f: any, j: number) => <span key={j} className="bg-neutral-0 border border-neutral-16 rounded px-1.5 py-0.5 font-mono text-[length:var(--fs-10)]">📄 {typeof f === 'string' ? f : f.path}</span>)}</div>}
-                  {m.plan.risks?.length > 0 && <div className="text-danger-500 mt-1">⚠ {m.plan.risks.slice(0, 3).join(' · ')}</div>}
-                  {m.plan.codeSketch && <details className="mt-1.5"><summary className="cursor-pointer text-neutral-60">Code sketch</summary><pre className="whitespace-pre-wrap text-[length:var(--fs-10-5)] bg-neutral-0 border border-neutral-16 rounded p-2 mt-1 max-h-60 overflow-auto">{m.plan.codeSketch}</pre></details>}
+                <div className={`rounded-[10px] px-3 py-2 text-body whitespace-pre-wrap ${m.who === 'me' ? 'bg-sisyphus-500 text-white' : 'bg-neutral-0 border border-neutral-16'}`}>{m.text}</div>
+                {m.plan && <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2">
+                  {m.plan.solution?.length > 0 && <div className="bg-neutral-0 border border-neutral-16 rounded-lg p-3">
+                    <div className="font-semibold mb-1">Η λύση με απλά λόγια</div>
+                    <ol className="list-decimal pl-5 space-y-1 text-body">{m.plan.solution.map((x: string, j: number) => <li key={j}>{x}</li>)}</ol>
+                  </div>}
+                  {m.plan.needFromYou?.length > 0 && <div className="bg-warning-50 text-warning-700 rounded-lg p-3">
+                    <div className="font-semibold mb-1">Χρειάζομαι από σένα πριν ξεκινήσουμε</div>
+                    <ul className="list-disc pl-5 space-y-1 text-body">{m.plan.needFromYou.map((x: string, j: number) => <li key={j}>{x}</li>)}</ul>
+                    <div className="mt-1 text-caption">Γράψε την απάντησή σου κάτω και το σχέδιο θα προσαρμοστεί</div>
+                  </div>}
+                  {m.plan.reused?.length > 0 && <div className="text-caption text-success-500">Υπάρχουν ήδη έτοιμα κομμάτια που θα χρησιμοποιηθούν: {m.plan.reused.length}. Δεν γράφονται από την αρχή</div>}
+                  <details className="bg-neutral-6 border border-neutral-16 rounded-lg p-2.5 text-caption">
+                    <summary className="cursor-pointer font-semibold max-lg:min-h-[3.15rem]">Τεχνικές λεπτομέρειες, για το Claude που θα το υλοποιήσει</summary>
+                    {m.plan.reused?.length > 0 && <ul className="mt-2 list-disc pl-4">{m.plan.reused.map((r: string, j: number) => <li key={j}>{r}</li>)}</ul>}
+                    {m.plan.steps?.length > 0 && <ol className="mt-2 list-decimal pl-4 space-y-1">{m.plan.steps.map((x: string, j: number) => <li key={j} className="leading-snug">{x}</li>)}</ol>}
+                    {m.plan.files?.length > 0 && <ul className="mt-2 font-mono break-all">{m.plan.files.map((f: any, j: number) => <li key={j}>{typeof f === 'string' ? f : f.path}</li>)}</ul>}
+                    {m.plan.risks?.length > 0 && <ul className="mt-2 list-disc pl-4 text-danger-500">{m.plan.risks.map((r: string, j: number) => <li key={j}>{r}</li>)}</ul>}
+                    {m.plan.codeSketch && <pre className="mt-2 whitespace-pre-wrap break-words bg-neutral-0 border border-neutral-16 rounded p-2">{m.plan.codeSketch}</pre>}
+                  </details>
                 </div>}
               </div>
             ))}
+            {busy === 'plan' && thread.length > 0 && <p role="status" className="text-neutral-70">Το Claude σκέφτεται τη λύση, περίπου ένα λεπτό…</p>}
           </div>
           {pack && (
             <div className="p-3 border-t border-neutral-16 bg-neutral-0 max-h-[50%] overflow-auto">
@@ -158,12 +169,12 @@ export default function PMBoard({ repo, pmsId, parts, columns, initialTasks, ini
             </div>
           )}
           <div className="p-2.5 border-t border-neutral-16 flex gap-2">
-            <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Πακέτο για το Claude'}</button>
-            <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Έγκριση → start</button>
-            <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Ξανά-σχέδιο</button>
+            <button onClick={makePack} disabled={busy === 'pack'} title="Μαζεύει την εργασία, το σχέδιο και τη γνώση σε ένα αρχείο, για να μην ψάχνει το Claude" className="text-caption font-semibold rounded-sm bg-dg-red-500 text-white px-3 py-1.5 hover:bg-dg-red-600 disabled:opacity-50">{busy === 'pack' ? 'Μαζεύω…' : 'Ξεκίνα την υλοποίηση στο repo'}</button>
+            <button onClick={approve} disabled={busy === 'approve'} className="text-caption font-semibold rounded-sm bg-success-500 text-white px-3 py-1.5 hover:opacity-90 disabled:opacity-50">Σημείωσε «σε εξέλιξη» στο DGproject</button>
+            <button onClick={() => plan()} disabled={busy === 'plan'} className="text-caption font-semibold rounded-sm border border-neutral-20 bg-neutral-0 px-3 py-1.5 hover:bg-neutral-8 disabled:opacity-50">Νέα πρόταση</button>
           </div>
           <div className="p-2.5 border-t border-neutral-16 flex gap-2">
-            <input value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && reply.trim() && plan(reply)} placeholder="Διόρθωσε/απάντησε στον agent…" className="flex-1 rounded-sm border border-neutral-20 bg-neutral-0 px-2.5 py-1.5 text-body-sm outline-none" />
+            <input value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && reply.trim() && plan(reply)} placeholder="Απάντησε ή διόρθωσε τη λύση" className="flex-1 rounded-sm border border-neutral-20 bg-neutral-0 px-2.5 py-1.5 text-body-sm outline-none" />
             <button onClick={() => reply.trim() && plan(reply)} disabled={busy === 'plan' || !reply.trim()} className="text-caption font-semibold rounded-sm bg-sisyphus-500 text-white px-3 py-1.5 disabled:opacity-50">▸</button>
           </div>
         </aside>
